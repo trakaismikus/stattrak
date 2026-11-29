@@ -83,6 +83,21 @@ class Guides(unittest.TestCase):
         self.assertIn("@AGENTS.md", read("CLAUDE.md"))
         self.assertIn("AGENTS.md", read("GEMINI.md"))
 
+    def test_each_text_says_that_a_modified_firmware_has_no_warranty(self):
+        # The person must hear it before a firmware change and before it goes on a device
+        def flat(path):
+            return re.sub(r"\s+", " ", read(path))
+
+        agents = flat("AGENTS.md")
+        self.assertIn("### Tell the person: own risk, no warranty", agents)
+        self.assertIn("very unlikely", agents)
+        self.assertIn("still possible", agents)
+        firmware = flat("skills/stattrak-firmware/SKILL.md")
+        self.assertIn("Tell the person: own risk, no warranty", firmware)
+        self.assertGreaterEqual(firmware.count("warranty does not cover"), 2)
+        for path in ("README.md", "docs/SAFETY.md", "updater/index.html", "updater/start/index.html"):
+            self.assertIn("warranty does not cover", flat(path), path)
+
     def test_each_file_that_a_text_names_is_there(self):
         for path in TEXTS:
             for name in set(re.findall(r"`((?:skills|docs|tools|tests|apps|designs|updater|sim)/[\w./-]+\.\w+)`", read(path))):

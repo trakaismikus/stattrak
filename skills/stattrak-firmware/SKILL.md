@@ -23,7 +23,9 @@ you show the result of each one.
 
 1. **Understand the idea.** Say it back in two or three sentences. Ask two questions at most.
    Read the files that you will change, and `docs/SAFETY.md` if the change is near the update
-   or start code.
+   or start code. Tell the person: a changed firmware is at their own risk, and the warranty
+   does not cover a device that it bricks
+   (`AGENTS.md` section 3, "Tell the person: own risk, no warranty"). Wait for a "yes".
 2. **Design the screens first** (the screens guide, `skills/stattrak-screens/SKILL.md`), if the
    change shows something new on the display.
    Make 2 or 3 different proposals, show the pictures, let the person pick.
@@ -83,7 +85,10 @@ docker run --rm -v "$PWD":/project -w /project espressif/idf:v5.4 \
 
 Only when the person asks for it. Before the first time, say this plainly:
 **"This is your own firmware. If it has a fault that the tests did not find, the device can
-become unusable. The risk is yours."** Wait for a "yes".
+become unusable. The risk is yours. The warranty does not cover a device that a changed
+firmware bricks."** Then say how large the risk is. The change does not touch the update code
+(`AGENTS.md` section 3, "Limits of what you can know")? "That is very unlikely, but it is
+still possible." It touches the update code? "The risk is much higher." Wait for a "yes".
 
 Before:
 

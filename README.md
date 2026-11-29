@@ -63,7 +63,7 @@ Your AI tool decides this for you, and tells you. Most ideas are an app.
 | **What it is** | A new screen that you add: a game, a timer, a counter | A change of the main software of the StatTrak |
 | **Good for** | Almost every new idea | Things that an app cannot do: change a built-in screen, the settings, Bluetooth |
 | **It goes on in** | Some seconds | Some minutes, with a restart |
-| **The risk** | None for the device. An app runs in a closed box | A faulty firmware can make a device unusable. See the warning below |
+| **The risk** | None for the device. An app runs in a closed box | A faulty firmware can make a device unusable, and the warranty does not cover that. See the warning below |
 | **Share it** | In the app store. Each owner installs it with one click | As a proposal on GitHub. We test it, then it is in the official firmware |
 
 > [!WARNING]
@@ -71,6 +71,11 @@ Your AI tool decides this for you, and tells you. Most ideas are an app.
 > ("bricked"). This project has many protections against that, and the simulator lets you try
 > each change on your computer first. But no test can promise that a changed firmware is safe.
 > [docs/SAFETY.md](docs/SAFETY.md) explains the risk. An app does not have this risk.
+>
+> **The warranty does not cover a modified firmware.** If a device is bricked by a firmware that
+> is not an official release (your own change, or a file from an other person), the warranty
+> does not cover it. When the change does not touch the update code (the Bluetooth firmware
+> update and the start of the device), a brick is very unlikely. But it is still possible.
 
 ## The tools
 

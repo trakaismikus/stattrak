@@ -56,6 +56,13 @@ simulator cannot test.
 
 ## Shipped
 
+- **2026-11-29: a modified firmware has no warranty.** README, docs/SAFETY.md, the Get started
+  page and the flash question of the web updater (for a file that is not an official release)
+  say it: a modified firmware is at your own risk, and the warranty does not cover a device that
+  it bricks. A brick is very unlikely if the change does not touch the update code, but it is
+  still possible. AGENTS.md (section 3) and the firmware guide tell the AI tool to say this to the
+  person before a firmware change and before it goes on a device. `tests/test_guides.py` keeps
+  the texts.
 - **2026-11-27: users get apps only from the app store or a file.** My device lists no apps to
   add (only **From file**), and "Update available" comes only from the app store. The apps in
   `updater/apps/` stay in the repository as test apps (tests, the local simulator). The web
