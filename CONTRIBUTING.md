@@ -168,7 +168,8 @@ These are the steps that it does (or that you do on the GitHub website):
 
 We can also say no: when a feature does not fit most users, makes the firmware too large,
 uses too much battery, or is a risk for the device. You can still use it on your own
-device. That is the point of open firmware.
+device. That is the point of open firmware. It is then at your own risk: the warranty does not
+cover a device that a modified firmware bricks (README, "An app or a firmware change?").
 
 ## Way 3: you have an idea, or you found a fault
 

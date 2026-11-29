@@ -49,7 +49,7 @@ wait. So:
 
 **The idea needs a firmware change**, or you do not understand the idea: do sections 1.2 to 1.4
 first. A firmware change needs the simulator part, and the person must know the risk before
-you start.
+you start: own risk, no warranty (section 3).
 
 ### 1.2 Learn who the person is
 
@@ -161,6 +161,23 @@ A firmware that was accepted cannot go back. So a firmware that (a) was accepted
 (b) cannot open the update mode after that, is a bricked device. All rules below protect
 the update mode and the start sequence.
 
+### Tell the person: own risk, no warranty
+
+A modified firmware is at the person's own risk. If it bricks the device, the **warranty does
+not cover it**. This is true for each firmware that is not an official release: a change that
+you make, and a file from an other person.
+
+Tell the person this before you start a firmware change, and again before the firmware goes on a
+device (the firmware guide, section 3). Wait for a "yes". Say it in words for their level, for
+example: "A changed firmware is at your own risk. If it makes your StatTrak unusable, the
+warranty does not cover it. My change does not touch the update code, so that is very unlikely.
+But it is still possible." The update code is the files in "Limits of what you can know"
+below, and `main/views/update_view.c` and `main/views/fw_accept_view.c`. A change that touches
+it: say that the risk is much higher.
+
+Never say that a changed firmware is safe, or that the warranty covers it. An app is not a
+firmware change: this does not apply to an app.
+
 ### Never do these things
 
 | Never | Why |
@@ -194,7 +211,8 @@ the update mode and the start sequence.
 - You cannot test on hardware. Do not say "it works on the device". Say what you tested.
 - If a change touches `components/ble_ota/`, `components/app_ble/`, `main/main.c`,
   `main/board.c`, `main/board/`, `partitions.csv` or `sdkconfig.*`: stop and tell the user
-  that this is a high-risk change, before you make it. Read `docs/SAFETY.md`.
+  that this is a high-risk change, before you make it. Read `docs/SAFETY.md`. This is the
+  update code: a brick is much more likely here, and the warranty does not cover it.
 
 ## 4. No code, an app, or a firmware change: you decide
 
@@ -305,7 +323,7 @@ you will do and why, and let them stop you.
 | | An app | A firmware change |
 | --- | --- | --- |
 | How it goes on the StatTrak | In some seconds, from the web page (My device). The StatTrak asks `INSTALL?` | The whole firmware goes on over Bluetooth. Some minutes, then a restart |
-| The risk | An app runs in a closed box. A faulty app shows an error, and after 3 errors the StatTrak switches it off. It cannot damage the device | A fault that the tests did not find can make the device unusable. The risk is the person's (the firmware guide, section 3) |
+| The risk | An app runs in a closed box. A faulty app shows an error, and after 3 errors the StatTrak switches it off. It cannot damage the device | A fault that the tests did not find can make the device unusable. The risk is the person's, and the warranty does not cover it (section 3) |
 | What the computer needs | Python only | The simulator part (550 MB). For a real device also the firmware build part (4 GB) |
 | An official firmware update later | The app stays | The official firmware replaces the change. You must build the own firmware again |
 | Take it off again | Delete the app | Install the official firmware again |
@@ -319,7 +337,9 @@ now and show you pictures."
 A text for a Beginner (a firmware change): "Your idea needs a change of the **firmware**, the
 main software of the StatTrak. An app cannot do it, because (the reason). I can make it, and
 you see it on the computer first. It takes longer, and when you put it on your StatTrak there
-is a small risk for the device. Do you want that, or do you want a simpler version as an app?"
+is a small risk for the device. That risk is yours: if a changed firmware makes the StatTrak
+unusable, the warranty does not cover it. Do you want that, or do you want a simpler version as
+an app?"
 
 ## 5. The guides
 
