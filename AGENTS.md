@@ -171,8 +171,9 @@ Tell the person this before you start a firmware change, and again before the fi
 device (the firmware guide, section 3). Wait for a "yes". Say it in words for their level, for
 example: "A changed firmware is at your own risk. If it makes your StatTrak unusable, the
 warranty does not cover it. My change does not touch the update code, so that is very unlikely.
-But it is still possible." A change that touches the update code (the files in "Limits of what
-you can know" below): say that the risk is much higher.
+But it is still possible." The update code is the files in "Limits of what you can know"
+below, and `main/views/update_view.c` and `main/views/fw_accept_view.c`. A change that touches
+it: say that the risk is much higher.
 
 Never say that a changed firmware is safe, or that the warranty covers it. An app is not a
 firmware change: this does not apply to an app.

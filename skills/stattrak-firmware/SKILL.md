@@ -87,8 +87,8 @@ Only when the person asks for it. Before the first time, say this plainly:
 **"This is your own firmware. If it has a fault that the tests did not find, the device can
 become unusable. The risk is yours. The warranty does not cover a device that a changed
 firmware bricks."** Then say how large the risk is. The change does not touch the update code
-(`AGENTS.md` section 3, "Limits of what you can know")? "That is very unlikely, but it is
-still possible." It touches the update code? "The risk is much higher." Wait for a "yes".
+(`AGENTS.md` section 3, "Tell the person: own risk, no warranty")? "That is very unlikely, but
+it is still possible." It touches the update code? "The risk is much higher." Wait for a "yes".
 
 Before:
 
