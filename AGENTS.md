@@ -163,9 +163,9 @@ the update mode and the start sequence.
 
 ### Tell the person: own risk, no warranty
 
-A modified firmware is at the person's own risk. If it bricks the device, the **warranty does
-not cover it**. This is true for each firmware that is not an official release: a change that
-you make, and a file from an other person.
+The warranty covers only the official TRIDOS firmware. Any other firmware is at the person's
+own risk: a firmware that you change, and a firmware file from another person. If it bricks the
+device, the **warranty does not cover it**.
 
 Tell the person this before you start a firmware change, and again before the firmware goes on a
 device (the firmware guide, section 3). Wait for a "yes". Say it in words for their level, for
