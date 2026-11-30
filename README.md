@@ -72,9 +72,9 @@ Your AI tool decides this for you, and tells you. Most ideas are an app.
 > each change on your computer first. But no test can promise that a changed firmware is safe.
 > [docs/SAFETY.md](docs/SAFETY.md) explains the risk. An app does not have this risk.
 >
-> **The warranty does not cover a modified firmware.** If a device is bricked by a firmware that
-> is not an official release (your own change, or a file from an other person), the warranty
-> does not cover it. When the change does not touch the update code (the Bluetooth firmware
+> **The warranty covers only the official TRIDOS firmware.** Any other firmware is at your own
+> risk: a firmware that you change, and a firmware file from another person. If it bricks the
+> device, the warranty does not cover it. When the change does not touch the update code (the Bluetooth firmware
 > update and the start of the device), a brick is very unlikely. But it is still possible.
 
 ## The tools

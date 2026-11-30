@@ -4,9 +4,9 @@
 repair it. This document tells you how the device protects itself, what can still go wrong,
 and what you must do before you put your own firmware on a device.
 
-> **Own risk, no warranty.** A modified firmware is at your own risk. If a device is bricked by a
-> firmware that is not an official release (your own change, or a file from an other person),
-> the warranty does not cover it. When the change does not touch the update code (section 3,
+> **Own risk, no warranty.** The warranty covers only the official TRIDOS firmware. Any other
+> firmware is at your own risk: a firmware that you change, and a firmware file from another
+> person. If it bricks the device, the warranty does not cover it. When the change does not touch the update code (section 3,
 > "Risk of each part of the code"), a brick is very unlikely. But it is still possible.
 
 ## 1. How a firmware update works
