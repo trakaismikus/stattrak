@@ -164,6 +164,9 @@ class StartText(unittest.TestCase):
 
     def page_text(self):
         found = re.search(r'<pre id="appPrompt">(.*?)</pre>', read("updater/start/index.html"), re.S).group(1)
+        # The copied text: an empty idea field gets its example idea (data-default), the tags go
+        found = re.sub(r'<span class="prompt__idea"[^>]*data-default="([^"]*)"[^>]*></span>', r"\1", found)
+        found = re.sub(r"<[^>]+>", "", found)
         return found.replace("&quot;", '"').replace("&amp;", "&")
 
     def test_the_readme_and_the_page_have_the_same_text(self):

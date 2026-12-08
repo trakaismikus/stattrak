@@ -56,6 +56,9 @@ simulator cannot test.
 
 ## Shipped
 
+- **2026-12-08: write your idea in the start text.** On the Get started page, "My idea:" in the
+  text for an AI tool is a field: the person writes the idea there before Copy. An empty field
+  copies the dice as the example idea. The README keeps the dice text.
 - **2026-11-29: a modified firmware has no warranty.** README, docs/SAFETY.md, the Get started
   page and the flash question of the web updater (for a file that is not an official release)
   say it: a modified firmware is at your own risk, and the warranty does not cover a device that

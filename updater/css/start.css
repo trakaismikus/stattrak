@@ -87,6 +87,16 @@
   white-space: pre-wrap;
 }
 .prompt__copy { position: absolute; top: 10px; right: 10px; padding: 6px 12px; font-size: 13px; min-height: 32px; }
+/* "My idea:" and the field for the idea, in the text for an AI tool */
+.prompt__label { color: var(--accent); font-weight: 700; }
+.prompt__idea {
+  display: inline; padding: 1px 4px; border-radius: 4px; outline: none; cursor: text;
+  color: var(--fg1); background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-bottom: 1px dashed var(--accent);
+}
+.prompt__idea:empty::before { content: attr(data-placeholder); color: var(--fg3); font-style: italic; }
+.prompt__idea:focus { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.prompt__idea:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 
 /* The text for an AI tool, at the top of the page: the steps on the left, the text on the right */
 .ai {
