@@ -56,8 +56,9 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
             <li><b>Copy this text.</b></li>
             <li><b>Paste it into an AI coding tool</b> on your computer: Claude Code, Codex, Cursor, GitHub Copilot
               (agent mode) or Gemini CLI. A chat website alone is not enough.</li>
-            <li><b>Write your idea in place of the dice.</b> The dice is an example. The AI tool makes a first version
-              and shows you a picture after some minutes. You do not need your StatTrak to start.</li>
+            <li><b>Write your idea after “My idea:”</b>, in the text. No idea yet? Leave it empty: the text then asks
+              for a dice as an example. The AI tool makes a first version and shows you a picture after some minutes.
+              You do not need your StatTrak to start.</li>
             <li class="ai__more"><a href="#own-app">How it works, step by step ↓</a></li>
           </ol>
           <div class="prompt prompt--big">
@@ -69,7 +70,7 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
 3. Make a first version of my idea and show me a picture of the screen.
 4. Ask me before you install anything on my computer. Tell me what it is and how large it is.
 
-My idea: a dice. I press the right button, and it shows a number from 1 to 6.
+<b class="prompt__label">My idea:</b> <span class="prompt__idea" id="appIdea" contenteditable="plaintext-only" role="textbox" aria-label="Your idea" aria-multiline="true" spellcheck="true" data-placeholder="[write your idea here]" data-default="a dice. I press the right button, and it shows a number from 1 to 6."></span>
 
 I may not be a programmer. Use plain words.</pre>
             <button class="btn btn--primary btn--sm prompt__copy" type="button" data-copy="appPrompt">Copy the text</button>
@@ -129,7 +130,7 @@ I may not be a programmer. Use plain words.</pre>
               <li><b>Answer two short questions.</b> The AI tool then knows how to talk with you.</li>
               <li><b>Say what you want different, or a new idea.</b> For example: <i>“A timer for the respawn wait.”</i>,
                 <i>“Count my headshots.”</i> or <i>“A small game for the break.”</i> No idea yet? Write
-                <i>“I have no idea yet”</i> in place of the dice, and the AI tool helps you to find one.</li>
+                <i>“I have no idea yet”</i> after “My idea:”, and the AI tool helps you to find one.</li>
               <li><b>The AI tool tells you how it builds it:</b> as an app or as a firmware change. You do not have to know the difference.</li>
               <li><b>Look at the pictures and try it in the simulator.</b> The simulator is the real StatTrak software on your
                 computer. You press the buttons with the arrow keys. You do not need your StatTrak for this.</li>
@@ -287,17 +288,43 @@ I may not be a programmer. Use plain words.</pre>
   </div>
 
   <script>
-    // "Copy" next to a text to paste into an AI tool
+    // The idea field in the text: write your idea in the text before you copy it.
+    // Browsers without "plaintext-only" get a normal editable field.
+    document.querySelectorAll(".prompt__idea").forEach((idea) => {
+      if (idea.contentEditable !== "plaintext-only") idea.contentEditable = "true";
+      // An empty field must be really empty, so the "[write your idea here]" hint shows again
+      idea.addEventListener("input", () => { if (!idea.textContent.trim()) idea.textContent = ""; });
+      // Paste as plain text (for the browsers with a normal editable field)
+      idea.addEventListener("paste", (e) => {
+        e.preventDefault();
+        document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
+      });
+    });
+
+    // The text to copy: an empty idea field gets the example idea (the dice), so "My idea:" is never empty
+    function textToCopy(el) {
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll(".prompt__idea").forEach((idea) => {
+        if (!idea.textContent.trim()) idea.textContent = idea.dataset.default;
+      });
+      return copy.textContent;
+    }
+
+    // "Copy" next to a text to paste into an AI tool. data-copy is the id of the text.
     document.querySelectorAll("[data-copy]").forEach((button) => {
       const label = button.textContent;
       button.addEventListener("click", async () => {
-        const text = document.getElementById(button.dataset.copy).textContent;
+        const el = document.getElementById(button.dataset.copy);
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(textToCopy(el));
           button.textContent = "Copied";
         } catch (_) {
+          // No clipboard access: show the example idea in the empty field, select the text, the person copies it
+          el.querySelectorAll(".prompt__idea").forEach((idea) => {
+            if (!idea.textContent.trim()) idea.textContent = idea.dataset.default;
+          });
           const range = document.createRange();
-          range.selectNodeContents(document.getElementById(button.dataset.copy));
+          range.selectNodeContents(el);
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
