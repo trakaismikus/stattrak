@@ -53,12 +53,12 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
         <!-- The text that starts the work with an AI tool: the first thing on the page -->
         <div class="ai" id="ai">
           <ol class="ai__steps">
-            <li><b>Copy this text.</b></li>
-            <li><b>Paste it into an AI coding tool</b> on your computer: Claude Code, Codex, Cursor, GitHub Copilot
-              (agent mode) or Gemini CLI. A chat website alone is not enough.</li>
             <li><b>Write your idea after “My idea:”</b>, in the text. No idea yet? Leave it empty: the text then asks
-              for a dice as an example. The AI tool makes a first version and shows you a picture after some minutes.
-              You do not need your StatTrak to start.</li>
+              for a dice as an example.</li>
+            <li><b>Copy the text.</b></li>
+            <li><b>Paste it into an AI coding tool</b> on your computer: Claude Code, Codex, Cursor, GitHub Copilot
+              (agent mode) or Gemini CLI. A chat website alone is not enough. The AI tool makes a first version and
+              shows you a picture after some minutes. You do not need your StatTrak to start.</li>
             <li class="ai__more"><a href="#own-app">How it works, step by step ↓</a></li>
           </ol>
           <div class="prompt prompt--big">
@@ -291,10 +291,11 @@ I may not be a programmer. Use plain words.</pre>
     // The idea field in the text: write your idea in the text before you copy it.
     // Browsers without "plaintext-only" get a normal editable field.
     document.querySelectorAll(".prompt__idea").forEach((idea) => {
-      if (idea.contentEditable !== "plaintext-only") idea.contentEditable = "true";
       // An empty field must be really empty, so the "[write your idea here]" hint shows again
       idea.addEventListener("input", () => { if (!idea.textContent.trim()) idea.textContent = ""; });
-      // Paste as plain text (for the browsers with a normal editable field)
+      if (idea.contentEditable === "plaintext-only") return;
+      idea.contentEditable = "true";
+      // Paste as plain text (the normal editable field takes the formatting too)
       idea.addEventListener("paste", (e) => {
         e.preventDefault();
         document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
