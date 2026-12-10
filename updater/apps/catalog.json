@@ -12,7 +12,7 @@
         "awake",
         "background"
       ],
-      "description": "Logs the battery voltage each 1, 2 or 5 min until the battery is empty. Can run in the background. CSV on the sync page.",
+      "description": "Records battery voltage every 1, 2, or 5 min while running, up to the log limit. Runs in background; download CSV.",
       "file": "battery-log.stapp",
       "picture": "AAAAAAAAAAAAAAAAAACA4PDw8HAwEAAAAAAAAMBAQECAAMBAQEDAAEBAwEBAAEBAwEBAAMBAQEBAAMBAQEDAAECAAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDs///388HAQAAAAAAAAA5wUFBQIA5yEhIecA4CAnoKAAAAAHAAAABwUFBQQABwEDBQUABAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAwHAwEAAAAAAAAAAAAAAAADAgICAgADAgICAwADAgICAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "settings": [
@@ -38,7 +38,7 @@
         "data",
         "background"
       ],
-      "description": "A time mark for each kill, for your video editor (CSV). Runs in the background: kills on your counter get marks too.",
+      "description": "Press START to timestamp kills for video editing (CSV). Enable in Settings > Background to mark kills from any screen.",
       "file": "clip-marks.stapp",
       "picture": "AAAAAAAAAAAAAAAAAAAAAAAAgEBAAPgAQECAAAAAAAAAAAAAAADAQEBAQADAAAAAAABAQMBAQADAQEBAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQ1hEQEAAAkwAAEBAR1hAQEAAAAAAAAOdEhETkAOekpKTkAOSkp6TkAOeBQSEhAOCgoKCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQIEBAA/AAQEAgEAAAAAAAAAAAAAAwAAAAMAAwAAAAMAAwABAgIAAwABAgIAAgICAgMAAAAAAAAAAAAAAAAA",
       "settings": []
@@ -51,7 +51,7 @@
       "permissions": [
         "counters"
       ],
-      "description": "Counts kills and headshots and shows the headshot percentage. Left button: kill, right button: headshot, hold: undo.",
+      "description": "Tracks kills, headshots, and your headshot percentage. Left button: kill. Right button: headshot. Hold either to undo.",
       "file": "headshot.stapp",
       "picture": "AAAAAAAAAAAAAIDAwCDAwIAAAAAAAAAAAAAAwAAAAMAAwEBAQEAAwEBAQMAAwEBAQIAAwEBAQEAAwAAAAMAAwEBAQMAAQEDAQEAAAAAAAAAAAAAAAAAEBAAbO3v/jv97OxsABAQAAAAAAADnoaGh5wDnpaWlJADnoaGh5wDnJCQkIwDlpaWlJwDnQYEB5wAnJOQkJwAAAAcAAAAAAAAAAAAAAAAAAAwODg8PDw8PDw8PDw4ODAAAAAAAAAMAAAAAAAMCAgICAAMAAQICAAMCAgICAAMCAgICAAMAAAEDAAAAAwAAAAAAAAAAAAAAAAAA",
       "settings": []
@@ -64,7 +64,7 @@
       "permissions": [
         "sound"
       ],
-      "description": "A reaction game: wait for GO, then press a button as fast as you can. It keeps your best time.",
+      "description": "Test your reflexes: wait for GO, then hit a button as fast as you can. Saves your best time.",
       "file": "reaction.stapp",
       "picture": "AAAAAAAAAACA4PDw8HAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDs///388HAQAAAAAAAD+/hIS/uwA/v6SkoKCAPz+EhL+/AB8/oKCxkQAAgL+/gICAIKC/v6CggB8/oKC/nwA/v4MGP7+AAAAAAAAAAAAEAwHAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "settings": []
@@ -79,7 +79,7 @@
         "awake",
         "background"
       ],
-      "description": "The wait at the respawn point in big digits. Start and pause with the right button. Flashes and chimes when you can go.",
+      "description": "Big countdown timer for respawn waits. Right button starts or pauses \u2014 flashes and chimes when you're back in.",
       "file": "respawn.stapp",
       "picture": "AAAAAAAAAAAAAAAAgIBAUHBQQICAwAAAAAAAAAAAwEBAQMAAwEBAQEAAwEBAQEAAwEBAQMAAwEBAQMAAwAAAAMAAwIAAAMAAAAAAAAAAAAAAAAAAAAAAAAD4BgEAAAAAPyAgIAABBvgAAAAAAAAnIeMlJQAnJeUlJADlRYVF5wDnoaGhIQDnoaGh5wADBAIEAwAHAAECBwAAAAAAAAAAAAAAAAAAAAAAAAADBAgIEBAQEBAICAQDAAAAAAAAAAAAAwAAAAICAwICAAMAAAADAAMCAgICAAMAAQICAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "settings": [
@@ -109,7 +109,7 @@
       "permissions": [
         "sound"
       ],
-      "description": "Times each round: the left button starts and pauses, the right button goes to the next round. It beeps at the end.",
+      "description": "Times each round. Left button starts or pauses, right button skips to the next round, and it beeps when time's up.",
       "file": "round-timer.stapp",
       "picture": "AAAAAAAAAAAAAAAAAAAAAAAAgIBAUHBQQICAwAAAAAAAAAAAwEBAQMAAwEBAQMAAwAAAAMAAwIAAAMAAwEBAQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BgEAAAAAPyAgIAABBvgAAAAAAAAnIeMlJQAnJOQkJwDnRIRE5wDnoKGiJwDnpKSk4wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADBAgIEBAQEBAICAQDAAAAAAAAAAAAAwAAAAICAwICAAMAAAADAAMCAgICAAMAAQICAAAAAAAAAAAAAAAAAAAA",
       "settings": [
@@ -143,7 +143,7 @@
       "permissions": [
         "sound"
       ],
-      "description": "An endless runner: press a button to jump over the cacti. The game gets faster. It keeps your best score.",
+      "description": "Endless runner mini-game: press a button to jump over cacti as the speed ramps up. Saves your high score.",
       "file": "runner.stapp",
       "picture": "AAAAAAAAAAAAAAAAAAAAAADg8NDw8PDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPvjw+Pj8/v//EzICAgAAAAAAAP7+EhL+7AB+/oCA/n4A/v4MGP7+AP7+DBj+/gD+/pKSgoIA/v4SEv7sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMfFwMfEQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "settings": [
@@ -165,7 +165,7 @@
       "permissions": [
         "sound"
       ],
-      "description": "A slot machine: press a button to spin. Three the same wins, with confetti and a song on the buzzer.",
+      "description": "Mini slot machine for your StatTrak. Press a button to spin \u2014 match three to win with confetti and a buzzer jingle.",
       "file": "slots.stapp",
       "picture": "AAAAAAAAAAAAAAAAAAAAAAAAAACAgEBAIOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwOCw+PTigQDA4LD49+DAAAAAAABc3pKS9mQA/v6AgICAAHz+goL+fAACAv7+AgIAXN6SkvZkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAwcHBwMBAAEDBwcHAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "settings": [
@@ -188,7 +188,7 @@
       "permissions": [
         "sound"
       ],
-      "description": "Looks like the big KILLS counter, but shows your own number. Hold a button to edit, press to change a digit.",
+      "description": "Looks just like the big KILLS counter, letting you set your own five-digit number. Hold a button to edit digits.",
       "file": "wallpaper.stapp",
       "picture": "AAAAAAAAgEBAAPgAQECAAAAAAAAAAAAAAADAAIBAQABAQMBAQADAAAAAAADAAAAAAADAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQ1hEQEAAAkwAAEBAR1hAQEAAAAAAAAOcBAgTkAOSkp6TkAOcEBAQEAOcEBAQEAOWlpaXnAOCgoKDgAOCgoKDgAOCgoKAgAOCgoKDgAAAAAAAAAQIEBAA/AAQEAgEAAAAAAAAAAAAAAQIBAgEAAwAAAAMAAwICAgIAAwICAgIAAwAAAAAAAwAAAAMAAwAAAAAAAwICAgIAAwABAgIA",
       "settings": [

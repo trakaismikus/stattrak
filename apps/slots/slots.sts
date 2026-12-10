@@ -6,7 +6,7 @@
 
 app "SLOTS"
 version 1
-description "A slot machine: press a button to spin. Three the same wins, with confetti and a song on the buzzer."
+description "Mini slot machine for your StatTrak. Press a button to spin — match three to win with confetti and a buzzer jingle."
 picture icon cherries "SLOTS"
 permission sound
 

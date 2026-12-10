@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StatTrak Screen Designer</title>
-<meta name="description" content="Draw screens for StatTrak on the real 128 x 32 pixels, with the real fonts. Then give the design to your AI tool.">
+<meta name="description" content="Sketch StatTrak screens pixel-by-pixel at 128 x 32 with the real device fonts, then send your design to an AI coding tool.">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -444,8 +444,8 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
 <div class="topbar">
   <span class="eyebrow">Screen Designer</span>
   <div class="proj">
-    <input id="projName" class="proj__name" type="text" spellcheck="false" maxlength="60" aria-label="Project name" title="Project name. Click to change it.">
-    <span class="save-state" id="saveState">Saved in this browser</span>
+    <input id="projName" class="proj__name" type="text" spellcheck="false" maxlength="60" aria-label="Project name" title="Click to rename project">
+    <span class="save-state" id="saveState">Saved in browser</span>
   </div>
   <div class="topbar__spacer"></div>
   <div class="topbar__acts">
@@ -456,15 +456,15 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
     </button>
     <span class="topbar__div"></span>
-    <button class="btn btn--ghost" id="openBtn" type="button" title="Open a design file (you can also drop the file on this page)" aria-label="Open">
+    <button class="btn btn--ghost" id="openBtn" type="button" title="Open a design file (or drop one onto this page)" aria-label="Open">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6A2 2 0 0 1 18.4 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/></svg>
       Open
     </button>
-    <button class="btn btn--ghost" id="saveBtn" type="button" title="Save the design as a file" aria-label="Save">
+    <button class="btn btn--ghost" id="saveBtn" type="button" title="Save design file" aria-label="Save">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Save
     </button>
-    <button class="btn btn--ghost" id="pngBtn" type="button" title="Save the selected screen as a 128 x 32 picture (white = on). Use it as the boot image on My device.">
+    <button class="btn btn--ghost" id="pngBtn" type="button" title="Export this screen as a 128 x 32 PNG (great for a custom boot image on My device)">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
       Download PNG
     </button>
@@ -532,7 +532,7 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
 <footer class="film">
   <div class="film__head">
     <span class="eyebrow">Screens</span>
-    <span class="film__hint">Click to edit. Double-click a name to rename. Drag to change the order.</span>
+    <span class="film__hint">Click to edit, double-click a name to rename, or drag to reorder.</span>
   </div>
   <div class="film__list" id="film"></div>
 </footer>
@@ -540,14 +540,14 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
 <!-- new screen popover -->
 <div class="pop pop--new" id="newPop" hidden>
   <div class="pop__sec">
-    <div class="btns"><button type="button" class="btn btn--ghost btn--sm" data-new="empty"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Empty screen</button></div>
+    <div class="btns"><button type="button" class="btn btn--ghost btn--sm" data-new="empty"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Blank screen</button></div>
   </div>
   <div class="pop__sec">
-    <p class="eyebrow pop__title">Copy a StatTrak screen</p>
+    <p class="eyebrow pop__title">Start from a built-in screen</p>
     <div class="btns" id="newBuiltin"></div>
   </div>
   <div class="pop__sec">
-    <button type="button" class="btn btn--ghost btn--sm" data-new="ai"><span class="ai-badge">AI</span>Get a screen from your AI tool…</button>
+    <button type="button" class="btn btn--ghost btn--sm" data-new="ai"><span class="ai-badge">AI</span>Import a screen from AI…</button>
   </div>
 </div>
 
@@ -557,24 +557,24 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
     <div class="modal__head">
       <div>
         <p class="eyebrow modal__eyebrow">New screen</p>
-        <h2 class="modal__title" id="aiTitle">Get a screen from AI</h2>
+        <h2 class="modal__title" id="aiTitle">Import a screen from AI</h2>
       </div>
       <button class="btn btn--ghost btn--icon" id="aiClose" type="button" aria-label="Close">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="modal__body">
-      <p class="note" style="margin:0 0 14px">Your AI coding tool can draw any screen of the firmware or of an app as a design. Change it here, then send it back with <b>Send to AI</b>.</p>
+      <p class="note" style="margin:0 0 14px">Ask your AI coding tool to export any existing firmware or app screen as a design. Edit it here, then send it back with <b>Send to AI</b>.</p>
       <label class="fld"><span>1. Which screen do you want?</span>
         <input type="text" id="aiWhat" maxlength="120" spellcheck="true" placeholder="the main screen of the KILLS app"></label>
-      <div class="fld"><span>2. Copy this request into your AI tool (the one in the StatTrak firmware folder)</span>
+      <div class="fld"><span>2. Copy this prompt into your AI tool (opened in the StatTrak folder)</span>
         <div class="pop__ask" id="aiAsk"></div>
-        <div class="btns"><button type="button" class="btn btn--ghost btn--sm" id="aiAskCopy">Copy request</button></div></div>
-      <label class="fld" style="margin-bottom:0"><span>3. Paste its answer here</span>
-        <textarea id="aiPaste" class="ai-paste" spellcheck="false" placeholder="The answer of the AI tool, with the design data"></textarea></label>
+        <div class="btns"><button type="button" class="btn btn--ghost btn--sm" id="aiAskCopy">Copy prompt</button></div></div>
+      <label class="fld" style="margin-bottom:0"><span>3. Paste its reply here</span>
+        <textarea id="aiPaste" class="ai-paste" spellcheck="false" placeholder="Paste the AI's reply containing the design JSON"></textarea></label>
     </div>
     <div class="modal__foot">
-      <div><p style="margin:0">The AI tool saved a design file? <button type="button" class="btn btn--ghost btn--sm" id="aiFileBtn">Add screens from a file</button></p></div>
+      <div><p style="margin:0">Did the AI save a design file instead? <button type="button" class="btn btn--ghost btn--sm" id="aiFileBtn">Import from file</button></p></div>
       <button class="btn btn--primary btn--lg" id="aiPasteAdd" type="button">Add screen</button>
     </div>
   </div>
@@ -594,37 +594,37 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
       </button>
     </div>
     <div class="modal__body">
-      <label class="fld"><span>What do you want the AI to do with these screens?</span>
-        <input type="text" id="aiRequest" maxlength="400" spellcheck="true" placeholder="Example: Add the kill streak screen. Show it after 5 fast kills."></label>
+      <label class="fld"><span>What should the AI do with these screens?</span>
+        <input type="text" id="aiRequest" maxlength="400" spellcheck="true" placeholder="Example: Add the kill streak screen and show it after 5 fast kills."></label>
       <div class="steps3">
-        <div class="st st--on" id="st1"><div class="st__badge">1</div><div><b>Copy the text</b><span>It has every screen, your notes and the exact design.</span></div></div>
-        <div class="st" id="st2"><div class="st__badge">2</div><div><b>Paste it into your AI coding tool</b><span>The one that works in the StatTrak firmware folder.</span></div></div>
-        <div class="st" id="st3"><div class="st__badge">3</div><div><b>The AI builds it</b><span>The AI saves your design and builds it.</span></div></div>
+        <div class="st st--on" id="st1"><div class="st__badge">1</div><div><b>Copy prompt</b><span>Includes every screen, your notes, and exact coordinates.</span></div></div>
+        <div class="st" id="st2"><div class="st__badge">2</div><div><b>Paste into your AI tool</b><span>Run it in your StatTrak project folder.</span></div></div>
+        <div class="st" id="st3"><div class="st__badge">3</div><div><b>Let it build</b><span>It saves your design and builds it for you.</span></div></div>
       </div>
-      <label class="chk modal__opt"><input type="checkbox" id="aiPictures"> Add each screen as a text picture (for an AI that cannot open the firmware folder)</label>
+      <label class="chk modal__opt"><input type="checkbox" id="aiPictures"> Include ASCII previews (helpful if your AI can't open the project folder)</label>
       <div class="aitext-head">
-        <span class="eyebrow">Text for your AI</span>
+        <span class="eyebrow">Prompt for your AI</span>
         <span class="meta" id="aiMeta"></span>
       </div>
-      <textarea class="aitext" id="aiText" readonly spellcheck="false" aria-label="Text for your AI"></textarea>
+      <textarea class="aitext" id="aiText" readonly spellcheck="false" aria-label="Prompt for your AI"></textarea>
     </div>
     <div class="modal__foot">
       <div>
         <div class="btns">
           <button class="btn btn--ghost" id="dlPics" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
-            Download pictures
+            Download PNGs
           </button>
           <button class="btn btn--ghost" id="saveFromSend" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Save design file
           </button>
         </div>
-        <p>Pictures help an AI that can look at images. The text has the exact positions.</p>
+        <p>Images help AI tools that support vision; the prompt already has exact pixel coordinates.</p>
       </div>
       <button class="btn btn--primary btn--lg" id="copyBtn" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span id="copyLbl">Copy text</span>
+        <span id="copyLbl">Copy prompt</span>
       </button>
     </div>
   </div>
@@ -635,7 +635,7 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
   <div class="drop__box">
     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
     <h2>Drop to open</h2>
-    <p>Let go of your StatTrak design file here.</p>
+    <p>Drop a StatTrak design file here to open it.</p>
   </div>
 </div>
 
@@ -710,17 +710,17 @@ const I = {
 const ic = (n, s = 16, w = 1.75) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 
 const TOOLS = [
-  { id: 'select', label: 'Move', key: 'V', hint: 'Click a part to pick it. Shift+click picks more parts. Drag to move. Arrow keys move 1 pixel. Delete removes.' },
-  { id: 'marquee', label: 'Select', key: 'S', hint: 'Drag a box around parts or drawn pixels. Then drag the selection or use the arrow keys to move it as a group.' },
-  { id: 'text', label: 'Text', key: 'T', hint: 'Click on the screen where the text should start.' },
-  { id: 'rect', label: 'Box', key: 'B', hint: 'Drag on the screen to draw a box.' },
-  { id: 'circle', label: 'Circle', key: 'C', hint: 'Drag from the center out to draw a circle.' },
-  { id: 'line', label: 'Line', key: 'L', hint: 'Drag on the screen to draw a line.' },
+  { id: 'select', label: 'Move', key: 'V', hint: 'Click to select, Shift+click for multiple, drag to move. Arrow keys nudge 1 px; Delete removes.' },
+  { id: 'marquee', label: 'Select', key: 'S', hint: 'Drag a box around items or pixels to move or edit them together.' },
+  { id: 'text', label: 'Text', key: 'T', hint: 'Click anywhere on the screen to place text.' },
+  { id: 'rect', label: 'Box', key: 'B', hint: 'Click and drag to draw a box.' },
+  { id: 'circle', label: 'Circle', key: 'C', hint: 'Click the center and drag out to draw a circle.' },
+  { id: 'line', label: 'Line', key: 'L', hint: 'Click and drag to draw a line.' },
   { sep: true },
-  { id: 'pencil', label: 'Draw', key: 'D', hint: 'Click or drag to switch pixels on.' },
-  { id: 'eraser', label: 'Erase', key: 'E', hint: 'Drag over drawn pixels to remove them. To remove text or a box, pick it and press Delete.' },
+  { id: 'pencil', label: 'Draw', key: 'D', hint: 'Click or drag to draw pixels.' },
+  { id: 'eraser', label: 'Erase', key: 'E', hint: 'Drag over drawn pixels to erase them. To delete text or shapes, select them and press Delete.' },
   { sep: true },
-  { id: 'trace', label: 'Trace', key: 'R', hint: 'A picture under the screen to draw over. Drag to move it. Only you see it.' }
+  { id: 'trace', label: 'Trace', key: 'R', hint: 'Place a reference image behind the grid to trace over. Only visible to you.' }
 ];
 
 /* ================================================================================================
@@ -905,8 +905,8 @@ function cleanText(raw, fontName) {
   return { text, refused };
 }
 function fontNote(fontName) {
-  if (fontName === 'numbers') return 'This font has only the digits 0 to 9 and "-".';
-  if (CAPS_FONTS.includes(fontName)) return 'This font shows capital letters only. Small letters you type become capitals.';
+  if (fontName === 'numbers') return 'Digits 0–9 and "-" only.';
+  if (CAPS_FONTS.includes(fontName)) return 'Uppercase only — lowercase letters are converted automatically.';
   return '';
 }
 /* A screen id made from its name: "Kill counter" gives killCounter. Different from the other ids. */
@@ -1320,7 +1320,7 @@ function shapeGroup(op) {
   for (let y = 0; y < H; y++) { let row = ''; for (let x = 0; x < W; x++) row += mask[y * W + x] ? '#' : '.'; rows.push(row); }
   const piece = { type: 'pixels', color: items[0].color, note: '', border: items[0].border, x: 0, y: 0, rows };
   if (!pixTrim(piece)) {
-    toast(op === 'intersect' ? 'The parts have no pixels in common. Nothing changed.' : 'No pixels are left. Nothing changed.', null, null, true);
+    toast(op === 'intersect' ? 'These items don\'t overlap. Nothing changed.' : 'No pixels left after subtracting. Nothing changed.', null, null, true);
     return;
   }
   const n = items.length;
@@ -1333,7 +1333,7 @@ function shapeGroup(op) {
     group = null; sel = at;
   });
   changed(true);
-  toastUndo(`${SHAPE_OPS[op]}: ${n} parts are one drawing now.`, entry);
+  toastUndo(`${SHAPE_OPS[op]}: merged ${n} items into one drawing.`, entry);
 }
 
 /* ================================================================================================
@@ -1561,32 +1561,32 @@ function renderScreenPanel() {
       <div class="sec__head"><h2 class="sec__title">This screen</h2><span class="kind">${cur + 1} of ${P.screens.length}</span></div>
       <label class="fld"><span>Name</span><input type="text" data-sk="name" value="${esc(s.name)}" maxlength="40"></label>
       <label class="fld"><span>What it does and when it shows</span>
-        <textarea data-sk="note" placeholder="Example: Shows the total kills. The left button adds a kill. Hold the right button to open Settings.">${esc(s.note)}</textarea></label>
-      <p class="note">The AI reads this note. Say what the left and right buttons do here, and when this screen shows.</p>
+        <textarea data-sk="note" placeholder="Example: Shows total kills. Left button adds a kill. Hold right button to open Settings.">${esc(s.note)}</textarea></label>
+      <p class="note">Your AI tool reads this note. Describe when this screen appears and what the two buttons do.</p>
     </div>
     <div class="sec">
-      <div class="sec__head"><span class="eyebrow">Parts on this screen</span><span class="kind">${s.elements.length}</span></div>
+      <div class="sec__head"><span class="eyebrow">Items on this screen</span><span class="kind">${s.elements.length}</span></div>
       ${s.elements.length ? `<ul class="parts">${s.elements.map((e, i) => `<li><button type="button" data-act="pick" data-i="${i}"${e.note ? ` title="${esc(e.note)}"` : ''}><span class="parts__n">${i + 1}</span>${ic(kindIcon[e.type], 15)}<span class="parts__t">${esc(partName(e))}${e.color ? '' : ' (black)'}</span></button></li>`).join('')}</ul>`
-      : `<p class="empty">Nothing here yet. Pick Text, Box, Circle, Line or Draw on the left.</p>`}
+      : `<p class="empty">Empty screen. Pick Text, Box, Circle, Line, or Draw on the left.</p>`}
     </div>`;
 }
-const borderSeg = (v, act = 'border') => `<div class="fld"><span>Cut-out border</span>${seg(act, [0, 1, 2, 3, 4].map(n => ({ v: n, html: n === 0 ? 'None' : n + ' px' })), v, 'seg--num')}</div>
-      <p class="note">Switches off the pixels around this part, so it stays clear on top of other parts. It follows the shape.</p>`;
+const borderSeg = (v, act = 'border') => `<div class="fld"><span>Cut-out outline</span>${seg(act, [0, 1, 2, 3, 4].map(n => ({ v: n, html: n === 0 ? 'None' : n + ' px' })), v, 'seg--num')}</div>
+      <p class="note">Clears pixels around this item so it stays readable over anything behind it.</p>`;
 function renderGroupPanel() {
   const n = group.els.length, m = group.parts.length;
   const colors = new Set(group.els.map(e => e.color)), borders = new Set(group.els.map(e => e.border || 0));
   insp.innerHTML = `
     <div class="sec">
       <div class="sec__head"><h2 class="sec__title">Selection</h2>
-        <button type="button" class="btn btn--ghost btn--sm" data-act="deselect" title="Back to the screen details (Esc)">Done</button></div>
-      <p class="note" style="margin-top:0">${n ? `${n} part${n === 1 ? '' : 's'}` : ''}${n && m ? ' and ' : ''}${m ? `pixels of ${m} drawing${m === 1 ? '' : 's'}` : ''}. Drag the box or use the arrow keys to move ${n + m === 1 ? 'it' : 'them'} together. Shift moves 8 pixels.</p>
-      <div class="fld"><span>Color</span>${seg('gcolor', [{ v: 1, html: 'White' }, { v: 0, html: 'Black (cuts out)' }], colors.size === 1 ? [...colors][0] : '')}</div>
+        <button type="button" class="btn btn--ghost btn--sm" data-act="deselect" title="Back to screen details (Esc)">Done</button></div>
+      <p class="note" style="margin-top:0">${n ? `${n} item${n === 1 ? '' : 's'}` : ''}${n && m ? ' and ' : ''}${m ? `pixels from ${m} drawing${m === 1 ? '' : 's'}` : ''}. Drag or use arrow keys to move together (hold Shift for 8 px).</p>
+      <div class="fld"><span>Color</span>${seg('gcolor', [{ v: 1, html: 'White' }, { v: 0, html: 'Black (cut-out)' }], colors.size === 1 ? [...colors][0] : '')}</div>
       ${borderSeg(borders.size === 1 ? [...borders][0] : '', 'gborder')}
-      <div class="fld"><span>Make one drawing</span>${seg('gshape', [
-        { v: 'combine', html: 'Combine', title: 'One drawing with the pixels of all parts', off: n + m < 2 },
-        { v: 'intersect', html: 'Intersect', title: 'Only the pixels that all parts have', off: n + m < 2 },
-        { v: 'subtract', html: 'Subtract', title: 'The part at the back without the parts in front of it', off: n + m < 2 }], '')}</div>
-      <p class="note">${n + m < 2 ? 'Select 2 parts or more for this.' : 'The parts become pixels (text too), so you cannot change the text after this. Subtract cuts the parts in front out of the part at the back.'}</p>
+      <div class="fld"><span>Merge into one drawing</span>${seg('gshape', [
+        { v: 'combine', html: 'Combine', title: 'Merge all selected items into one drawing', off: n + m < 2 },
+        { v: 'intersect', html: 'Intersect', title: 'Keep only pixels where all selected items overlap', off: n + m < 2 },
+        { v: 'subtract', html: 'Subtract', title: 'Cut the front items out of the back item', off: n + m < 2 }], '')}</div>
+      <p class="note">${n + m < 2 ? 'Select 2 or more items to merge.' : 'Converts selected items (including text) into editable pixels. Subtract cuts front items out of the back one.'}</p>
       <div class="btns">
         <button type="button" class="btn btn--ghost btn--sm" data-act="gdup" title="Duplicate (${MOD}+D)">${ic('dup', 14)}Duplicate</button>
         <button type="button" class="btn btn--danger-ghost btn--sm" data-act="gdel">${ic('trash', 14)}Delete</button>
@@ -1607,22 +1607,22 @@ function renderInspector() {
       <p class="note note--warn" id="textMsg" hidden></p>
       <label class="fld"><span>Font</span><select data-k="font">${fontOptions(el.font)}</select></label>
       ${fn ? `<p class="note">${esc(fn)}</p>` : ''}
-      ${el.font === 'numbers' && /[^0-9-]/.test(el.text) ? '<p class="note note--warn">The device shows a 0 for each other character in this text.</p>' : ''}
-      <div class="fld"><span>Line up text from</span>${seg('align', [
-        { v: 'left', html: ic('aLeft', 14) + 'Left' }, { v: 'center', html: ic('aCenter', 14) + 'Middle' }, { v: 'right', html: ic('aRight', 14) + 'Right' }], el.align)}</div>
+      ${el.font === 'numbers' && /[^0-9-]/.test(el.text) ? '<p class="note note--warn">Unsupported characters show up as 0 on StatTrak.</p>' : ''}
+      <div class="fld"><span>Alignment</span>${seg('align', [
+        { v: 'left', html: ic('aLeft', 14) + 'Left' }, { v: 'center', html: ic('aCenter', 14) + 'Center' }, { v: 'right', html: ic('aRight', 14) + 'Right' }], el.align)}</div>
       <div class="row2">${numF('x', xl, el.x)}${numF('y', 'Y (top)', el.y)}</div>
       <div class="fld"><span>Size</span>${seg('scale', [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ v: n, html: n + 'x' })), el.scale, 'seg--num')}</div>
-      ${el.scale >= 2 ? `<label class="chk" style="margin-bottom:12px"><input type="checkbox" data-k="gap"${el.gap ? ' checked' : ''}> Dots (a 1 pixel gap between the dots)</label>` : ''}
-      ${el.scale === 1 ? `<label class="chk" style="margin-bottom:12px"><input type="checkbox" data-k="invert"${el.invert ? ' checked' : ''}> White bar (black text on a white bar)</label>` : ''}`;
+      ${el.scale >= 2 ? `<label class="chk" style="margin-bottom:12px"><input type="checkbox" data-k="gap"${el.gap ? ' checked' : ''}> Dotted style (1 px gap between dots)</label>` : ''}
+      ${el.scale === 1 ? `<label class="chk" style="margin-bottom:12px"><input type="checkbox" data-k="invert"${el.invert ? ' checked' : ''}> Inverted bar (black text on white)</label>` : ''}`;
   } else if (el.type === 'rect') {
     const big = largestRadius(el);
     body = `
       <div class="row2">${numF('x', 'X (left)', el.x)}${numF('y', 'Y (top)', el.y)}</div>
       <div class="row2">${numF('w', 'Width', el.w, 1)}${numF('h', 'Height', el.h, 1)}</div>
       <div class="fld"><span>Style</span>${seg('fill', [{ v: 0, html: 'Outline' }, { v: 1, html: 'Filled' }], el.fill ? 1 : 0)}</div>
-      <div class="row2">${numF('radius', 'Round corners (px)', el.radius, 0, big)}
-        <div class="fld"><span>&nbsp;</span><button type="button" class="btn btn--ghost btn--sm" data-act="pill" title="The largest round corners: ${big} pixels"${big ? '' : ' disabled'}>Round ends</button></div></div>
-      <p class="note">0 to ${big} pixels. ${big} makes round ends (a pill).</p>`;
+      <div class="row2">${numF('radius', 'Corner radius (px)', el.radius, 0, big)}
+        <div class="fld"><span>&nbsp;</span><button type="button" class="btn btn--ghost btn--sm" data-act="pill" title="Maximum corner radius (${big} px)"${big ? '' : ' disabled'}>Pill shape</button></div></div>
+      <p class="note">0 to ${big} px (${big} px makes rounded pill ends).</p>`;
   } else if (el.type === 'circle') {
     body = `
       <div class="row2">${numF('x', 'Center X', el.x)}${numF('y', 'Center Y', el.y)}</div>
@@ -1646,23 +1646,23 @@ function renderInspector() {
       <div class="sec__head"><h2 class="sec__title">${esc({ text: 'Text', rect: 'Box', line: 'Line', circle: 'Circle', image: 'Picture', pixels: 'Drawing' }[el.type])}</h2>
         <button type="button" class="btn btn--ghost btn--sm" data-act="deselect" title="Back to the screen details (Esc)">Done</button></div>
       ${body}
-      <div class="fld"><span>Color</span>${seg('color', [{ v: 1, html: 'White' }, { v: 0, html: 'Black (cuts out)', title: 'Switches pixels off, on top of the parts below' }], el.color)}</div>
-      ${el.color ? '' : '<p class="note">Shown red while it is selected. It cuts out when you pick something else.</p>'}
+      <div class="fld"><span>Color</span>${seg('color', [{ v: 1, html: 'White' }, { v: 0, html: 'Black (cut-out)', title: 'Turns pixels off on top of anything underneath' }], el.color)}</div>
+      ${el.color ? '' : '<p class="note">Highlighted in red while selected; appears as black cut-out when deselected.</p>'}
       ${borderSeg(el.border || 0)}
-      <label class="fld"><span>Note for the AI</span><input type="text" data-k="note" value="${esc(el.note)}" maxlength="200" placeholder="Example: the live kill count"></label>
+      <label class="fld"><span>Note for AI</span><input type="text" data-k="note" value="${esc(el.note)}" maxlength="200" placeholder="Example: live kill count"></label>
       <div class="readout" id="readout"></div>
       <div class="btns">
-        ${el.type !== 'line' ? `<button type="button" class="btn btn--ghost btn--sm" data-act="centerx" title="Center left to right">${ic('center', 14)}Center</button>` : ''}
+        ${el.type !== 'line' ? `<button type="button" class="btn btn--ghost btn--sm" data-act="centerx" title="Center horizontally">${ic('center', 14)}Center</button>` : ''}
         <button type="button" class="btn btn--ghost btn--sm" data-act="dup" title="Duplicate (${MOD}+D)">${ic('dup', 14)}Duplicate</button>
       </div>
     </div>
     <div class="sec">
-      <div class="fld" style="margin-bottom:0"><span>Order (a later part is on top)</span>
+      <div class="fld" style="margin-bottom:0"><span>Layer order</span>
         <div class="btns">
-          <button type="button" class="btn btn--ghost btn--sm" data-act="front" title="On top of all other parts">${ic('front', 14)}To front</button>
-          <button type="button" class="btn btn--ghost btn--sm" data-act="forward" title="One step up">${ic('up', 14)}Forward</button>
-          <button type="button" class="btn btn--ghost btn--sm" data-act="backward" title="One step down">${ic('down', 14)}Back</button>
-          <button type="button" class="btn btn--ghost btn--sm" data-act="back" title="Behind all other parts">${ic('back', 14)}To back</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-act="front" title="Bring to front">${ic('front', 14)}To front</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-act="forward" title="Move up one layer">${ic('up', 14)}Forward</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-act="backward" title="Move down one layer">${ic('down', 14)}Back</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-act="back" title="Send to back">${ic('back', 14)}To back</button>
         </div>
       </div>
     </div>
@@ -1670,7 +1670,7 @@ function renderInspector() {
       <div class="btns">
         <button type="button" class="btn btn--danger-ghost btn--sm" data-act="del">${ic('trash', 14)}Delete</button>
       </div>
-      <p class="note" style="margin:12px 0 0">Tip: arrow keys move it 1 pixel. Hold Shift to move 8 pixels.</p>
+      <p class="note" style="margin:12px 0 0">Tip: arrow keys nudge 1 px (hold Shift for 8 px).</p>
     </div>`;
   syncInspector();
 }
@@ -1685,7 +1685,7 @@ function syncInspector() {
   const b = area(el);
   const out = b.x < 0 || b.y < 0 || b.x + b.w > W || b.y + b.h > H;
   ro.className = 'readout' + (out ? ' is-out' : '');
-  ro.innerHTML = `${b.w} x ${b.h} pixels &nbsp;·&nbsp; x ${b.x}–${b.x + b.w - 1}, y ${b.y}–${b.y + b.h - 1}` + (out ? '<br>Part of it is outside the screen.' : '');
+  ro.innerHTML = `${b.w} x ${b.h} px &nbsp;·&nbsp; x ${b.x}–${b.x + b.w - 1}, y ${b.y}–${b.y + b.h - 1}` + (out ? '<br>Partially outside the screen.' : '');
 }
 let textMsgT = null;
 /* The small line under the text field. It stays for some seconds, so a person can read it. */
@@ -1740,15 +1740,15 @@ insp.addEventListener('input', e => {
     let msg = '';
     if (c.refused.length) {
       const list = c.refused.map(ch => ch === ' ' ? 'space' : `"${ch}"`).join(', ');
-      msg = el.font === 'numbers' ? `Not added: ${list}. The font Numbers has only the digits 0 to 9 and "-".`
-        : `Not added: ${list}. The device fonts have only the letters A to Z, digits and the signs on a US keyboard.`;
+      msg = el.font === 'numbers' ? `Skipped ${list}: the Numbers font only supports 0–9 and "-".`
+        : `Skipped ${list}: device fonts only support A–Z, 0–9, and basic punctuation.`;
     }
     if (c.text !== t.value) {
       const pos = Math.max(0, (t.selectionStart || 0) - (t.value.length - c.text.length));
       t.value = c.text;
       try { t.setSelectionRange(pos, pos); } catch (_) { /* not all fields have a caret */ }
     }
-    if (!c.text) { showTextMsg('The text cannot be empty. To remove this part, press Delete.'); return; }
+    if (!c.text) { showTextMsg('Text can\'t be empty. Press Delete to remove it.'); return; }
     if (msg) showTextMsg(msg);
     if (c.text === el.text) return;
     beginStep(fieldKey(k), 800);
@@ -1827,7 +1827,7 @@ function renderFilm() {
         ${n > 1 ? `<button type="button" class="danger" data-fa="del" title="Delete this screen">${ic('trash', 13)}</button>` : ''}
       </div>
     </div>`).join('') +
-    `<button type="button" class="tile tile--add" id="addScreen" title="An empty screen, a copy of a StatTrak screen, or a screen from your AI tool">${ic('plus', 22, 2)}New screen<small>or get one from AI</small></button>`;
+    `<button type="button" class="tile tile--add" id="addScreen" title="Add a blank screen, copy a built-in screen, or import from AI">${ic('plus', 22, 2)}New screen<small>or import from AI</small></button>`;
   P.screens.forEach((s, i) => bufToCanvas(film.querySelector(`.tile[data-i="${i}"] canvas`), pixelsOf(s)));
 }
 function switchScreen(i) { cur = clamp(i, 0, P.screens.length - 1); sel = -1; hover = -1; group = null; refreshView(); }
@@ -1919,9 +1919,9 @@ function saveNow() {
   if (check.problems.length) console.error('StatTrak designer: the project has problems', check.problems);
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({ file, request: aiRequest }));
-    st.textContent = 'Saved in this browser'; st.className = 'save-state';
+    st.textContent = 'Saved in browser'; st.className = 'save-state';
   } catch (e) {
-    st.textContent = 'Not saved in this browser'; st.className = 'save-state is-err';
+    st.textContent = 'Couldn\'t save in browser'; st.className = 'save-state is-err';
   }
 }
 function scheduleSave() {
@@ -1957,15 +1957,15 @@ function saveFile() {
 function openText(text, fname) {
   let data;
   try { data = JSON.parse(text); } catch (e) {
-    toast(`"${fname}" was not opened.`, null, null, true, ['It is not a StatTrak design file (the text in it is not in the right form).']);
+    toast(`Couldn't open "${fname}".`, null, null, true, ['This doesn\'t look like a valid StatTrak design file.']);
     return;
   }
   let r;
-  try { r = D.normalize(data, A); } catch (e) { r = { design: null, problems: ['The file is damaged.'] }; }
+  try { r = D.normalize(data, A); } catch (e) { r = { design: null, problems: ['The file appears to be corrupted.'] }; }
   if (r.problems.length || !r.design) {
     const lines = r.problems.slice(0, 3);
-    if (r.problems.length > 3) lines.push(`And ${r.problems.length - 3} more problem${r.problems.length - 3 === 1 ? '' : 's'}.`);
-    toast(`"${fname}" was not opened. Your screens did not change. The file has these problems:`, null, null, true, lines);
+    if (r.problems.length > 3) lines.push(`Plus ${r.problems.length - 3} more issue${r.problems.length - 3 === 1 ? '' : 's'}.`);
+    toast(`Couldn't open "${fname}" — your current screens weren't changed:`, null, null, true, lines);
     return;
   }
   closeSend();
@@ -2041,7 +2041,7 @@ function updateAiText() {
 }
 function resetCopy() {
   clearTimeout(copiedT);
-  $('#copyLbl').textContent = 'Copy text';
+  $('#copyLbl').textContent = 'Copy prompt';
   $('#copyBtn').classList.remove('is-copied');
 }
 function openSend() {
@@ -2122,7 +2122,7 @@ function showHost() {
   const w = (typeof SiteFrame !== 'undefined' && SiteFrame.host) || window;
   return w.AppsTab || null;
 }
-const SHOW_HINT = 'Shows the selected screen on StatTrak until you press a button on StatTrak.';
+const SHOW_HINT = 'Previews this screen on your StatTrak until you press a button on the device.';
 function showState(text, kind) {
   const el = $('#showState');
   el.hidden = !text;
@@ -2130,7 +2130,7 @@ function showState(text, kind) {
   el.className = 'live-state' + (kind ? ' is-' + kind : '');
   $('#showWrap').className = 'show-wrap' + (kind && kind !== 'hint' ? ' is-' + kind : '');
 }
-const SHOW_OLD_FW = 'Update the firmware of StatTrak: it cannot show a screen from here.';
+const SHOW_OLD_FW = 'Update your StatTrak firmware to use live screen previews.';
 function showButton() {
   const t = showHost(), b = $('#showBtn');
   const on = !!t && t.state.conn === 'on';
@@ -2153,15 +2153,15 @@ function showButton() {
 function showChanged(buf) {
   if (!Show || Show.sending || !Show.shown) return;
   const now = Array.prototype.join.call(buf || pixelsOf(S()), '');
-  if (now === Show.shown) showState('StatTrak shows this screen until you press a button on StatTrak.', 'on');
-  else showState('StatTrak shows an older version. Press Show on StatTrak to send this one.', 'old');
+  if (now === Show.shown) showState('Showing on StatTrak until you press a button on the device.', 'on');
+  else showState('Screen has unsent changes. Click Show on StatTrak to update the display.', 'old');
 }
 async function showSend() {
   const t = showHost();
   if (!t || Show.sending || t.state.conn !== 'on') return;
   const pixels = pixelsOf(S()), key = Array.prototype.join.call(pixels, '');
   Show.sending = true;
-  showState('Sending the screen to StatTrak…');
+  showState('Sending screen to StatTrak…');
   showButton();
   let result;
   try {
@@ -2178,11 +2178,11 @@ async function showSend() {
   } else {
     Show.shown = null;
     const k = result && result.kind;
-    if (result === 'busy') showState('StatTrak is busy with an other transfer. Try again when it ends.', 'err');
+    if (result === 'busy') showState('StatTrak is busy with another transfer. Try again in a moment.', 'err');
     else if (result === 'unsupported') showState(SHOW_OLD_FW, 'err');
-    else if (k === 'waiting') showState('Answer the question on StatTrak first.', 'err');
-    else if (k === 'not in sync') showState('StatTrak does not show Apps: SYNC. Connect again from the StatTrak button.', 'err');
-    else showState('StatTrak did not show the screen. Try again.', 'err');
+    else if (k === 'waiting') showState('Confirm the prompt on your StatTrak first.', 'err');
+    else if (k === 'not in sync') showState('StatTrak isn\'t in Apps: SYNC. Reconnect from the header menu.', 'err');
+    else showState('Couldn\'t send the screen to StatTrak. Please try again.', 'err');
   }
   showButton();
 }
@@ -2270,7 +2270,7 @@ function traceOf() { return traces[S().id] || null; }
 function saveTraces() {
   const ids = new Set(P.screens.map(s => s.id));
   Object.keys(traces).forEach(k => { if (!ids.has(k)) delete traces[k]; });
-  try { localStorage.setItem(TRACE_KEY, JSON.stringify(traces)); } catch (e) { toast('The trace picture is too large to keep in this browser. It goes away when the page closes.'); }
+  try { localStorage.setItem(TRACE_KEY, JSON.stringify(traces)); } catch (e) { toast('This reference image is too large to save in your browser — it\'ll disappear when you close the tab.'); }
 }
 /* A screen got a new id (new name): its trace picture goes with it */
 function moveTrace(oldId, newId) {
@@ -2303,20 +2303,20 @@ function renderTracePanel() {
   const t = traceOf();
   insp.innerHTML = `
     <div class="sec">
-      <div class="sec__head"><h2 class="sec__title">Trace picture</h2>
-        <button type="button" class="btn btn--ghost btn--sm" data-act="tr-done" title="Back to the Move tool (Esc)">Done</button></div>
-      <p class="note" style="margin-top:0">Put a picture under this screen and draw over it: a sketch on paper, an emoji, an icon. Only you see it. It is not in the design file and not on the device.</p>
-      <div class="btns" style="margin-bottom:14px"><button type="button" class="btn btn--primary btn--sm" data-act="tr-pick">${ic('trace', 14)}${t ? 'Other picture' : 'Choose a picture'}</button></div>
+      <div class="sec__head"><h2 class="sec__title">Reference image</h2>
+        <button type="button" class="btn btn--ghost btn--sm" data-act="tr-done" title="Back to Move tool (Esc)">Done</button></div>
+      <p class="note" style="margin-top:0">Place a reference image behind the grid to trace over (a sketch, logo, or icon). It stays private in your browser and isn't saved to your StatTrak.</p>
+      <div class="btns" style="margin-bottom:14px"><button type="button" class="btn btn--primary btn--sm" data-act="tr-pick">${ic('trace', 14)}${t ? 'Change image' : 'Choose an image'}</button></div>
       ${t ? `
-      <label class="fld"><span>See-through</span><input class="range" type="range" min="10" max="100" step="5" data-tr="opacity" value="${Math.round(t.opacity * 100)}"></label>
+      <label class="fld"><span>Opacity</span><input class="range" type="range" min="10" max="100" step="5" data-tr="opacity" value="${Math.round(t.opacity * 100)}"></label>
       <div class="row2"><label class="fld"><span>Size (%)</span><input type="number" min="1" max="2000" step="5" data-tr="pct" value="${tracePct(t)}"></label>
-        <div class="fld"><span>&nbsp;</span><button type="button" class="btn btn--ghost btn--sm" data-act="tr-fith" title="The picture is as high as the screen">100 %</button></div></div>
+        <div class="fld"><span>&nbsp;</span><button type="button" class="btn btn--ghost btn--sm" data-act="tr-fith" title="Match screen height">100%</button></div></div>
       <div class="row2"><label class="fld"><span>X</span><input type="number" step="0.25" data-tr="x" value="${t.x}"></label><label class="fld"><span>Y</span><input type="number" step="0.25" data-tr="y" value="${t.y}"></label></div>
       <div class="btns">
         <button type="button" class="btn btn--ghost btn--sm" data-act="tr-fitw">Fit width</button>
         <button type="button" class="btn btn--danger-ghost btn--sm" data-act="tr-del">${ic('trash', 14)}Remove</button>
       </div>
-      <p class="note" style="margin:12px 0 0">Drag the picture to move it. Drag a corner to make it larger or smaller. 100 % = as high as the screen. Use Draw (D) to draw over it.</p>` : ''}
+      <p class="note" style="margin:12px 0 0">Drag to move or pull a corner to resize (100% matches screen height). Switch to Draw (D) to trace over it.</p>` : ''}
     </div>`;
 }
 function syncTracePanel() {
@@ -2368,7 +2368,7 @@ $('#traceIn').addEventListener('change', e => {
     if (tool !== 'trace') setTool('trace'); else renderInspector();
     placeTrace(); drawOverlay();
   };
-  img.onerror = () => { URL.revokeObjectURL(url); toast(`"${f.name}" is not a picture that this browser can open.`, null, null, true); };
+  img.onerror = () => { URL.revokeObjectURL(url); toast(`Couldn't open "${f.name}" as an image in this browser.`, null, null, true); };
   img.src = url;
 });
 
@@ -2426,20 +2426,20 @@ $('#newPop').addEventListener('click', e => {
 $('#aiAskCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(aiAsk()); $('#aiAskCopy').textContent = 'Copied'; }
   catch (e) { const r = document.createRange(); r.selectNodeContents($('#aiAsk')); const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r); $('#aiAskCopy').textContent = `Selected. Press ${MOD}+C`; }
-  setTimeout(() => { $('#aiAskCopy').textContent = 'Copy request'; }, 3000);
+  setTimeout(() => { $('#aiAskCopy').textContent = 'Copy prompt'; }, 3000);
 });
 /* The answer of an AI tool: the JSON of a design file, maybe in a ```json block with other text */
 function designFromText(text) {
   const fence = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
   let body = fence ? fence[1] : text;
   const a = body.indexOf('{'), z = body.lastIndexOf('}');
-  if (a < 0 || z < a) return { error: 'There is no design data in the text.' };
+  if (a < 0 || z < a) return { error: 'No design data found in that text.' };
   let data;
-  try { data = JSON.parse(body.slice(a, z + 1)); } catch (e) { return { error: 'The design data is not complete. Copy all of the answer.' }; }
+  try { data = JSON.parse(body.slice(a, z + 1)); } catch (e) { return { error: 'The design data looks incomplete — make sure you copied the whole reply.' }; }
   if (data && !data.screens && Array.isArray(data.elements)) data = { format: D.FORMAT_NAME, version: D.FORMAT_VERSION, name: 'From AI', screens: [data] };
   let r;
-  try { r = D.normalize(data, A); } catch (e) { r = { design: null, problems: ['The design data is damaged.'] }; }
-  if (r.problems.length || !r.design) return { error: 'The design data has problems.', lines: r.problems.slice(0, 3) };
+  try { r = D.normalize(data, A); } catch (e) { r = { design: null, problems: ['The design data appears to be corrupted.'] }; }
+  if (r.problems.length || !r.design) return { error: 'There are issues with that design data.', lines: r.problems.slice(0, 3) };
   return { screens: r.design.screens };
 }
 function openAi() { $('#aiModal').hidden = false; $('#aiWhat').focus(); }

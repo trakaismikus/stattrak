@@ -106,8 +106,8 @@ const offer = (page, name) => page.evaluate(`(() => {
 })()`);
 const storeItem = (name) => `AppsTab.state.extra["test-store"].find((i) => i.name === ${JSON.stringify(name)})`;
 
-/* The page shows the question of the device ("Answer on StatTrak") */
-const asking = (page, timeoutMs) => page.waitFor(`/Answer on StatTrak/.test((document.querySelector("#instpanel .inst__big") || {}).textContent)`, timeoutMs || 20000);
+/* The page shows the question of the device ("Confirm on StatTrak") */
+const asking = (page, timeoutMs) => page.waitFor(`/Confirm on StatTrak/.test((document.querySelector("#instpanel .inst__big") || {}).textContent)`, timeoutMs || 20000);
 
 test("connect: the apps of the device in menu order, SETTINGS last, the storage, no apps to add", { skip: SKIP }, async (t) => {
   const page = await open(t, { install: ["ROUND TIMER"], hiddenApps: [2] });
@@ -119,12 +119,12 @@ test("connect: the apps of the device in menu order, SETTINGS last, the storage,
   assert.match(await texts(page, ".status .store span").then((t) => t[0]), /^1\.1 KB \/ 24 KB$/);
   // My device lists no apps to add (also when a store gives apps): only the store and From file add apps
   assert.deepEqual(await texts(page, ".cat .row__name"), []);
-  assert.match(await page.evaluate(`document.getElementById("appsAddHint").textContent`), /Install apps from the app store, or add an app file \(\.stapp\) with From file\./);
+  assert.match(await page.evaluate(`document.getElementById("appsAddHint").textContent`), /Browse the App store to install apps, or load a \.stapp file with From file\./);
   assert.equal(await page.evaluate(`!!document.querySelector('[data-act="file"]')`), true);
   // The name of the device at the top (no version), a pencil for the Bluetooth name
   assert.equal(await page.evaluate(`document.querySelector(".status__dev").textContent`), "StatTrak");
   await act(page, '[data-act="name-edit"]');
-  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /StatTrak shows the name StatTrak in Apps: SYNC \(the standard name\)/);
+  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /Currently shown as StatTrak in Apps: SYNC \(default\)/);
   assert.equal(await page.evaluate(`!!document.querySelector('[data-name="reset"]')`), false);
   await act(page, '#modalRoot [data-name="close"]');
   assert.equal(await page.evaluate(`document.getElementById("modalRoot").hidden`), true);
@@ -144,7 +144,7 @@ test("hide and show; the last shown app cannot be hidden", { skip: SKIP }, async
   const writes = await device(page, "appWrites");
   await click(page, inRow("KILLS", '[data-act="toggle"]'));
   await page.waitFor(has(".hint"));
-  assert.equal(await page.evaluate(`document.querySelector(".hint").textContent`), "One app must stay shown.");
+  assert.equal(await page.evaluate(`document.querySelector(".hint").textContent`), "At least one app must stay visible.");
   assert.equal(await device(page, "appHidden('KILLS')"), false);
   assert.equal(await device(page, "appWrites"), writes);
   await click(page, inRow("STATS", '[data-act="toggle"]'));
@@ -175,7 +175,7 @@ test("delete asks in the page; Cancel keeps the app, Delete removes it", { skip:
   const page = await open(t, { install: ["ROUND TIMER"] });
   await connect(page);
   await click(page, inRow("ROUND TIMER", '[data-act="del"]'));
-  assert.match(await page.evaluate(`${row("ROUND TIMER")}.textContent`), /Delete ROUND TIMER and its saved values\?/);
+  assert.match(await page.evaluate(`${row("ROUND TIMER")}.textContent`), /Delete ROUND TIMER and its saved data\?/);
   await act(page, '[data-act="cancel"]');
   assert.equal(await page.evaluate(`!!document.querySelector(".row--del")`), false);
   await click(page, inRow("ROUND TIMER", '[data-act="del"]'));
@@ -196,7 +196,7 @@ test("install from the store: the question on the device first, then the transfe
   assert.deepEqual(await texts(page, ".cat .row__name"), ["REACTION"]);
   assert.equal(await page.evaluate(`document.getElementById("appsList").classList.contains("list--busy")`), true);
   assert.equal(await page.evaluate(`document.getElementById("tabFirmware").getAttribute("aria-disabled")`), "true");
-  assert.match(await page.evaluate(`document.getElementById("instpanel").textContent`), /Answer on StatTrak.*Hold the right button = yes, hold the left button = no\./);
+  assert.match(await page.evaluate(`document.getElementById("instpanel").textContent`), /Confirm on StatTrak.*Hold the right button for yes, or the left button to cancel\./);
   // The device picture plays the question and a hold of button 2 (js/device.js)
   assert.deepEqual(await page.evaluate(`(() => { const d = document.querySelector("#instpanel st-device"); return [d.getAttribute("anim"), d.getAttribute("arg"), d.getAttribute("aria-label")]; })()`),
     ["sync-question", "REACTION", "StatTrak screen: INSTALL REACTION? Hold the right button = yes"]);
@@ -215,7 +215,7 @@ test("install from the store: the question on the device first, then the transfe
   assert.equal(await page.evaluate(`${row("REACTION")}.classList.contains("row--new")`), true);
   // What the device shows now, and what the buttons do
   assert.match(await page.evaluate(`document.getElementById("donepanel").textContent`),
-    /Installed.*On StatTrak: hold the left button = SYNC MORE, hold the right button = OPEN\. OPEN closes this connection\./);
+    /Installed.*On your StatTrak, hold the left button to keep syncing or the right button to open the app \(opening it disconnects Bluetooth\)\./);
   assert.deepEqual(await page.evaluate(`(() => { const d = document.querySelector("#donepanel st-device"); return [d.getAttribute("anim"), d.getAttribute("arg"), d.getAttribute("aria-label")]; })()`),
     ["sync-installed", "REACTION", "StatTrak screen: APP INSTALLED, SYNC MORE, OPEN"]);
   assert.equal(await device(page, "display"), "APP INSTALLED");
@@ -235,7 +235,7 @@ test("OPEN on the device after the install: a calm message, not 'Connection lost
   await page.waitFor(`window.__device.appNames()[0] === "KILLS + DEAD"`);
   await device(page, "holdButton2()");
   await page.waitFor(has("#appsMain .banner--info"));
-  assert.match(await mainText(page), /REACTION is installed.*The connection ended\. OPEN on StatTrak opens the app and closes the connection\./);
+  assert.match(await mainText(page), /REACTION installed.*You opened the app on your StatTrak, which ended Bluetooth sync\./);
   assert.equal(await page.evaluate(`!!document.querySelector("#appsMain .banner--error")`), false);
   assert.equal(await device(page, "screen"), "app");
   assert.equal(await device(page, "openedApp"), 0x62e49bbb);
@@ -270,7 +270,7 @@ test("the person says no on the device: 'Not installed', Try again works", { ski
   await asking(page);
   await device(page, "holdButton1()");
   await page.waitFor(`${catRow("ROUND TIMER")}.querySelector(".res--err")`);
-  assert.match(await page.evaluate(`${catRow("ROUND TIMER")}.textContent`), /Not installed.*Declined on StatTrak or timed out/);
+  assert.match(await page.evaluate(`${catRow("ROUND TIMER")}.textContent`), /Not installed.*Canceled on StatTrak or timed out/);
   assert.deepEqual(await texts(page, `.cat .btns button`), ["Close", "Try again"]);
   assert.equal(await device(page, "appCommands.includes(0x0114)"), false, "data was sent after no");
   await click(page, `${catRow("ROUND TIMER")}.querySelector('[data-act="install"]')`);
@@ -330,7 +330,7 @@ test("old firmware: 'Update the firmware first', and the button opens the firmwa
   const page = await open(t, { apps: false, userCommands: true, version: "1.1.0", screen: "update" });
   await act(page, '[data-act="connect"]');
   await page.waitFor(`document.querySelector("#appsMain .banner--warn")`);
-  assert.match(await mainText(page), /Update the firmware first.*Firmware 1\.1\.0 has no apps\./);
+  assert.match(await mainText(page), /Update firmware first.*Firmware 1\.1\.0 doesn't support apps yet\./);
   await act(page, '#appsMain a[href="#firmware"]');
   await page.waitFor(`!document.getElementById("firmwareView").hidden`);
   assert.equal(await page.evaluate(`document.getElementById("appsView").hidden`), true);
@@ -341,14 +341,14 @@ test("firmware 1.0.1, which does not answer user commands: also 'Update the firm
   const page = await open(t, { apps: false, version: "1.0.1", screen: "update" });
   await act(page, '[data-act="connect"]');
   await page.waitFor(`document.querySelector("#appsMain .banner--warn")`);
-  assert.match(await mainText(page), /Firmware 1\.0\.1 has no apps\./);
+  assert.match(await mainText(page), /Firmware 1\.0\.1 doesn't support apps yet\./);
 });
 
 test("a device that does not show Apps: SYNC: the page says what to do on the device", { skip: SKIP }, async (t) => {
   const page = await open(t, { screen: "update" });
   await act(page, '[data-act="connect"]');
   await page.waitFor(`document.querySelector("#appsMain .banner--warn")`);
-  assert.match(await mainText(page), /StatTrak is not in Apps: SYNC.*Open Apps: SYNC on StatTrak, then connect\./);
+  assert.match(await mainText(page), /StatTrak isn't in Apps: SYNC.*Open Apps: SYNC on your StatTrak, then try connecting again\./);
   assert.match(await mainText(page), /Settings→Apps: SYNC→Hold right button/);
   assert.equal(await device(page, "gatt.connected"), false);
 });
@@ -368,14 +368,14 @@ test("a file that is not an app, a damaged app, then a good app from a file", { 
   await connect(page);
   await pickFile(page, "kills-skin.zip", `new Uint8Array([0x50, 0x4b, 3, 4])`);
   await page.waitFor(has("#appsMain .banner--error"));
-  assert.match(await mainText(page), /Not a StatTrak app.*kills-skin\.zip is not a \.stapp file\./);
+  assert.match(await mainText(page), /Not a StatTrak app.*kills-skin\.zip isn't a \.stapp file\./);
   assert.deepEqual(await texts(page, "#appsMain .banner--error button"), ["Pick another file", ""]);
   await act(page, '#appsMain .banner--error [data-act="dismiss"]');
   assert.equal(await page.evaluate(`!!document.querySelector("#appsMain .banner--error")`), false);
 
   await pickFile(page, "broken.stapp", `(() => { const b = FakeStatTrak.makeApp({ name: "BROKEN" }); b[200] ^= 1; return b; })()`);
   await page.waitFor(has("#appsMain .banner--error"));
-  assert.match(await mainText(page), /broken\.stapp is damaged\./);
+  assert.match(await mainText(page), /broken\.stapp appears to be corrupted\./);
   assert.deepEqual(await device(page, "appCommands.filter((c) => c === 0x0113)"), []);
 
   await pickFile(page, "my-app.stapp", `FakeStatTrak.makeApp({ name: "MY APP", id: 0x4242, settings: [{ name: "MODE", values: ["A", "B"] }] })`);
@@ -398,7 +398,7 @@ test("the connection is lost during an install: 'Connection lost', the tabs work
   await page.waitFor(`window.__device.syncReceived > 200`, 20000);
   await device(page, "loseConnection()");
   await page.waitFor(`document.querySelector("#appsMain .banner--error")`);
-  assert.match(await mainText(page), /Connection lost.*Turn on Apps: SYNC again, then connect\./);
+  assert.match(await mainText(page), /Connection lost.*Open Apps: SYNC on your StatTrak, then connect again\./);
   assert.equal(await page.evaluate(`document.getElementById("tabFirmware").getAttribute("aria-disabled")`), null);
   // Connect again
   await connect(page);
@@ -413,7 +413,7 @@ test("the device stops the transfer (hold button 1): 'The transfer stopped', Try
   await page.waitFor(`window.__device.syncReceived > 100`, 20000);
   await device(page, "holdButton1()");
   await page.waitFor(`${catRow("SLOTS")}.querySelector(".res--err")`);
-  assert.match(await page.evaluate(`${catRow("SLOTS")}.textContent`), /Not installed.*The transfer stopped on StatTrak\. Try again\./);
+  assert.match(await page.evaluate(`${catRow("SLOTS")}.textContent`), /Not installed.*Transfer stopped on StatTrak\. Please try again\./);
   await click(page, `${catRow("SLOTS")}.querySelector('[data-act="install"]')`);
   await asking(page);
   await device(page, "holdButton2()");
@@ -425,13 +425,13 @@ test("a format 2 app on a firmware that reads format 1 only: 'Update the firmwar
   await connect(page);
   await offer(page, "RUNNER");
   await page.waitFor(`${catRow("RUNNER")} && ${catRow("RUNNER")}.querySelector(".res--err")`);
-  assert.match(await page.evaluate(`${catRow("RUNNER")}.textContent`), /Not installed.*Update the firmware first: this app needs a newer StatTrak firmware\./);
+  assert.match(await page.evaluate(`${catRow("RUNNER")}.textContent`), /Not installed.*Update your firmware first — this app requires a newer version\./);
   assert.equal(await device(page, "appCommands.includes(0x0113)"), false, "BEGIN was sent");
   // A format 2 file
   await act(page, '[data-act="dismiss"]');
   await pickFile(page, "down.stapp", `FakeStatTrak.makeApp({ name: "DOWN", id: 0x5151, format: 2 })`);
   await page.waitFor(has("#appsMain .banner--error"));
-  assert.match(await mainText(page), /down\.stapp needs a newer firmware\. Update the firmware first\./);
+  assert.match(await mainText(page), /down\.stapp requires newer firmware\. Update your firmware first\./);
   assert.equal(await device(page, "appCommands.includes(0x0113)"), false, "BEGIN was sent");
 });
 
@@ -449,16 +449,16 @@ test("the Bluetooth name: the rules, Save, and Back to StatTrak", { skip: SKIP }
   // Empty, a space at the start, too long, a letter that is not ASCII: a message, nothing is sent
   const sent = await device(page, "appCommands.length");
   await submitName(page);
-  assert.equal(await nameMsg(), "Type a name first.");
+  assert.equal(await nameMsg(), "Enter a name first.");
   await typeName(page, " RED");
-  assert.equal(await nameMsg(), "No space at the start or at the end.");
+  assert.equal(await nameMsg(), "Don't start or end with a space.");
   assert.equal(await page.evaluate(`document.getElementById("appsName").getAttribute("aria-invalid")`), "true");
   await submitName(page);
-  assert.equal(await nameMsg(), "No space at the start or at the end.");
+  assert.equal(await nameMsg(), "Don't start or end with a space.");
   await typeName(page, "THIRTEEN CHAR");
-  assert.equal(await nameMsg(), "At most 12 characters.");
+  assert.equal(await nameMsg(), "Max 12 characters.");
   await typeName(page, "Rīga");
-  assert.match(await nameMsg(), /Use only A-Z, a-z, 0-9/);
+  assert.match(await nameMsg(), /Use standard letters, numbers/);
   assert.equal(await device(page, "appCommands.length"), sent, "a bad name was sent");
   // A good name
   await typeName(page, "Red 7");
@@ -468,7 +468,7 @@ test("the Bluetooth name: the rules, Save, and Back to StatTrak", { skip: SKIP }
   // A popup says when the name changes; OK closes it
   await page.waitFor(`!!document.querySelector("#modalRoot .modal-panel--info")`);
   assert.equal(await page.evaluate(`document.querySelector("#modalRoot .modal__text").textContent`),
-    "Name change will take place next time you open apps sync on device.");
+    "Saved. The new name will show up the next time you open Apps: SYNC on your StatTrak.");
   assert.equal(await page.evaluate(`document.activeElement.textContent`), "OK");
   await act(page, "#modalRoot [data-ok]");
   assert.equal(await page.evaluate(`document.getElementById("modalRoot").hidden && document.getElementById("modalRoot").innerHTML === ""`), true);
@@ -476,7 +476,7 @@ test("the Bluetooth name: the rules, Save, and Back to StatTrak", { skip: SKIP }
   assert.equal(await page.evaluate(`document.querySelector(".status__dev").textContent`), "Red 7");
   await act(page, '[data-act="name-edit"]');
   assert.equal(await nameMsg(), "");
-  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /StatTrak shows the name StatTrak \| Red 7 in Apps: SYNC\./);
+  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /Currently shown as StatTrak \| Red 7 in Apps: SYNC\./);
   // This start of Apps: SYNC keeps its name
   assert.equal(await device(page, "bleName()"), "StatTrak");
   await act(page, '[data-name="reset"]');
@@ -484,7 +484,7 @@ test("the Bluetooth name: the rules, Save, and Back to StatTrak", { skip: SKIP }
   await act(page, "#modalRoot [data-ok]");
   assert.equal(await page.evaluate(`document.querySelector(".status__dev").textContent`), "StatTrak");
   await act(page, '[data-act="name-edit"]');
-  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /StatTrak shows the name StatTrak in Apps: SYNC \(the standard name\)/);
+  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /Currently shown as StatTrak in Apps: SYNC \(default\)/);
   assert.equal(await page.evaluate(`!!document.querySelector('[data-name="reset"]')`), false);
   // Escape closes the popup
   await page.evaluate(`document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))`);
@@ -498,7 +498,7 @@ test("a renamed StatTrak (StatTrak | <part>) is found, and shows its name", { sk
   assert.equal(await device(page, "webDevice.name"), "StatTrak | RED 7");
   assert.equal(await page.evaluate(`document.querySelector(".status__dev").textContent`), "RED 7");
   await act(page, '[data-act="name-edit"]');
-  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /StatTrak shows the name StatTrak \| RED 7 in Apps: SYNC\./);
+  assert.match(await page.evaluate(`document.querySelector("#modalRoot .namebox").textContent`), /Currently shown as StatTrak \| RED 7 in Apps: SYNC\./);
   assert.equal(await page.evaluate(`!!document.querySelector('[data-name="reset"]')`), true);
   assert.deepEqual(await texts(page, "#appsList .row__name"), ["KILLS", "KILLS + DEAD", "STATS", "ROUND TIMER", "SETTINGS"]);
 });

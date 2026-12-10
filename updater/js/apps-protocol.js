@@ -500,9 +500,9 @@ class StatTrakApps {
      part ("" is good too: back to "StatTrak"). The rules of Apps_isDeviceNameValid() (main/apps.c). */
   static nameProblem(name) {
     if (name === "") return "";
-    if (name.length > StatTrakApps.NAME_MAX) return `At most ${StatTrakApps.NAME_MAX} characters.`;
-    if (/[^\x20-\x7E]/.test(name)) return "Use only A-Z, a-z, 0-9, spaces and the signs of an English keyboard.";
-    if (name[0] === " " || name[name.length - 1] === " ") return "No space at the start or at the end.";
+    if (name.length > StatTrakApps.NAME_MAX) return `Max ${StatTrakApps.NAME_MAX} characters.`;
+    if (/[^\x20-\x7E]/.test(name)) return "Use standard letters, numbers, spaces, and basic punctuation only.";
+    if (name[0] === " " || name[name.length - 1] === " ") return "Don't start or end with a space.";
     return "";
   }
 

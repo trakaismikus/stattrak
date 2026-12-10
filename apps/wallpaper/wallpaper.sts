@@ -8,7 +8,7 @@
 
 app "WALLPAPER"
 version 2
-description "Looks like the big KILLS counter, but shows your own number. Hold a button to edit, press to change a digit."
+description "Looks just like the big KILLS counter, letting you set your own five-digit number. Hold a button to edit digits."
 picture icon crosshair "KILLS" "WALLPAPER"
 permission sound
 

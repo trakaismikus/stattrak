@@ -132,7 +132,7 @@ test("a good update: the page shows success only after the device confirmed", { 
   await startUpdate(page, { version: "2.0.0" });
 
   // The transfer is complete, the device did not restart yet: this is not success
-  await page.waitFor(`document.getElementById("flashLabel").textContent === "Waiting for the device"`);
+  await page.waitFor(`document.getElementById("flashLabel").textContent === "Waiting for StatTrak"`);
   assert.equal(await page.evaluate(visible("successPanel")), false);
   assert.equal(await page.evaluate(visible("flashHint")), true);
   assert.notEqual(await pendingMark(page), null);
@@ -174,7 +174,7 @@ test("a firmware that waited before the transfer does not make a bad transfer a 
   await startUpdate(page, { version: "2.0.0", valid: false });
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "The device refused the file");
+  assert.equal(await noticeTitle(page), "Update didn't start");
   assert.equal(await page.evaluate(visible("successPanel")), false);
   // The earlier firmware is confirmed, thus the device keeps it
   assert.equal(await device(page, "pendingVerify"), false);
@@ -186,7 +186,7 @@ test("a device that does not answer before the transfer: the transfer does not s
   await startUpdate(page, { version: "2.0.0" });
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "The device did not answer");
+  assert.equal(await noticeTitle(page), "StatTrak didn't respond");
   assert.equal(await device(page, "startCount"), 0);
 });
 
@@ -195,7 +195,7 @@ test("a new firmware that does not answer the confirmation: a message, not an en
   await startUpdate(page, { version: "2.0.0" });
 
   await page.waitFor(visible("noticeBanner"), 20000);
-  assert.equal(await noticeTitle(page), "No answer from the device");
+  assert.equal(await noticeTitle(page), "Couldn't confirm the update");
   assert.equal(await page.evaluate(visible("successPanel")), false);
   assert.notEqual(await pendingMark(page), null);
   // The page is back at step 1, where the user can pair again
@@ -208,8 +208,8 @@ test("an answer 'yes' that was lost: the page does not say that the firmware did
   await startUpdate(page, { version: "2.0.0" });
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "Look at the device display");
-  assert.match(await text(page, "noticeBody"), /runs firmware 2\.0\.0/);
+  assert.equal(await noticeTitle(page), "Couldn't confirm the update");
+  assert.match(await text(page, "noticeBody"), /reporting firmware 2\.0\.0/);
   assert.equal(await device(page, "display"), "Complete v2.0.0");
   assert.equal(await page.evaluate(visible("successPanel")), false);
   assert.equal(await page.evaluate(`document.getElementById("noticeBanner").className`), "banner banner--warn");
@@ -223,7 +223,7 @@ test("a second confirmation while the first one waits does not hide a lost 'yes'
   await startUpdate(page, { version: "2.0.0" });
 
   await page.waitFor(visible("noticeBanner"), 20000);
-  assert.equal(await noticeTitle(page), "Look at the device display");
+  assert.equal(await noticeTitle(page), "Couldn't confirm the update");
   assert.equal(await device(page, "display"), "Complete v2.0.0");
   assert.notEqual(await pendingMark(page), null);
 });
@@ -248,13 +248,13 @@ test("a late answer of an earlier connection does not change the result of the n
 
   // The new firmware does not answer. After 6 minutes the page stops, with the confirmation still open.
   await page.waitFor(visible("noticeBanner"), 20000);
-  assert.equal(await noticeTitle(page), "No answer from the device");
+  assert.equal(await noticeTitle(page), "Couldn't confirm the update");
   await page.evaluate(`window.__oldCustom = window.__device.links[window.__device.links.length - 1].characteristics[0x8023]`);
 
   // The device answers again. The user pairs again: the firmware is confirmed.
   await page.evaluate(`window.__device.options.ignoreAccept = false`);
   await pair(page);
-  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Firmware confirmed"`);
+  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Update confirmed"`);
 
   // Then the user sends a damaged file
   await click(page, "step1NextBtn");
@@ -273,7 +273,7 @@ test("a late answer of an earlier connection does not change the result of the n
   })()`);
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "The device refused the file");
+  assert.equal(await noticeTitle(page), "Update didn't start");
   assert.equal(await pendingMark(page), null);
 });
 
@@ -310,7 +310,7 @@ test("a file that the device refuses after the transfer: no success", { skip: SK
   await startUpdate(page, { version: "2.0.0", valid: false });
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "The device refused the file");
+  assert.equal(await noticeTitle(page), "Update didn't start");
   assert.equal(await page.evaluate(visible("successPanel")), false);
   assert.equal(await device(page, "display"), "Error");
   assert.equal(await device(page, "version"), "1.0.1");
@@ -330,7 +330,7 @@ test("a new firmware that does not start: the page says that the old firmware is
   await device(page, "enterUpdateMode()");
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "The new firmware did not start");
+  assert.equal(await noticeTitle(page), "New firmware didn't start");
   assert.match(await text(page, "noticeBody"), /1\.0\.1/);
   assert.equal(await page.evaluate(visible("successPanel")), false);
 });
@@ -341,14 +341,14 @@ test("a device that does not come back: no success, and the next pairing can con
 
   // The page stops its connection tries after 5 minutes
   await page.waitFor(visible("noticeBanner"), 20000);
-  assert.equal(await noticeTitle(page), "No answer from the device");
+  assert.equal(await noticeTitle(page), "Couldn't confirm the update");
   assert.equal(await page.evaluate(visible("successPanel")), false);
   assert.notEqual(await pendingMark(page), null);
 
   // The user switches the device on and pairs again
   await device(page, "powerOn()");
   await pair(page);
-  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Firmware confirmed"`);
+  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Update confirmed"`);
   assert.equal(await device(page, "display"), "Complete v2.0.0");
   assert.equal(await pendingMark(page), null);
 });
@@ -357,12 +357,12 @@ test("the old firmware came back and the page did not see it: the next pairing t
   const page = await open(t, { version: "1.0.1", newFirmwareCrashes: true }, { speed: 60 });
   await startUpdate(page, { version: "2.0.0" });
   await page.waitFor(visible("noticeBanner"), 20000);
-  assert.equal(await noticeTitle(page), "No answer from the device");
+  assert.equal(await noticeTitle(page), "Couldn't confirm the update");
 
   await device(page, "enterUpdateMode()");
   await pair(page);
-  await page.waitFor(`document.getElementById("noticeTitle").textContent === "No new firmware on the device"`);
-  assert.match(await text(page, "noticeBody"), /runs firmware 1\.0\.1.*\(2\.0\.0\)/);
+  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Couldn't confirm the previous update"`);
+  assert.match(await text(page, "noticeBody"), /reporting firmware 1\.0\.1.*\(2\.0\.0\)/);
   assert.equal(await pendingMark(page), null);
   assert.equal(await page.evaluate(visible("successPanel")), false);
 });
@@ -395,7 +395,7 @@ test("the page was loaded again after the transfer: the next pairing confirms th
 
   await pair(page);
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "Firmware confirmed");
+  assert.equal(await noticeTitle(page), "Update confirmed");
   assert.equal(await device(page, "display"), "Complete v2.0.0");
   assert.equal(await pendingMark(page), null);
 });
@@ -443,7 +443,7 @@ test("the button for a device that shows Verifying confirms the firmware", { ski
 
   await click(page, "confirmFwBtn");
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "Firmware confirmed");
+  assert.equal(await noticeTitle(page), "Update confirmed");
   assert.equal(await device(page, "display"), "Complete v2.0.0");
 
   await click(page, "confirmFwBtn");
@@ -455,13 +455,13 @@ test("after a confirmation the device leaves: the page does not connect again", 
   await page.evaluate(`BleOta.RECONNECT_GIVE_UP_MS = 200`);
   await pair(page);
   await click(page, "confirmFwBtn");
-  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Firmware confirmed"`);
+  await page.waitFor(`document.getElementById("noticeTitle").textContent === "Update confirmed"`);
 
   const tries = await page.evaluate(`window.__device.events.filter((e) => e === "connect try").length`);
   await device(page, "pressOk()");
   await page.waitFor(visible("step1Before"));
   await new Promise((resolve) => setTimeout(resolve, 800));
-  assert.equal(await noticeTitle(page), "Firmware confirmed");
+  assert.equal(await noticeTitle(page), "Update confirmed");
   assert.equal(await page.evaluate(`window.__device.events.filter((e) => e === "connect try").length`), tries);
 });
 
@@ -472,15 +472,15 @@ test("a wrong file is refused when the user selects it", { skip: SKIP }, async (
   await dropFile(page, { project: "blink" }, "blink.bin");
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "This file cannot be used");
-  assert.match(await text(page, "noticeBody"), /blink\.bin.*project name/);
+  assert.equal(await noticeTitle(page), "Can't use this file");
+  assert.match(await text(page, "noticeBody"), /blink\.bin.*for "blink", not "stattrak"/);
   assert.equal(await page.evaluate(visible("fileCard")), false);
   assert.equal(await page.evaluate(visible("step2NextRow")), false);
 
   // A file that is too large is refused before the page reads it
   await dropFile(page, { size: 1024 * 1024 + 1 }, "large.bin");
   await page.waitFor(`document.getElementById("noticeBody").textContent.includes("large.bin")`);
-  assert.match(await text(page, "noticeBody"), /largest firmware is 1048576 bytes/);
+  assert.match(await text(page, "noticeBody"), /can't exceed 1 MB/);
   assert.equal(await page.evaluate(visible("fileCard")), false);
 
   // A good file after that is accepted, and the message goes away
@@ -502,7 +502,7 @@ test("a connection that is lost during the transfer: no success, the user can st
   await startUpdate(page, { version: "2.0.0" });
 
   await page.waitFor(visible("noticeBanner"));
-  assert.equal(await noticeTitle(page), "The transfer stopped");
+  assert.equal(await noticeTitle(page), "Update stopped");
   assert.equal(await page.evaluate(visible("successPanel")), false);
   assert.equal(await pendingMark(page), null);
   assert.equal(await device(page, "version"), "1.0.1");
@@ -587,7 +587,7 @@ test("an official release: a file that is not the release is refused; no file: t
   await page.waitFor(`document.querySelector('[data-release="1"]')`);
   await page.evaluate(`document.querySelector('[data-release="1"]').click()`);
   await page.waitFor(`document.querySelector(".release__err")`);
-  assert.match(await page.evaluate(`document.querySelector(".release__err").textContent`), /not the file of this release/);
+  assert.match(await page.evaluate(`document.querySelector(".release__err").textContent`), /didn't match the official release/);
   assert.equal(await page.evaluate(visible("fileCard")), false);
 
   // No file at the address (a page from a disk, or GitHub away): the way by hand
@@ -597,7 +597,7 @@ test("an official release: a file that is not the release is refused; no file: t
   await other.waitFor(`document.querySelector('[data-release="1"]')`);
   await other.evaluate(`document.querySelector('[data-release="1"]').click()`);
   await other.waitFor(`document.querySelector(".release__err")`);
-  assert.match(await other.evaluate(`document.querySelector(".release__err").textContent`), /Download it from GitHub, then drop it on Upload \.bin/);
+  assert.match(await other.evaluate(`document.querySelector(".release__err").textContent`), /Download it from GitHub, then drop it on the Upload \.bin tab/);
   assert.equal(await other.evaluate(`document.querySelector(".release__err a").getAttribute("href")`), "https://example.invalid/release");
   assert.equal(await other.evaluate(visible("fileCard")), false);
 });

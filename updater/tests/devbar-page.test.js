@@ -141,7 +141,7 @@ test("an app with a newer version: 'Update available' on My device, a count on t
   assert.match(await textOf(page, "#devBar .devmenu"), new RegExp(`1 update ROUND TIMER v${round.version} → v${next}`));
   // Update from the panel: the device asks, the button says so, yes installs it
   await act(page, '#devBar [data-dev="update"]');
-  await page.waitFor(`/Answer on StatTrak/.test(document.querySelector("#devBar .devbtn").textContent)`);
+  await page.waitFor(`/Confirm on StatTrak/.test(document.querySelector("#devBar .devbtn").textContent)`);
   await page.evaluate("window.__device.holdButton2()");
   await page.waitFor(`${row("ROUND TIMER")} && !${row("ROUND TIMER")}.querySelector('[data-act="update"]')`, 20000);
   assert.equal(await page.evaluate(`!!${has("#devBar .devbtn__count")}`), false);
@@ -297,7 +297,7 @@ test("the header Connect is locked while a firmware update runs", { skip: SKIP }
   await page.evaluate(`state.flashState = "verifying"; DevBar.render()`);
   await act(page, '#devBar [data-dev="toggle"]');
   assert.equal(await page.evaluate(`document.querySelector('#devBar [data-dev="connect"]').disabled`), true);
-  assert.match(await textOf(page, "#devBar .devmenu"), /A firmware update runs/);
+  assert.match(await textOf(page, "#devBar .devmenu"), /A firmware update is in progress/);
   await page.evaluate("AppsTab.api.connect()");
   assert.equal(await page.evaluate("AppsTab.state.conn"), "off");
   assert.deepEqual(await page.evaluate("window.__device.events"), []);
@@ -313,7 +313,7 @@ test("the other pages: old firmware and a failed update are explained in the pan
   await act(old, '#devBar [data-dev="connect"]');
   await old.waitFor(`AppsTab.state.conn === "oldfw"`);
   await act(old, '#devBar [data-dev="toggle"]');
-  assert.match(await textOf(old, "#devBar .devmenu"), /Update the firmware first Firmware 1\.0\.1 has no apps\./);
+  assert.match(await textOf(old, "#devBar .devmenu"), /Update firmware first Firmware 1\.0\.1 doesn't support apps yet\./);
   assert.match(await old.evaluate(`document.querySelector('#devBar a.btn').getAttribute("href")`), /^\.\.\/index\.html#firmware$/);
 
   const round = CATALOG.apps.find((a) => a.name === "ROUND TIMER");

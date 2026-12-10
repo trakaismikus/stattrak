@@ -7,7 +7,7 @@
 
 app "BATTERY LOG"
 version 1
-description "Logs the battery voltage each 1, 2 or 5 min until the battery is empty. Can run in the background. CSV on the sync page."
+description "Records battery voltage every 1, 2, or 5 min while running, up to the log limit. Runs in background; download CSV."
 picture icon lightning "BATTERY" "LOG"
 permission awake, background
 

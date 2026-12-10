@@ -5,7 +5,7 @@
 
 app "RUNNER"
 version 3
-description "An endless runner: press a button to jump over the cacti. The game gets faster. It keeps your best score."
+description "Endless runner mini-game: press a button to jump over cacti as the speed ramps up. Saves your high score."
 picture icon runner "RUNNER"
 permission sound
 

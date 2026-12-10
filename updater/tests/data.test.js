@@ -105,8 +105,8 @@ test("backup: readAll and the file of docs/DATA.md 5.3", async () => {
   // The file reads back
   const back = t.page.BackupFile.parse(JSON.stringify(file));
   assert.ok(back.file);
-  assert.equal(t.page.BackupFile.parse("{}").problem, "This file is not a StatTrak backup.");
-  assert.equal(t.page.BackupFile.parse("not json").problem, "This file is not a StatTrak backup.");
+  assert.equal(t.page.BackupFile.parse("{}").problem, "This isn't a StatTrak backup file.");
+  assert.equal(t.page.BackupFile.parse("not json").problem, "This isn't a StatTrak backup file.");
   noUpdateCommands(t.device);
 });
 
@@ -243,7 +243,7 @@ test("restore: a damaged start picture in the file does not delete the picture o
   assert.equal(bytes.length, 5, "no START_PIC section");
   const row = t.page.BackupFile.compare(file, device).find((r) => r.part === "startPicture");
   assert.equal(row.same, false);
-  assert.match(row.file, /Damaged/);
+  assert.match(row.file, /Corrupted/);
   // No picture in the file (null) still means: no picture
   const none = t.page.BackupFile.parse(JSON.stringify({ type: "stattrak-backup", version: 1, startPicture: null })).file;
   assert.deepEqual(Array.from(t.page.BackupFile.restoreData(none, device, { startPicture: true }).slice(5)), [6, 1, 0, 0]);
@@ -378,7 +378,7 @@ test("device log: newest first, the reason texts, the CSV", async () => {
   same(log[0], { reason: 0, battery: 255, firmwareChanged: false, boot: 200 });
   same(log[1], { reason: 1, battery: 99, firmwareChanged: true, boot: 199 });
   same(log[63].boot, (200 - 63) & 255);
-  assert.equal(t.page.DataCsv.reasonText(5), "Low supply (brown-out)");
+  assert.equal(t.page.DataCsv.reasonText(5), "Restarted after a voltage drop");
   assert.equal(t.page.DataCsv.batteryText(255), "USB / no battery");
   const csv = t.page.DataCsv.deviceLog(log.slice(0, 2)).split("\r\n");
   same(csv.slice(0, 3), ["Start number,Reason,Reason code,Battery,New firmware", "200,Unknown,0,USB / no battery,", "199,Turned on,1,99,yes"]);
