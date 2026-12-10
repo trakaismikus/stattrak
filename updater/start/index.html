@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StatTrak™ · Get started</title>
-  <meta name="description" content="Make your own apps and functions for your StatTrak with an AI coding tool. Update the firmware, install apps and design screens in your browser." />
+  <meta name="description" content="Create custom apps and features for your StatTrak with an AI coding tool. Update firmware, install apps, and design screens right in your browser." />
   <link rel="icon" href="../favicon.ico" sizes="32x32" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -46,20 +46,20 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
         <div class="hero__text">
           <div class="eyebrow">Get started</div>
           <h1 class="hero__title">Make your StatTrak yours.</h1>
-          <p class="hero__lead">Tell an AI coding tool your idea: an app, a game, a new function. It builds it and shows it
-            to you on your computer. You do not have to be a programmer.</p>
+          <p class="hero__lead">Describe an app, game, or feature you want, and let an AI coding tool build it for you.
+            You can preview it right on your computer — no coding experience needed.</p>
         </div>
 
         <!-- The text that starts the work with an AI tool: the first thing on the page -->
         <div class="ai" id="ai">
           <ol class="ai__steps">
-            <li><b>Write your idea after “My idea:”</b>, in the text. No idea yet? Leave it empty: the text then asks
-              for a dice as an example.</li>
-            <li><b>Copy the text.</b></li>
-            <li><b>Paste it into an AI coding tool</b> on your computer: Claude Code, Codex, Cursor, GitHub Copilot
-              (agent mode) or Gemini CLI. A chat website alone is not enough. The AI tool makes a first version and
-              shows you a picture after some minutes. You do not need your StatTrak to start.</li>
-            <li class="ai__more"><a href="#own-app">How it works, step by step ↓</a></li>
+            <li><b>Type your idea after “My idea:”</b> in the box below. Not sure yet? Leave it blank and it'll build a
+              simple dice app as a demo.</li>
+            <li><b>Copy the prompt.</b></li>
+            <li><b>Paste it into an AI coding tool</b> on your computer — Claude Code, Codex, Cursor, GitHub Copilot
+              (agent mode), or Gemini CLI. (A regular chat window isn't enough.) In a couple of minutes, it'll build a
+              first version and show you a preview of the screen. You don't even need your StatTrak nearby to start.</li>
+            <li class="ai__more"><a href="#own-app">See how it works, step by step ↓</a></li>
           </ol>
           <div class="prompt prompt--big">
             <pre id="appPrompt">I have a StatTrak kill counter. I want to make something new for it: an app, a game or a new function. Help me, step by step.
@@ -73,34 +73,36 @@ try { if (window.parent !== window && window.parent.AppsTab) document.documentEl
 <b class="prompt__label">My idea:</b> <span class="prompt__idea" id="appIdea" contenteditable="plaintext-only" role="textbox" aria-label="Your idea" aria-multiline="true" spellcheck="true" data-placeholder="[write your idea here]" data-default="a dice. I press the right button, and it shows a number from 1 to 6."></span>
 
 I may not be a programmer. Use plain words.</pre>
-            <button class="btn btn--primary btn--sm prompt__copy" type="button" data-copy="appPrompt">Copy the text</button>
+            <button class="btn btn--primary btn--sm prompt__copy" type="button" data-copy="appPrompt">Copy prompt</button>
           </div>
         </div>
 
-        <div class="eyebrow hero__or">Or use the tools in your browser</div>
+        <div class="eyebrow hero__or">Or jump straight into the browser tools</div>
         <div class="tools">
           <a class="tool" href="../index.html#firmware">
             <span class="tool__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
             <span class="tool__name">Firmware</span>
-            <span class="tool__desc">Put a new firmware on your StatTrak over Bluetooth.</span>
+            <span class="tool__desc">Update your StatTrak firmware wirelessly over Bluetooth.</span>
             <span class="tool__go">Open →</span>
           </a>
           <a class="tool" href="../index.html#device">
             <span class="tool__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
             <span class="tool__name">My device</span>
-            <span class="tool__desc">Install games and tools in a few seconds. Sort, hide and delete them.</span>
+            <span class="tool__desc">Install games and tools in seconds, or reorder, hide, and remove apps.</span>
             <span class="tool__go">Open →</span>
           </a>
           <a class="tool" href="../designer/index.html">
             <span class="tool__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
             <span class="tool__name">Designer</span>
-            <span class="tool__desc">Draw screens on the real 128 × 32 pixels, then give them to your AI tool.</span>
+            <span class="tool__desc">Sketch screens pixel-by-pixel at 128 × 32, then hand them off to your AI tool.</span>
             <span class="tool__go">Open →</span>
           </a>
         </div>
         <div class="note">
-          <b>Firmware and Apps need Bluetooth in the browser:</b> Chrome, Edge or Opera, on a computer or on an Android phone.
-          They do not work in Firefox, in Safari or on an iPhone. The Designer works in every browser.
+          <b>Browser requirement:</b> Updating firmware and syncing apps use Web Bluetooth, which works in <b>Chrome</b>
+          and <b>Edge</b> on Windows and macOS (Web Bluetooth is disabled by default in Chrome on Linux), and in
+          <b>Chrome</b>, <b>Edge</b>, or <b>Opera</b> on Android. It isn't supported in Firefox, Safari, or on iPhone.
+          Designing screens in the Designer works in any browser, though <b>Show on StatTrak</b> requires Bluetooth.
         </div>
       </section>
 
@@ -108,168 +110,196 @@ I may not be a programmer. Use plain words.</pre>
         <!-- ================= CONTENTS ================= -->
         <nav class="toc" aria-label="On this page">
           <div class="toc__title">On this page</div>
-          <a href="#own-app">Make your own app</a>
+          <a href="#own-app">Build your own app</a>
           <a href="#what">What is StatTrak?</a>
-          <a href="#firmware">Update the firmware</a>
+          <a href="#firmware">Update firmware</a>
           <a href="#apps">Install apps</a>
           <a href="#designer">Design a screen</a>
-          <a href="#device">Use the device</a>
-          <a href="#help">If something goes wrong</a>
+          <a href="#device">Controls &amp; shortcuts</a>
+          <a href="#help">Troubleshooting</a>
         </nav>
 
         <div class="guide__body">
 
           <!-- ================= OWN APP ================= -->
           <section class="sec" id="own-app">
-            <h2 class="sec__title">Make your own app or function</h2>
-            <p>An <b>AI coding tool</b> does the technical work on your computer. You say what you want, it shows you
-              pictures of the result, and you decide. <a href="#ai">The text to start is at the top of this page.</a></p>
+            <h2 class="sec__title">Build your own app or feature</h2>
+            <p>An <b>AI coding tool</b> handles all the code on your computer. You explain what you want in plain
+              English, check the screen previews it generates, and steer it until it feels right.
+              <a href="#ai">Grab the starter prompt at the top of this page.</a></p>
             <ol class="list">
-              <li><b>See a first picture after some minutes.</b> The AI tool makes a first version of your idea and shows you
-                the screen. It asks before it installs anything.</li>
-              <li><b>Answer two short questions.</b> The AI tool then knows how to talk with you.</li>
-              <li><b>Say what you want different, or a new idea.</b> For example: <i>“A timer for the respawn wait.”</i>,
-                <i>“Count my headshots.”</i> or <i>“A small game for the break.”</i> No idea yet? Write
-                <i>“I have no idea yet”</i> after “My idea:”, and the AI tool helps you to find one.</li>
-              <li><b>The AI tool tells you how it builds it:</b> as an app or as a firmware change. You do not have to know the difference.</li>
-              <li><b>Look at the pictures and try it in the simulator.</b> The simulator is the real StatTrak software on your
-                computer. You press the buttons with the arrow keys. You do not need your StatTrak for this.</li>
-              <li><b>Not happy with the look?</b> Draw the screen yourself in the <a href="../designer/index.html">Designer</a> and
-                click <b>Send to AI</b>, or ask the AI tool for new proposals.</li>
-              <li><b>Put it on your StatTrak.</b> An app: the AI tool gives you a file that ends in <code>.stapp</code>. Open
-                <a href="../index.html#device">My device</a>, connect, click <b>From file</b> and pick the file.
-                A firmware change: a file that ends in <code>.bin</code>, for the <a href="../index.html#firmware">Firmware</a> page.</li>
+              <li><b>See a preview in minutes.</b> The AI puts together a first version of your idea and shows you how
+                it looks on the display. It'll always ask before installing anything on your computer.</li>
+              <li><b>Answer two quick questions.</b> That lets the AI match how technical you want it to be.</li>
+              <li><b>Tweak it or try something new.</b> Ask for changes or pitch a fresh idea — like <i>“A respawn
+                countdown timer,”</i> <i>“Track my headshots,”</i> or <i>“A quick mini-game between rounds.”</i> Drawing
+                a blank? Type <i>“I have no idea yet”</i> after “My idea:” and it'll help you brainstorm.</li>
+              <li><b>It picks the right approach automatically.</b> First it checks if StatTrak's existing settings or
+                tools already do what you want; otherwise it builds an app or a firmware change. You don't need to worry
+                about which one to choose.</li>
+              <li><b>Preview it in the simulator.</b> You can test how your screens and button controls behave on your
+                computer using your arrow keys — it runs the same firmware with a simulated display and buttons (without
+                real Bluetooth, flash, or hardware timing; the desktop window simulator is also silent), no StatTrak
+                needed.</li>
+              <li><b>Want a specific layout?</b> Sketch the exact screen in the <a href="../designer/index.html">Designer</a>,
+                click <b>Send to AI</b>, then click <b>Copy prompt</b> and paste it into your AI tool — or just ask the
+                AI for a few layout ideas.</li>
+              <li><b>Send it to your StatTrak.</b> For an app, you'll get a <code>.stapp</code> file — open
+                <a href="../index.html#device">My device</a>, connect, and click <b>From file</b>. For a firmware
+                change, you'll get a <code>.bin</code> file to load on the <a href="../index.html#firmware">Firmware</a>
+                page.</li>
             </ol>
 
-            <h3 class="sec__sub">An app or a firmware change?</h3>
-            <p>The AI tool decides this for you, and tells you. Most ideas are an app.</p>
+            <h3 class="sec__sub">App vs. firmware change</h3>
+            <p>Your AI tool chooses the best option and explains why. Most ideas work best as an app.</p>
             <div class="table-wrap">
               <table class="table table--3">
-                <tr><th></th><th>An app</th><th>A firmware change</th></tr>
-                <tr><td>What it is</td><td>A new screen that you add: a game, a timer, a counter</td><td>A change of the main software of the StatTrak</td></tr>
-                <tr><td>Good for</td><td>Almost every new idea</td><td>Things that an app cannot do: change a built-in screen, the settings, Bluetooth</td></tr>
-                <tr><td>It goes on in</td><td>Some seconds</td><td>Some minutes, with a restart</td></tr>
-                <tr><td>The risk</td><td>None for the device. An app runs in a closed box</td><td>A faulty firmware can make a device unusable. You change the firmware at your own risk, and the warranty does not cover that</td></tr>
-                <tr><td>Share it</td><td>In the app store. Each owner installs it with one click</td><td>As a proposal on GitHub. TRIDOS tests it, then it is in the official firmware</td></tr>
+                <tr><th></th><th>App</th><th>Firmware change</th></tr>
+                <tr><td>What it is</td><td>An extra screen you add — a game, timer, or custom counter</td><td>A custom version of StatTrak's main system software</td></tr>
+                <tr><td>Best for</td><td>Almost any new idea</td><td>Things apps can't touch: editing built-in screens, system settings, or Bluetooth</td></tr>
+                <tr><td>Install time</td><td>A few seconds</td><td>A couple of minutes (restarts device)</td></tr>
+                <tr><td>Safety</td><td>Completely safe — apps run isolated from the core system</td><td>A buggy custom firmware can stop the device from starting. Custom firmware is installed at your own risk — the warranty does not cover it</td></tr>
+                <tr><td>Sharing</td><td>Upload to the App store for one-click installs by other players</td><td>Submit on GitHub — if we test and merge it, it ships in an official update</td></tr>
               </table>
             </div>
-            <p class="small">The device has two buttons, a 128 × 32 display, a buzzer and Bluetooth. It has no clock and no internet.
-              The AI tool tells you when an idea cannot work, and why.</p>
+            <p class="small">StatTrak has two buttons, a 128 × 32 monochrome screen, a buzzer, and Bluetooth — no
+              built-in clock or internet connection. If an idea hits a hardware limit, the AI will tell you and suggest
+              the closest workaround.</p>
 
-            <h3 class="sec__sub">Share your app</h3>
-            <p>Other owners can install your app with one click from the <a href="https://stattrak.tridos.design/#store">app store</a>.
-              Tell your AI tool: <i>“I want to share this app in the app store.”</i> It checks the app and gives you two files.
-              You upload them on the page <a href="https://stattrak.tridos.design/#myapps">My apps</a>. A review checks each app within 24 hours.</p>
-            <p class="small">What every app needs: its own title picture, a true description, and no error when it runs.
-              Not allowed: hate speech, attacks on real people, spam, advertising or links.
-              <a href="https://stattrak.tridos.design/legal/rules.html">The store rules.</a></p>
-            <p class="small">For AI tools and developers: the rules are in <code>AGENTS.md</code> of the firmware project, the app
-              guide in <code>skills/stattrak-app/SKILL.md</code>, the app language in <code>docs/APPS.md</code>, the app store
-              check list in <code>docs/APP_STORE.md</code>.</p>
+            <h3 class="sec__sub">Share it in the App store</h3>
+            <p>Want other StatTrak owners to try what you built? Tell your AI tool: <i>“I want to share this app in the
+              app store.”</i> It'll run the store checks and prepare your <code>.stapp</code> package and
+              <code>.sts</code> source file. Sign in to <a href="https://stattrak.tridos.design/#myapps">My apps</a>
+              with Google or GitHub and upload both files. Every submission is reviewed within 24 hours before going
+              live.</p>
+            <p class="small">Every store app needs its own title artwork, an honest description, and to run without
+              errors. Hate speech, personal attacks, spam, ads, and links aren't allowed.
+              <a href="https://stattrak.tridos.design/legal/rules.html">Read the store rules.</a></p>
+            <p class="small">For developers and AI tools: project rules live in <code>AGENTS.md</code>, the app guide in
+              <code>skills/stattrak-app/SKILL.md</code>, the scripting language in <code>docs/APPS.md</code>, and the
+              store checklist in <code>docs/APP_STORE.md</code>.</p>
           </section>
 
           <!-- ================= WHAT ================= -->
           <section class="sec" id="what">
             <h2 class="sec__title">What is StatTrak?</h2>
-            <p>StatTrak is a small kill counter for airsoft. It mounts on your replica and counts your kills and deaths.
-              It has two buttons, a small display, a buzzer and Bluetooth.</p>
-            <figure class="pic"><img src="img/product.jpg" width="1600" height="700" loading="lazy" alt="StatTrak on a Picatinny rail, with a PEQ box, and the DIY edition on a battery" /></figure>
-            <p>The software inside it, the <b>firmware</b>, is open. You can add <b>apps</b> to it (small games and tools),
-              and with an AI coding tool you can change the firmware itself.</p>
-            <p><a href="https://tridos.design/products/stattrak-hit-counter" target="_blank" rel="noreferrer">No StatTrak yet? Get one in the TRIDOS shop.</a></p>
+            <p>StatTrak is a compact airsoft kill counter that mounts right on your replica to track kills and deaths.
+              Inside, it packs two buttons, a crisp monochrome display, a buzzer, and Bluetooth.</p>
+            <figure class="pic"><img src="img/product.jpg" width="1600" height="700" loading="lazy" alt="StatTrak mounted on a Picatinny rail, alongside a PEQ box and the DIY edition on a battery" /></figure>
+            <p>Its software (the <b>firmware</b>) is open source. You can load <b>apps</b> like mini-games and timers in
+              seconds, or customize the firmware itself with an AI coding tool.</p>
+            <p><a href="https://tridos.design/products/stattrak-hit-counter" target="_blank" rel="noreferrer">Don't have a StatTrak yet? Pick one up in the TRIDOS shop.</a></p>
           </section>
 
           <!-- ================= FIRMWARE ================= -->
           <section class="sec" id="firmware">
-            <h2 class="sec__title">Update the firmware</h2>
-            <p>The <a href="../index.html#firmware">Firmware</a> page puts a firmware file on your StatTrak over Bluetooth.</p>
+            <h2 class="sec__title">Update firmware</h2>
+            <p>Use the <a href="../index.html#firmware">Firmware</a> page to update your StatTrak wirelessly over
+              Bluetooth.</p>
             <ol class="steps-grid">
               <li>
-                <img src="img/updater-pair.png" width="1100" height="772" loading="lazy" alt="Step 1: put the device in update mode and pair" />
-                <b>1. Connect.</b> On the StatTrak: Settings, then <code>Firmware: UPDATE</code>, hold the right button.
-                The display shows <code>FIRMWARE UPDATE</code>. On the page: <b>Pair device</b>, then pick <code>StatTrak</code>.
+                <img src="img/updater-pair.png" width="1100" height="772" loading="lazy" alt="Step 1: put StatTrak in update mode and connect" />
+                <b>1. Connect.</b> On your StatTrak, go to Settings → <code>Firmware: UPDATE</code> and hold the right
+                button until the screen says <code>FIRMWARE UPDATE</code>. In your browser, click <b>Pair device</b>,
+                choose <code>StatTrak</code>, then click <b>Next</b>.
               </li>
               <li>
-                <img src="img/updater-file.png" width="1100" height="772" loading="lazy" alt="Step 2: select the firmware file" />
-                <b>2. Select the file.</b> Pick an official release, or drop a firmware file (<code>.bin</code>) on the page.
-                The page refuses a file that is not a StatTrak firmware.
+                <img src="img/updater-file.png" width="1100" height="772" loading="lazy" alt="Step 2: choose a firmware version" />
+                <b>2. Choose a version.</b> Pick an official release from <b>Official releases</b>, or switch to
+                <b>Upload .bin</b> and drop your <code>.bin</code> file into the upload box. We'll check the file before
+                sending anything. Click <b>Next</b>.
               </li>
               <li>
-                <img src="img/updater-flash.png" width="1100" height="772" loading="lazy" alt="Step 3: the transfer is running" />
-                <b>3. Flash.</b> Click <b>Flash firmware</b> and confirm. Keep the device near the computer and keep the page open.
+                <img src="img/updater-flash.png" width="1100" height="772" loading="lazy" alt="Step 3: installing the update" />
+                <b>3. Install.</b> Click <b>Update firmware</b> and confirm. Keep your StatTrak nearby and leave this
+                tab open through <b>Update complete</b>.
               </li>
               <li>
-                <img src="img/updater-done.png" width="1100" height="772" loading="lazy" alt="Step 4: flash complete" />
-                <b>4. Done.</b> The StatTrak restarts and the page confirms the new firmware. The display shows
-                <code>Complete</code>. Hold a button for OK.
+                <img src="img/updater-done.png" width="1100" height="772" loading="lazy" alt="Step 4: update complete" />
+                <b>4. Done.</b> Your StatTrak restarts automatically — if the screen stays dark, turn it back on. Once
+                the page confirms the update and the screen shows <code>Complete</code>, hold a button to dismiss
+                <b>OK</b>.
               </li>
             </ol>
-            <p class="small">The old firmware stays on the device until the page confirms the new one. If a transfer stops, nothing is lost.</p>
+            <p class="small">Your previous firmware stays safe until the new one is confirmed. If the connection drops
+              midway, nothing is lost — just try again.</p>
           </section>
 
           <!-- ================= APPS ================= -->
           <section class="sec" id="apps">
             <h2 class="sec__title">Install apps</h2>
-            <p>An app is a small file (up to 4 KB): a game, a timer, a different counter. It goes on in a few seconds and the
-              firmware stays the same. An app runs in a closed box: it cannot touch the firmware update, Bluetooth or the power.</p>
-            <figure class="pic pic--dark"><img src="img/apps-screens.png" width="1600" height="268" loading="lazy" alt="Apps: SYNC on the device, the SLOTS app in the app menu, and the SLOTS game" /></figure>
+            <p>Apps are tiny add-ons (up to 4 KB) — games, timers, or custom counters — that install in seconds without
+              touching your firmware. They run isolated from the core system, so they can't interfere with Bluetooth,
+              firmware updates, or shutdown (apps with the <code>awake</code> permission can only keep automatic
+              power-off from triggering while open).</p>
+            <figure class="pic pic--dark"><img src="img/apps-screens.png" width="1600" height="268" loading="lazy" alt="Apps: SYNC on StatTrak, the SLOTS app in the menu, and the SLOTS game running" /></figure>
             <ol class="list">
-              <li><b>On the StatTrak:</b> Settings, then <code>Apps: SYNC</code>, hold the right button. The display shows <code>APP SYNC</code>.</li>
-              <li><b>On the computer:</b> open the <a href="https://stattrak.tridos.design/#store">App store</a>, click <b>Connect</b> and pick your StatTrak.</li>
-              <li>Click <b>Install</b> next to an app. An app file (<code>.stapp</code>) from somebody else: <a href="../index.html#device">My device</a>, <b>From file</b>.</li>
-              <li><b>Answer on the StatTrak.</b> It asks <code>INSTALL &lt;NAME&gt;?</code>. Hold the right button for yes, or the left button for no.</li>
+              <li><b>On your StatTrak:</b> open Settings → <code>Apps: SYNC</code> and hold the right button. The screen
+                will show <code>APP SYNC</code>.</li>
+              <li><b>In your browser:</b> open the <a href="https://stattrak.tridos.design/#store">App store</a>, click
+                <b>Connect</b> in the top right, and pick your StatTrak.</li>
+              <li>Click <b>Install</b> on any app. Have a <code>.stapp</code> file of your own? Open
+                <a href="../index.html#device">My device</a> and click <b>From file</b>.</li>
+              <li><b>Confirm on your StatTrak.</b> It will ask <code>INSTALL &lt;NAME&gt;?</code>. Hold the right button
+                for yes, or the left button to cancel.</li>
             </ol>
             <div class="pair">
-              <img src="img/apps-ask.png" width="1100" height="459" loading="lazy" alt="The page shows the question on the device: INSTALL SLOTS?" />
-              <img src="img/apps-done.png" width="1100" height="396" loading="lazy" alt="Installed: SYNC MORE or OPEN on the device" />
+              <img src="img/apps-ask.png" width="1100" height="459" loading="lazy" alt="Browser showing the confirmation prompt on StatTrak: INSTALL SLOTS?" />
+              <img src="img/apps-done.png" width="1100" height="396" loading="lazy" alt="Installed prompt on StatTrak: SYNC MORE or OPEN" />
             </div>
-            <p>On <a href="../index.html#device">My device</a> you can move, hide and delete apps, change their settings, and give your StatTrak its own
-              Bluetooth name (for example <code>StatTrak | SSG10</code>). The new name starts the next time you open <code>Apps: SYNC</code>.</p>
-            <p class="small">Apps need a firmware with the app menu. If the page says <b>Update the firmware first</b>, update the firmware first.</p>
+            <p>From <a href="../index.html#device">My device</a>, you can also reorder, hide, or delete apps, adjust app
+              settings, and give your StatTrak a custom Bluetooth name (like <code>StatTrak | SSG10</code>). Your new
+              name will show up the next time you open <code>Apps: SYNC</code>.</p>
+            <p class="small">Apps require firmware that includes the app menu. If the page asks you to update your
+              firmware first, head to the <a href="../index.html#firmware">Firmware</a> tab.</p>
           </section>
 
           <!-- ================= DESIGNER ================= -->
           <section class="sec" id="designer">
             <h2 class="sec__title">Design a screen</h2>
-            <p>You know exactly how a screen must look? Draw it in the <a href="../designer/index.html">Designer</a>.</p>
-            <figure class="pic"><img src="img/designer.png" width="1600" height="968" loading="lazy" alt="The Screen Designer: a kill counter screen on the pixel grid, the tools on the left, the screens at the bottom" /></figure>
+            <p>Have an exact layout in mind? Draw it yourself in the <a href="../designer/index.html">Designer</a>.</p>
+            <figure class="pic"><img src="img/designer.png" width="1600" height="968" loading="lazy" alt="The Screen Designer showing a kill counter layout on the pixel grid, tools on the left, and screens along the bottom" /></figure>
             <ul class="list">
-              <li><b>Real pixels, real fonts.</b> You draw on the 128 × 32 pixels of the device, with its fonts.</li>
-              <li><b>As many screens as you want.</b> Write for each screen what it does: when it shows, and what the two buttons do.</li>
-              <li><b>Your work is safe.</b> The page keeps your work in this browser. <b>Save</b> gives you a file.</li>
-              <li><b>Send to AI.</b> Say in one line what you want, copy the text and paste it into your AI coding tool. It builds exactly what you drew.</li>
+              <li><b>Exact pixels and fonts.</b> Draw directly on StatTrak's 128 × 32 pixel grid using the real device
+                fonts.</li>
+              <li><b>Multi-screen layouts.</b> Add as many screens as you need and jot down notes on what each screen
+                and button should do.</li>
+              <li><b>Auto-saved locally.</b> Your project stays saved in your browser, and <b>Save</b> lets you export a
+                backup file anytime.</li>
+              <li><b>Hand off to AI.</b> Describe what you want in a sentence, click <b>Send to AI</b>, then click
+                <b>Copy prompt</b> and paste it into your AI coding tool to build your exact design.</li>
             </ul>
           </section>
 
           <!-- ================= DEVICE ================= -->
           <section class="sec" id="device">
-            <h2 class="sec__title">Use the device</h2>
-            <figure class="pic pic--dark"><img src="img/device-screens.png" width="1600" height="375" loading="lazy" alt="The four main views: Total, Kill / Dead, Stats and Settings" /></figure>
+            <h2 class="sec__title">Controls &amp; shortcuts</h2>
+            <figure class="pic pic--dark"><img src="img/device-screens.png" width="1600" height="375" loading="lazy" alt="The four main views on StatTrak: Total, Kill / Dead, Stats, and Settings" /></figure>
             <div class="table-wrap">
               <table class="table">
-                <tr><th>Do this</th><th>Result</th></tr>
-                <tr><td>Hold both buttons</td><td>Power on / power off</td></tr>
-                <tr><td>Short press on both buttons</td><td>The app menu: KILLS, KILLS + DEAD, STATS, your apps, SETTINGS</td></tr>
-                <tr><td>App menu: left button / right button</td><td>Previous / next app. Both buttons, or wait 3 seconds: open it</td></tr>
-                <tr><td>Total view: short press / long press</td><td>+1 kill / −1 kill</td></tr>
-                <tr><td>Settings: short press left / right button</td><td>Up / down</td></tr>
-                <tr><td>Settings: long press left / right button</td><td>Previous / next value, or start the action</td></tr>
-                <tr><td>A button on the display (YES, NO, OK, BACK…)</td><td>Hold the round button under it until it fills. A short press does nothing</td></tr>
-                <tr><td>Hold both buttons for 10 seconds while you switch it on</td><td>Firmware update mode (the rescue way)</td></tr>
+                <tr><th>Action</th><th>What happens</th></tr>
+                <tr><td>Hold both buttons</td><td>Turn on or turn off</td></tr>
+                <tr><td>Short press both buttons</td><td>Open the app menu: KILLS, KILLS + DEAD, STATS, your apps, and SETTINGS</td></tr>
+                <tr><td>In the app menu: left / right button</td><td>Cycle through apps. Press both buttons (or wait 3 seconds) to open</td></tr>
+                <tr><td>On Total view: short press / long press</td><td>+1 kill / −1 kill</td></tr>
+                <tr><td>In Settings: short press left / right</td><td>Move up / down</td></tr>
+                <tr><td>In Settings: long press left / right</td><td>Change a value or run the selected action</td></tr>
+                <tr><td>On-screen prompts (YES, NO, OK, BACK…)</td><td>Hold the button underneath until the bar fills — a quick tap won't trigger it</td></tr>
+                <tr><td>Hold both buttons for 10 seconds while powering on</td><td>Recovery update mode (use if the normal menu won't open)</td></tr>
               </table>
             </div>
           </section>
 
           <!-- ================= HELP ================= -->
           <section class="sec" id="help">
-            <h2 class="sec__title">If something goes wrong</h2>
+            <h2 class="sec__title">Troubleshooting</h2>
             <div class="table-wrap">
               <table class="table">
-                <tr><th>What you see</th><th>What to do</th></tr>
-                <tr><td>The page does not find the StatTrak</td><td>Use Chrome, Edge or Opera, and switch on Bluetooth. Open <code>Firmware: UPDATE</code> or <code>Apps: SYNC</code> on the device first</td></tr>
-                <tr><td><code>Error</code>, or the transfer stops</td><td>Nothing is lost. The old firmware is still there. Start again</td></tr>
-                <tr><td><code>Verifying...</code> does not go away</td><td>Switch the device off (hold both buttons). It starts with the old firmware again</td></tr>
-                <tr><td>The device does not work as before</td><td>Hold both buttons for 10 seconds while you switch it on. The update mode opens. Install the official firmware</td></tr>
+                <tr><th>Problem</th><th>What to try</th></tr>
+                <tr><td>Browser can't find StatTrak</td><td>Make sure you're using Chrome or Edge on Windows/macOS (or Chrome, Edge, or Opera on Android) with Bluetooth turned on, and open <code>Firmware: UPDATE</code> or <code>Apps: SYNC</code> on the device first.</td></tr>
+                <tr><td><code>Error</code>, or an update stops halfway</td><td>Nothing is lost — your old firmware is still intact. Just start the update again.</td></tr>
+                <tr><td>Stuck on <code>Verifying...</code></td><td>To finish the update, click <b>Pair device</b> again and use <b>Screen stuck on “Verifying…”?</b> if the page doesn't confirm it automatically. To cancel and return to your previous firmware instead, hold both buttons to turn the device off, then turn it back on.</td></tr>
+                <tr><td>Device isn't behaving normally</td><td>Hold both buttons for 10 seconds while turning it on to enter recovery update mode, then install the latest official firmware.</td></tr>
               </table>
             </div>
           </section>
@@ -279,7 +309,7 @@ I may not be a programmer. Use plain words.</pre>
     </main>
 
     <footer class="footer">
-      <div>StatTrak kill counter by TRIDOS.DESIGN × JZ. Open firmware (GPL-3.0-or-later). You change the firmware at your own risk.</div>
+      <div>StatTrak kill counter by TRIDOS.DESIGN × JZ. Open-source firmware (GPL-3.0-or-later). Custom firmware is installed at your own risk.</div>
       <div class="footer__right">
         <!-- site:footer -->
         <a href="https://tridos.design/products/stattrak-hit-counter" target="_blank" rel="noreferrer" class="footer__brand">TRIDOS.DESIGN</a>

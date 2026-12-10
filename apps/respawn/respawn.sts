@@ -12,7 +12,7 @@
 
 app "RESPAWN TIMER"
 version 3
-description "The wait at the respawn point in big digits. Start and pause with the right button. Flashes and chimes when you can go."
+description "Big countdown timer for respawn waits. Right button starts or pauses — flashes and chimes when you're back in."
 picture icon stopwatch "RESPAWN" "TIMER"
 permission sound, awake, background
 

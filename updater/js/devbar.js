@@ -52,7 +52,7 @@ const DevBar = (() => {
     const count = d.updates ? d.updates.length : 0;
     const label = `StatTrak ${d.name} connected` + (count ? `, ${count} update${count > 1 ? "s" : ""}` : "");
     return `<button class="devbtn${waiting ? " devbtn--wait" : ""}" type="button" data-dev="toggle" aria-expanded="${open}" aria-haspopup="dialog" aria-label="${esc(label)}">` +
-      `<span class="devbtn__dot"></span><span class="devbtn__name">${waiting ? "Answer on StatTrak" : esc(d.name)}</span>` +
+      `<span class="devbtn__dot"></span><span class="devbtn__name">${waiting ? "Confirm on StatTrak" : esc(d.name)}</span>` +
       (count ? `<span class="devbtn__count">${count}</span>` : "") + `${icon(CHEV, 14)}</button>`;
   }
 
@@ -61,15 +61,15 @@ const DevBar = (() => {
       // The messages of My device (old firmware, connection lost, not in Apps: SYNC): here too,
       // because the other pages have no My device view
       if (d.oldfw) {
-        return '<div class="devmenu" role="dialog" aria-label="Update the firmware first"><div class="devmenu__head"><span class="devmenu__title">Update the firmware first</span></div>' +
-          `<p class="devmenu__msg">Firmware ${esc(d.oldfw)} has no apps.</p>` +
+        return '<div class="devmenu" role="dialog" aria-label="Update firmware first"><div class="devmenu__head"><span class="devmenu__title">Update firmware first</span></div>' +
+          `<p class="devmenu__msg">Firmware ${esc(d.oldfw)} doesn't support apps yet.</p>` +
           `<a class="btn btn--primary" href="${page("firmware")}" data-dev="close">Update firmware</a></div>`;
       }
       return '<div class="devmenu" role="dialog" aria-label="Connect StatTrak"><div class="devmenu__head"><span class="devmenu__title">Connect StatTrak</span></div>' +
         (d.banner ? `<p class="devmenu__msg devmenu__msg--${esc(d.banner.kind)}"><b>${esc(d.banner.title)}</b>${d.banner.body ? " " + esc(d.banner.body) : ""}</p>` : "") +
         SiteUI.crumbs(["Settings", "Apps: SYNC", "Hold right button"]) +
         `<button class="btn btn--primary" type="button" data-dev="connect"${d.connecting || d.locked ? " disabled" : ""}>${icon(BT)}Connect</button>` +
-        (d.locked ? '<p class="devmenu__note">A firmware update runs. Wait until it is complete.</p>' : '<p class="devmenu__note">For a firmware update, open the Firmware tab.</p>') + "</div>";
+        (d.locked ? '<p class="devmenu__note">A firmware update is in progress. Wait until it finishes.</p>' : '<p class="devmenu__note">Need to update firmware? Use the Firmware tab.</p>') + "</div>";
     }
     let h = `<div class="devmenu" role="dialog" aria-label="Your StatTrak"><div class="devmenu__head"><span class="devbtn__dot"></span>` +
       `<span class="devmenu__title">${esc(d.name)}</span><span class="devmenu__state">${d.kind === "fw" ? "Update mode" : "Connected"}</span></div>` +
@@ -87,7 +87,7 @@ const DevBar = (() => {
         d.updates.map((u) => {
           const mine = d.inst && d.inst.key === u.item.key;
           const room = apps().roomFor(u.item);
-          const act = mine ? `<span class="devmenu__wait">${d.inst.phase === "transfer" ? Math.round(d.inst.pct) + "%" : "Answer on StatTrak"}</span>`
+          const act = mine ? `<span class="devmenu__wait">${d.inst.phase === "transfer" ? Math.round(d.inst.pct) + "%" : "Confirm on StatTrak"}</span>`
             : room ? `<span class="devmenu__v">${esc(room.text)}</span>`
             : `<button class="btn btn--primary btn--sm" type="button" data-dev="update" data-id="${u.app.id}"${d.busy ? " disabled" : ""}>Update</button>`;
           const err = d.err && d.err.key === u.item.key ? `<div class="devmenu__msg devmenu__msg--error">${esc(d.err.text)}</div>` : "";

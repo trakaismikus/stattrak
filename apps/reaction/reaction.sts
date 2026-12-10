@@ -5,7 +5,7 @@
 
 app "REACTION"
 version 2
-description "A reaction game: wait for GO, then press a button as fast as you can. It keeps your best time."
+description "Test your reflexes: wait for GO, then hit a button as fast as you can. Saves your best time."
 picture icon lightning "REACTION"
 permission sound
 

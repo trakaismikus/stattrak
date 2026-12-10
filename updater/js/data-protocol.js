@@ -78,8 +78,8 @@ const FrameBuffer = (() => {
 /* The texts of the device log (docs/DATA.md section 3) and the CSV files */
 const DataCsv = (() => {
   // Why the device started. The reason says how the run before it ended.
-  const REASONS = ["Unknown", "Turned on", "Restart (software or firmware update)", "Crash", "Watchdog (the firmware stopped)",
-    "Low supply (brown-out)", "Woke from sleep", "Other"];
+  const REASONS = ["Unknown", "Turned on", "Restarted (update or software)", "Crash", "Froze and restarted",
+    "Restarted after a voltage drop", "Woke from sleep", "Other"];
   const reasonText = (reason) => REASONS[reason] || "Unknown";
   const batteryText = (battery) => (battery === 255 ? "USB / no battery" : battery + "%");
 
@@ -181,9 +181,9 @@ const BackupFile = (() => {
      values are checked when the restore data is made: a value that is not correct stays out. */
   function parse(text) {
     let data;
-    try { data = JSON.parse(text); } catch (_) { return { problem: "This file is not a StatTrak backup." }; }
-    if (!data || typeof data !== "object" || data.type !== "stattrak-backup") return { problem: "This file is not a StatTrak backup." };
-    if (data.version !== 1) return { problem: "This backup is from a newer page. Use the newest page." };
+    try { data = JSON.parse(text); } catch (_) { return { problem: "This isn't a StatTrak backup file." }; }
+    if (!data || typeof data !== "object" || data.type !== "stattrak-backup") return { problem: "This isn't a StatTrak backup file." };
+    if (data.version !== 1) return { problem: "This backup was created with a newer version of this site. Refresh or open the latest version." };
     const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
     const file = {
       type: data.type, version: 1, created: String(data.created || ""), firmware: String(data.firmware || ""),
@@ -253,7 +253,7 @@ const BackupFile = (() => {
       if (!file.startPicture) section(SECTION.START_PIC, [0]);
       else section(SECTION.START_PIC, [file.startPicture.show ? 1 : 2, ...file.startPicture.pixels]);
     }
-    if (out.length > MAX_RESTORE) throw new Error("The backup is too large to restore");
+    if (out.length > MAX_RESTORE) throw new Error("This backup is too large to restore.");
     return Uint8Array.from(out);
   }
 
@@ -282,11 +282,11 @@ const BackupFile = (() => {
     }
     const nameText = (part) => (part ? NAME_PREFIX + part : "StatTrak");
     add("deviceName", "Bluetooth name", nameText(device.deviceName || ""), nameText(file.deviceName));
-    const picText = (p) => (!p ? "None" : p.show ? "Shown at power-on" : "Kept, not shown");
+    const picText = (p) => (!p ? "None" : p.show ? "Shown at power-on" : "Saved, hidden");
     const dp = device.startPicture, fp = file.startPicture;
     const picSame = (!dp && !fp) || (!!dp && !!fp && dp.show === fp.show && sameArray(Array.from(dp.pixels), Array.from(fp.pixels)));
-    if (file.startPictureBad) add("startPicture", "Boot image", picText(dp), "Damaged in the file (not restored)", false);
-    else add("startPicture", "Boot image", picText(dp), picText(fp) + (dp && fp && !picSame && dp.show === fp.show ? " (an other picture)" : ""), picSame);
+    if (file.startPictureBad) add("startPicture", "Boot image", picText(dp), "Corrupted in backup (skipped)", false);
+    else add("startPicture", "Boot image", picText(dp), picText(fp) + (dp && fp && !picSame && dp.show === fp.show ? " (different image)" : ""), picSame);
     // Apps: the order of the apps that both have, then each app
     // The order after a restore: the apps of the file first (appOrder)
     const order = appOrder(file, device);
@@ -297,8 +297,8 @@ const BackupFile = (() => {
       const state = (app) => (app.hidden ? "Hidden" : "Shown");
       if (!d) { add("apps", a.name, "Not installed", state(a), false); continue; }
       let same = d.hidden === a.hidden, extra = [];
-      if (!a.builtin && a.settings && !sameArray(a.settings, d.settings)) { same = false; extra.push("other settings"); }
-      if (!a.builtin && a.values && !sameArray(a.values, d.values)) { same = false; extra.push("other saved values"); }
+      if (!a.builtin && a.settings && !sameArray(a.settings, d.settings)) { same = false; extra.push("different settings"); }
+      if (!a.builtin && a.values && !sameArray(a.values, d.values)) { same = false; extra.push("different saved data"); }
       add("apps", d.name, state(d), state(a) + (extra.length ? " (" + extra.join(", ") + ")" : ""), same);
     }
     return rows;
@@ -557,9 +557,9 @@ class StatTrakData {
     const step = (text) => { if (o.onProgress) o.onProgress(text); };
     const info = await this.info();
     if (!info) throw new AppsError("old firmware", "The firmware of StatTrak has no backup");
-    step("Reading the values");
+    step("Reading settings");
     const entries = await this.entries(info.valueCount);
-    step("Reading the apps");
+    step("Reading apps");
     const list = await this.apps.list();
     const apps = [];
     for (const a of list) {
@@ -571,13 +571,13 @@ class StatTrakData {
     const name = await this.apps.deviceName();
     let startPicture = null;
     if (info.picture !== StatTrakData.PIC_STATE__NONE) {
-      step("Reading the start picture");
+      step("Reading boot image");
       const pixels = await this.readStartPicture();
       if (pixels) startPicture = { show: info.picture === StatTrakData.PIC_STATE__ON, pixels };
     }
     let log = [];
     if (o.log !== false && info.logCount > 0) {
-      step("Reading the device log");
+      step("Reading device log");
       log = await this.deviceLog();
     }
     return { firmware: o.firmware || "", info, entries, apps, deviceName: name ? name.part : "", startPicture, log };

@@ -33,20 +33,20 @@ const FirmwareFile = (() => {
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
     if (bytes.length < MIN_SIZE) {
-      result.problem = "The file is too small to be a firmware.";
+      result.problem = "This file is too small to be a firmware update.";
       return result;
     }
     if (bytes[0] !== IMAGE_MAGIC) {
-      result.problem = "The file does not start as a firmware file.";
+      result.problem = "This doesn't look like a StatTrak firmware file.";
       return result;
     }
     const chipId = view.getUint16(12, true);
     if (chipId !== CHIP_ID_ESP32C2) {
-      result.problem = "The file is for an other chip, not for the StatTrak.";
+      result.problem = "This firmware is built for a different device, not StatTrak.";
       return result;
     }
     if (view.getUint32(APP_DESC_OFFSET, true) !== APP_MAGIC) {
-      result.problem = "The file is not an application. It can be a bootloader or a full flash picture.";
+      result.problem = "This isn't a StatTrak firmware update file (it may be a bootloader or full device dump).";
       return result;
     }
 
@@ -54,11 +54,11 @@ const FirmwareFile = (() => {
     result.project = text(bytes, PROJECT_OFFSET);
 
     if (result.project !== PROJECT_NAME) {
-      result.problem = `The project name in the file is "${result.project}", not "${PROJECT_NAME}".`;
+      result.problem = `This firmware is for "${result.project}", not "${PROJECT_NAME}".`;
       return result;
     }
     if (bytes.length > MAX_SIZE) {
-      result.problem = `The file has ${bytes.length} bytes. The largest firmware is ${MAX_SIZE} bytes.`;
+      result.problem = `This file is too large (${bytes.length.toLocaleString("en-US")} bytes). StatTrak firmware files can't exceed 1 MB (${MAX_SIZE.toLocaleString("en-US")} bytes).`;
       return result;
     }
 

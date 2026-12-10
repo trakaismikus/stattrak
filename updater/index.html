@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StatTrak™ · Firmware and apps</title>
-  <meta name="description" content="Update the firmware of your StatTrak kill counter over Bluetooth, and install, sort and delete its apps. In your browser." />
+  <meta name="description" content="Update your StatTrak kill counter over Bluetooth, and install, organize, or remove apps right from your browser." />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -42,10 +42,10 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </div>
       <div>
-        <div class="banner__title">Unsupported browser for BLE</div>
+        <div class="banner__title">Bluetooth isn't supported in this browser</div>
         <div class="banner__body">
-          <strong id="browserName">This browser</strong> doesn't implement <code>navigator.bluetooth</code>.
-          Open this page in <strong>Chrome</strong>, <strong>Edge</strong>, or <strong>Opera</strong> (desktop or Android).
+          <strong id="browserName">This browser</strong> can't connect to Bluetooth devices.
+          Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on Windows/macOS (Web Bluetooth is disabled by default in Chrome on Linux), or <strong>Chrome</strong>, <strong>Edge</strong>, or <strong>Opera</strong> on Android.
         </div>
       </div>
     </div>
@@ -119,8 +119,8 @@
                   <div class="connect-panel__value" id="deviceFw">—</div>
                 </div>
                 <div class="connect-panel">
-                  <div class="connect-panel__label">Connection</div>
-                  <div class="connect-panel__value" id="deviceLink">GATT bonded</div>
+                  <div class="connect-panel__label">Status</div>
+                  <div class="connect-panel__value" id="deviceLink">Connected</div>
                 </div>
               </div>
               <div class="btn-row">
@@ -134,7 +134,7 @@
                 </button>
               </div>
               <p class="step1-help">
-                <button class="linkbtn" id="confirmFwBtn" type="button" title="Use this when the device display shows “Verifying…” and this page did not confirm the firmware by itself.">Display shows “Verifying…”?</button>
+                <button class="linkbtn" id="confirmFwBtn" type="button" title="Use this if your StatTrak still shows “Verifying…” and the browser didn't confirm the update automatically.">Screen stuck on “Verifying…”?</button>
               </p>
             </div>
 
@@ -145,9 +145,9 @@
         <section class="step step--locked" id="step2" data-step="2">
           <header class="step__header">
             <div class="step__badge" id="step2Badge">2</div>
-            <h2 class="step__title">Select firmware</h2>
+            <h2 class="step__title">Choose firmware</h2>
             <div class="step__head-meta">
-              <span class="step__status" id="step2Status">Pick one</span>
+              <span class="step__status" id="step2Status">Choose one</span>
               <button class="btn btn--ghost" id="step2EditBtn" type="button" hidden>Edit</button>
             </div>
           </header>
@@ -164,10 +164,10 @@
                 <div class="dropzone__icon">
                   <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
-                <h3 class="dropzone__title">Drop firmware image</h3>
-                <p class="dropzone__hint">or <strong>browse</strong> — a StatTrak <code>.bin</code> firmware file, max 1 MB</p>
+                <h3 class="dropzone__title">Drop a firmware file here</h3>
+                <p class="dropzone__hint">or <strong>click to browse</strong> — StatTrak <code>.bin</code> file, up to 1 MB</p>
                 <p class="dropzone__note">
-                  For an official firmware, use the <em>Official releases</em> tab: pick a release there, no download needed.
+                  Looking for an official update? Pick one from <em>Official releases</em> — no download needed.
                 </p>
                 <input type="file" id="fileInput" accept=".bin" hidden />
               </div>
@@ -176,7 +176,7 @@
             <!-- the official releases (default): "Use this" loads the file (api/firmware.js) -->
             <div id="hostedPane">
               <div class="release-list" id="releaseList">
-                <div class="release-empty">Loading releases from GitHub…</div>
+                <div class="release-empty">Loading official releases…</div>
               </div>
             </div>
 
@@ -209,7 +209,7 @@
         <section class="step step--locked" id="step3" data-step="3">
           <header class="step__header">
             <div class="step__badge" id="step3Badge">3</div>
-            <h2 class="step__title">Flash firmware</h2>
+            <h2 class="step__title">Update firmware</h2>
             <div class="step__head-meta">
               <span class="step__status" id="step3Status">Ready</span>
             </div>
@@ -222,7 +222,7 @@
                 <div class="sum-card">
                   <div class="sum-card__label">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-                    Target device
+                    Your StatTrak
                   </div>
                   <div class="sum-card__row"><span>Name</span><span id="sumDeviceName">—</span></div>
                   <div class="sum-card__row"><span>Version</span><span id="sumDeviceFw">—</span></div>
@@ -234,7 +234,7 @@
                 <div class="sum-card">
                   <div class="sum-card__label">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    Firmware image
+                    Firmware file
                   </div>
                   <div class="sum-card__row"><span>File</span><span id="sumFwName">—</span></div>
                   <div class="sum-card__row"><span>Version</span><span id="sumFwVersion">—</span></div>
@@ -244,7 +244,7 @@
 
               <div class="flash-progress" id="flashProgress" hidden>
                 <div class="flash-progress__head">
-                  <span class="flash-progress__label" id="flashLabel">Writing firmware</span>
+                  <span class="flash-progress__label" id="flashLabel">Installing update</span>
                   <span class="flash-progress__pct" id="flashPct">0%</span>
                 </div>
                 <div class="flash-progress__bar">
@@ -252,19 +252,19 @@
                 </div>
                 <div class="flash-progress__meta">
                   <span id="flashBytes">0 B / 0 B</span>
-                  <span id="flashNote">Do not disconnect</span>
+                  <span id="flashNote">Don't turn off or disconnect</span>
                 </div>
               </div>
 
               <p class="flash-hint" id="flashHint" hidden>
-                The device checks the file and restarts. <strong>If the display stays off, switch the device on.</strong>
-                This page confirms the new firmware when the display shows “Verifying…”.
+                Your StatTrak is checking the file and restarting. <strong>If the screen stays off, turn the device back on.</strong>
+                This page will finish confirming the update once the screen shows “Verifying…”.
               </p>
 
               <div class="btn-row">
                 <button class="btn btn--primary btn--lg" id="flashBtn" type="button" disabled>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <span id="flashBtnLabel">Flash firmware</span>
+                  <span id="flashBtnLabel">Update firmware</span>
                 </button>
               </div>
             </div>
@@ -274,8 +274,8 @@
               <div class="success__icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <h3 class="success__title">Flash complete.</h3>
-              <p class="success__sub">Your StatTrak™ restarted with the new firmware and confirmed it. Count is preserved. Hold a button on the device for OK to continue.</p>
+              <h3 class="success__title">Update complete</h3>
+              <p class="success__sub">Your StatTrak™ restarted on the new firmware and confirmed it. Hold a button on the device to dismiss OK.</p>
               <div class="success__meta">
                 <span>Version <strong id="successVersion">—</strong></span>
                 <span>Size <strong id="successSize">—</strong></span>
@@ -284,7 +284,7 @@
               <div class="success__actions">
                 <button class="btn btn--ghost" id="flashAgainBtn" type="button">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
-                  Flash again
+                  Update again
                 </button>
                 <button class="btn btn--primary" id="doneBtn" type="button">Done</button>
               </div>
@@ -333,23 +333,23 @@
             <line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
         </div>
-        <div class="modal__eyebrow">Danger · Irreversible during write</div>
-        <h2 id="confirmTitle" class="modal__title">Flash firmware now?</h2>
+        <div class="modal__eyebrow">Before you start</div>
+        <h2 id="confirmTitle" class="modal__title">Update firmware now?</h2>
         <p class="modal__text">
-          Writing <strong data-fw-name>firmware</strong> (<span data-fw-size>—</span>) to <strong data-device-name>device</strong>.
+          Installing <strong data-fw-name>firmware</strong> (<span data-fw-size>—</span>) onto <strong data-device-name>device</strong>.
         </p>
         <ul class="modal__checklist">
-          <li><span class="modal__dot"></span> Keep the device powered and within 2m of your computer.</li>
-          <li><span class="modal__dot"></span> Do not unplug, reset, or close this tab.</li>
-          <li><span class="modal__dot"></span> After the transfer the device restarts. If its display stays off, switch the device on. Keep this tab open until it shows “Flash complete”.</li>
-          <li data-unofficial hidden><span class="modal__dot"></span> This file is not a known official release. Flash it only if you made it, or if you trust the person who made it. A modified firmware is at your own risk: the warranty does not cover a device that it bricks.</li>
-          <li><span class="modal__dot"></span> Interrupting the write can brick the unit — recovery requires a wired programmer.</li>
+          <li><span class="modal__dot"></span> Keep your StatTrak powered on and within 2 m of your computer.</li>
+          <li><span class="modal__dot"></span> Don't turn off the device, unplug it, or close this tab.</li>
+          <li><span class="modal__dot"></span> After transferring, your StatTrak will restart. If the screen stays off, turn it back on. Leave this tab open until you see “Update complete”.</li>
+          <li data-unofficial hidden><span class="modal__dot"></span> This file couldn't be verified as an official TRIDOS release. Only install it if you built it yourself or trust the source. Unofficial firmware is installed at your own risk — the warranty does not cover a device damaged by unofficial firmware.</li>
+          <li><span class="modal__dot"></span> The update writes to a spare slot, so your current firmware stays safe until the new one is confirmed. If the new firmware fails to start, turn the device off and back on to roll back — or hold both buttons for 10 seconds while turning on to enter Bluetooth recovery mode.</li>
         </ul>
         <div class="modal__actions">
           <button class="btn btn--ghost" data-cancel type="button">Cancel</button>
           <button class="btn btn--danger" data-confirm type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            I understand, flash now
+            I understand, update now
           </button>
         </div>
       </div>

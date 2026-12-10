@@ -4,7 +4,7 @@
 
 app "ROUND TIMER"
 version 1
-description "Times each round: the left button starts and pauses, the right button goes to the next round. It beeps at the end."
+description "Times each round. Left button starts or pauses, right button skips to the next round, and it beeps when time's up."
 picture icon stopwatch "ROUND" "TIMER"
 permission sound
 

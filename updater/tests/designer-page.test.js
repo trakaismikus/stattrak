@@ -200,7 +200,7 @@ test("Combine makes pixels of text, and Intersect without common pixels changes 
   await click("[data-act=gshape][data-v=intersect]");
   assert.equal((await elements()).length, 2, "no common pixels: nothing changed");
   assert.equal(await page.evaluate("StatTrakDesigner.history.undo"), steps, "and no undo step");
-  assert.match(await page.evaluate("document.querySelector('#toastMsg').textContent"), /no pixels in common/);
+  assert.match(await page.evaluate("document.querySelector('#toastMsg').textContent"), /don't overlap/);
   await click("[data-act=gshape][data-v=combine]");
   const els = await elements();
   assert.equal(els.length, 1);
@@ -230,7 +230,7 @@ test("Trace keeps a picture under the screen, only in the browser", { skip: SKIP
   await page.goto(site.url + "/designer/index.html");
   await page.waitFor("window.StatTrakDesigner && !document.querySelector('#traceImg').hidden");
   await click("[data-tool=trace]");
-  assert.equal(await page.evaluate("document.querySelector('.sec__title').textContent"), "Trace picture");
+  assert.equal(await page.evaluate("document.querySelector('.sec__title').textContent"), "Reference image");
   // the size in %: 100 % = as high as the screen (this picture: 64 x 32 display pixels)
   assert.equal(await page.evaluate("document.querySelector('[data-tr=pct]').value"), "100");
   // a corner handle: drag the lower right corner 16 display pixels to the right -> 125 %
@@ -271,5 +271,5 @@ test("New screen takes the answer of an AI tool", { skip: SKIP }, async (t) => {
   assert.deepEqual(ids.slice(-1), ["killFeed"]);
   assert.equal(await page.evaluate("document.querySelector('#aiModal').hidden"), true);
   assert.equal(await page.evaluate("StatTrakDesigner.current"), 4);
-  assert.match(String(await page.evaluate("StatTrakDesigner.designFromText('no data').error")), /no design data/);
+  assert.match(String(await page.evaluate("StatTrakDesigner.designFromText('no data').error")), /No design data/);
 });

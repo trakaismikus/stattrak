@@ -270,13 +270,13 @@ test("wrong files are refused before the transfer", () => {
   assert.equal(FirmwareFile.inspect(make({ size: 0x120 })).ok, true);
   const text = make();
   text[0] = 0x7B;
-  refused(text, /does not start as a firmware/);
-  refused(make({ chipId: 0x0005 }), /other chip/);
+  refused(text, /doesn't look like a StatTrak firmware/);
+  refused(make({ chipId: 0x0005 }), /different device/);
   const bootloader = make();
   bootloader[0x20] = 0;
-  refused(bootloader, /not an application/);
-  refused(make({ project: "blink" }), /project name/);
-  refused(make({ size: FirmwareFile.MAX_SIZE + 1 }), /largest firmware/);
+  refused(bootloader, /isn't a StatTrak firmware update/);
+  refused(make({ project: "blink" }), /for "blink", not "stattrak"/);
+  refused(make({ size: FirmwareFile.MAX_SIZE + 1 }), /can't exceed 1 MB/);
   assert.equal(FirmwareFile.inspect(make({ size: FirmwareFile.MAX_SIZE })).ok, true);
 });
 

@@ -9,7 +9,7 @@
 
 app "CLIP MARKS"
 version 1
-description "A time mark for each kill, for your video editor (CSV). Runs in the background: kills on your counter get marks too."
+description "Press START to timestamp kills for video editing (CSV). Enable in Settings > Background to mark kills from any screen."
 picture icon crosshair "CLIP" "MARKS"
 permission counters, sound, background
 

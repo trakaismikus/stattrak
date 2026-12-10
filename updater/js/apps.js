@@ -13,9 +13,9 @@
 
 const AppsTab = (() => {
   const MAX_BYTES = 24 * 1024;          // all installed packages together (docs/APPS.md section 2)
-  const PERMISSION_TEXT = { sound: "Uses sound", counters: "Changes your kill counts",
-                            data: "Keeps data on the device", awake: "Keeps the device on while open",
-                            background: "Can run in the background (one app: device Settings > Background)" };
+  const PERMISSION_TEXT = { sound: "Uses sound", counters: "Can change kill and death counts",
+                            data: "Saves data on your StatTrak", awake: "Keeps StatTrak from turning off automatically while open",
+                            background: "Can run in the background (enable in Settings > Background)" };
 
   const A = {
     tab: "firmware",
@@ -182,12 +182,12 @@ const AppsTab = (() => {
       (settings ? `<button class="icon-btn${edit ? " icon-btn--on" : ""}" type="button" data-act="edit" aria-label="Settings" aria-expanded="${edit}">${icon("gear")}</button>` : '<span class="ph"></span>') +
       (app.builtin ? '<span class="ph"></span>' : `<button class="icon-btn icon-btn--danger" type="button" data-act="del" aria-label="Delete ${n}">${icon("trash")}</button>`) +
       "</div></div>";
-    if (A.hint === app.id) h += '<div class="hint">One app must stay shown.</div>';
+    if (A.hint === app.id) h += '<div class="hint">At least one app must stay visible.</div>';
     if (A.fresh === app.id && A.opened && A.opened.id === app.id) {
       h += '<div class="row__panel" id="donepanel"><div class="inst">' +
         device("sync-installed", app.name, "StatTrak screen: APP INSTALLED, SYNC MORE, OPEN") +
         `<div class="inst__text"><div class="inst__big inst__big--ok">${icon("check", 20)} Installed</div>` +
-        '<div class="inst__hint">On StatTrak: hold the left button = SYNC MORE, hold the right button = OPEN. OPEN closes this connection.</div></div></div></div>';
+        '<div class="inst__hint">On your StatTrak, hold the left button to keep syncing or the right button to open the app (opening it disconnects Bluetooth).</div></div></div></div>';
     }
     if (edit && settings) {
       const values = A.values[app.id];
@@ -197,7 +197,7 @@ const AppsTab = (() => {
         "</div></div>").join("") + "</div>";
     }
     if (del) {
-      h += `<div class="row__panel"><div class="msg">Delete <strong>${n}</strong> and its saved values?</div>` +
+      h += `<div class="row__panel"><div class="msg">Delete <strong>${n}</strong> and its saved data?</div>` +
         `<div class="btns"><button class="btn btn--ghost btn--sm" type="button" data-act="cancel">Cancel</button><button class="btn btn--danger btn--sm" type="button" data-act="really-del">${icon("trash", 14)}Delete</button></div></div>`;
     }
     return h + "</div>";
@@ -223,13 +223,13 @@ const AppsTab = (() => {
       `<div class="row__meta"><span class="tag">${kb(item.size)}</span>${perms(item.permissions)}</div></div>` +
       `<div class="row__acts">${act}</div></div>`;
     if (inst && A.inst.phase === "start") {
-      h += '<div class="row__panel" id="instpanel"><div class="inst__line"><span>Asking StatTrak…</span></div></div>';
+      h += '<div class="row__panel" id="instpanel"><div class="inst__line"><span>Sending request to StatTrak…</span></div></div>';
     }
     if (inst && A.inst.phase === "ask") {
       h += '<div class="row__panel" id="instpanel"><div class="inst">' +
         device("sync-question", item.name, `StatTrak screen: INSTALL ${item.name}? Hold the right button = yes`) +
-        '<div class="inst__text"><div class="inst__big"><span class="dot dot--wait"></span> Answer on StatTrak</div>' +
-        '<div class="inst__hint">Hold the right button = yes, hold the left button = no.</div></div></div></div>';
+        '<div class="inst__text"><div class="inst__big"><span class="dot dot--wait"></span> Confirm on StatTrak</div>' +
+        '<div class="inst__hint">Hold the right button for yes, or the left button to cancel.</div></div></div></div>';
     }
     if (inst && A.inst.phase === "transfer") {
       const pct = Math.round(A.inst.pct);
@@ -257,7 +257,7 @@ const AppsTab = (() => {
         '<button class="btn btn--ghost btn--sm banner__more" type="button" data-act="file">Pick another file</button></div>' +
         `<button class="icon-btn banner__close" type="button" data-act="dismiss" aria-label="Close">${icon("x")}</button></div>` : "") +
       (items.length ? `<div class="list">${items.map(vCat).join("")}</div>`
-        : '<p class="row__desc" id="appsAddHint">Install apps from the app store, or add an app file (.stapp) with <b>From file</b>.</p>') +
+        : '<p class="row__desc" id="appsAddHint">Browse the App store to install apps, or load a <code>.stapp</code> file with <b>From file</b>.</p>') +
       "</section>";
     return h;
   }
@@ -268,15 +268,15 @@ const AppsTab = (() => {
     return '<div class="modal-backdrop" data-dismiss><div class="modal-panel modal-panel--name" role="dialog" aria-modal="true" aria-labelledby="appsNameTitle">' +
       '<header class="modal__header"><h3 class="modal__header-title" id="appsNameTitle">Bluetooth name</h3>' +
       `<button class="icon-btn" type="button" data-name="close" aria-label="Close">${icon("x")}</button></header><div class="modal__body namebox">` +
-      `<div class="name__now">StatTrak shows the name <strong>${esc(now.name)}</strong> in Apps: SYNC${now.custom ? "" : " (the standard name)"}.</div>` +
+      `<div class="name__now">Currently shown as <strong>${esc(now.name)}</strong> in Apps: SYNC${now.custom ? "" : " (default)"}.</div>` +
       '<form class="name__form" data-form="name" novalidate><label class="name__label" for="appsName">New name</label>' +
       `<span class="name__prefix" aria-hidden="true">${esc(StatTrakApps.NAME_PREFIX)}</span>` +
       `<input class="name__input" id="appsName" type="text" maxlength="${StatTrakApps.NAME_MAX}" autocomplete="off" spellcheck="false" ` +
       `value="${esc(A.nameDraft)}" aria-describedby="appsNameMsg appsNameHelp"${A.nameMsg && A.nameMsg.kind === "err" ? ' aria-invalid="true"' : ""}${off}>` +
       `<button class="btn btn--primary" type="submit" data-name="save"${off}>Save</button></form>` +
       `<div class="name__msg${A.nameMsg ? " name__msg--" + A.nameMsg.kind : ""}" id="appsNameMsg" role="status">${A.nameMsg ? esc(A.nameMsg.text) : ""}</div>` +
-      `<div class="row__desc" id="appsNameHelp">1 to ${StatTrakApps.NAME_MAX} characters after "${esc(StatTrakApps.NAME_PREFIX)}". A phone or computer finds StatTrak by this name. The firmware update always uses "StatTrak".</div>` +
-      (now.custom ? `<div class="btns"><button class="btn btn--ghost btn--sm" type="button" data-name="reset"${off}>Back to StatTrak</button></div>` : "") +
+      `<div class="row__desc" id="appsNameHelp">1 to ${StatTrakApps.NAME_MAX} characters after "${esc(StatTrakApps.NAME_PREFIX)}". This is how your phone or computer sees StatTrak in Apps: SYNC. Firmware updates always use "StatTrak".</div>` +
+      (now.custom ? `<div class="btns"><button class="btn btn--ghost btn--sm" type="button" data-name="reset"${off}>Reset to StatTrak</button></div>` : "") +
       "</div></div></div>";
   }
 
@@ -310,7 +310,7 @@ const AppsTab = (() => {
   }
 
   function vOldFw() {
-    return banner("warn", "Update the firmware first", `Firmware ${A.fw || "of this StatTrak"} has no apps.`,
+    return banner("warn", "Update firmware first", `Firmware ${A.fw || "on this StatTrak"} doesn't support apps yet.`,
       '<a class="btn btn--primary btn--sm banner__act" href="#firmware">Update firmware</a>');
   }
 
@@ -450,11 +450,11 @@ const AppsTab = (() => {
     SyncParts.reset();
   }
 
-  const LOST = { kind: "error", title: "Connection lost", body: "Turn on Apps: SYNC again, then connect." };
+  const LOST = { kind: "error", title: "Connection lost", body: "Open Apps: SYNC on your StatTrak, then connect again." };
   // The person pressed OPEN after an install: StatTrak opened the app and turned Bluetooth off
-  const OPENED = (name) => ({ kind: "info", title: `${name} is installed`,
-    body: "The connection ended. OPEN on StatTrak opens the app and closes the connection. For more apps, open Apps: SYNC on StatTrak again, then connect." });
-  const NOT_IN_SYNC = { kind: "warn", title: "StatTrak is not in Apps: SYNC", body: "Open Apps: SYNC on StatTrak, then connect." };
+  const OPENED = (name) => ({ kind: "info", title: `${name} installed`,
+    body: "You opened the app on your StatTrak, which ended Bluetooth sync. To make more changes, open Apps: SYNC on the device and connect again." });
+  const NOT_IN_SYNC = { kind: "warn", title: "StatTrak isn't in Apps: SYNC", body: "Open Apps: SYNC on your StatTrak, then try connecting again." };
 
   async function connect() {
     if (A.conn === "connecting" || firmwareBusy()) return;
@@ -548,7 +548,7 @@ const AppsTab = (() => {
 
   function onConnectFailed(event) {
     if (event.target !== A.ota) return;
-    disconnect({ kind: "warn", title: "Could not connect", body: "Turn on Apps: SYNC on StatTrak, then connect." });
+    disconnect({ kind: "warn", title: "Couldn't connect", body: "Open Apps: SYNC on your StatTrak, then try again." });
     render();
   }
 
@@ -572,9 +572,9 @@ const AppsTab = (() => {
       return render();
     }
     if (error.kind === "waiting") {
-      toast("Answer StatTrak first");
+      toast("Confirm on StatTrak first");
     } else if (error.kind === "status") {
-      toast("Not saved");
+      toast("Couldn't save");
     } else {
       disconnect(LOST);
       return render();
@@ -664,13 +664,13 @@ const AppsTab = (() => {
   }
 
   const INSTALL_TEXT = {
-    [StatTrakApps.STATUS__NO_SPACE]: "Not enough space on StatTrak.",
-    [StatTrakApps.STATUS__TOO_LARGE]: "The app is larger than 4 KB.",
-    [StatTrakApps.STATUS__TOO_MANY]: "8 apps are installed. Delete one first.",
-    [StatTrakApps.STATUS__BAD_CRC]: "The data was damaged. Try again.",
-    [StatTrakApps.STATUS__ERROR]: "StatTrak refused the app.",
+    [StatTrakApps.STATUS__NO_SPACE]: "Not enough space on your StatTrak.",
+    [StatTrakApps.STATUS__TOO_LARGE]: "This app is over the 4 KB limit.",
+    [StatTrakApps.STATUS__TOO_MANY]: "You already have 8 apps installed. Delete one to make room.",
+    [StatTrakApps.STATUS__BAD_CRC]: "Transfer got corrupted. Please try again.",
+    [StatTrakApps.STATUS__ERROR]: "StatTrak couldn't install this app.",
   };
-  const NEWER_FORMAT = "Update the firmware first: this app needs a newer StatTrak firmware.";
+  const NEWER_FORMAT = "Update your firmware first — this app requires a newer version.";
 
   /* The part of the Bluetooth name after "StatTrak | " ("" = the standard name "StatTrak") */
   const namePart = () => (A.devName && A.devName.custom ? A.devName.name.slice(StatTrakApps.NAME_PREFIX.length) : "");
@@ -694,7 +694,7 @@ const AppsTab = (() => {
         if (!file.ok || file.id !== item.id || file.size !== item.size) throw new Error("the file does not match the catalog");
       } catch (error) {
         log("catalog file: " + error.message, "warn");
-        A.err = { key: item.key, text: "The app file could not be loaded." };
+        A.err = { key: item.key, text: "Couldn't load the app file." };
         return render();
       }
     }
@@ -724,12 +724,12 @@ const AppsTab = (() => {
       if (!A.inst) return;   // the connection was lost: the connect view is there
       A.inst = null;
       if (error.kind === "file") {
-        A.err = { key: item.key, text: error.problem === "newer format" ? NEWER_FORMAT : "The app file is damaged." };
+        A.err = { key: item.key, text: error.problem === "newer format" ? NEWER_FORMAT : "This app file is corrupted." };
         log("install not sent: " + error.message, "warn");
         return render();
       }
       if (error.kind === "status" && (error.status in INSTALL_TEXT || error.status === StatTrakApps.STATUS__BAD_PACKAGE)) {
-        A.err = { key: item.key, text: error.status === StatTrakApps.STATUS__BAD_PACKAGE ? `StatTrak refused the app (${error.reason}).` : INSTALL_TEXT[error.status] };
+        A.err = { key: item.key, text: error.status === StatTrakApps.STATUS__BAD_PACKAGE ? `StatTrak rejected this app (${error.reason}).` : INSTALL_TEXT[error.status] };
         log("install refused: status " + error.status, "warn");
         await refresh().catch(() => {});
         return render();
@@ -740,7 +740,7 @@ const AppsTab = (() => {
     A.inst = null;
     if (result !== "installed") {
       log("install " + result, "warn");
-      A.err = { key: item.key, text: result === "stopped" ? "The transfer stopped on StatTrak. Try again." : "Declined on StatTrak or timed out." };
+      A.err = { key: item.key, text: result === "stopped" ? "Transfer stopped on StatTrak. Please try again." : "Canceled on StatTrak or timed out." };
       render();
       return reveal(`.cat[data-key="${item.key}"]`);
     }
@@ -762,10 +762,10 @@ const AppsTab = (() => {
   }
 
   const FILE_TEXT = {
-    "not an app": (name) => `${name} is not a .stapp file.`,
-    "too large": (name) => `${name} is larger than 4 KB.`,
-    "damaged": (name) => `${name} is damaged.`,
-    "newer format": (name) => `${name} needs a newer firmware. Update the firmware first.`,
+    "not an app": (name) => `${name} isn't a .stapp file.`,
+    "too large": (name) => `${name} is over the 4 KB limit.`,
+    "damaged": (name) => `${name} appears to be corrupted.`,
+    "newer format": (name) => `${name} requires newer firmware. Update your firmware first.`,
   };
 
   async function onFile(file) {
@@ -808,7 +808,7 @@ const AppsTab = (() => {
   let nameSaving = false;
   async function saveName(name, reset) {
     if (busy() || !A.apps || nameSaving) return;
-    const problem = name === "" && !reset ? "Type a name first." : StatTrakApps.nameProblem(name);
+    const problem = name === "" && !reset ? "Enter a name first." : StatTrakApps.nameProblem(name);
     if (problem) return nameMessage(problem);
     nameSaving = true;
     for (const b of document.querySelectorAll("#modalRoot [data-name]")) if (b.dataset.name !== "close") b.disabled = true;
@@ -817,7 +817,7 @@ const AppsTab = (() => {
     } catch (error) {
       nameSaving = false;
       for (const b of document.querySelectorAll("#modalRoot [data-name]")) b.disabled = false;
-      if (error.kind === "status") return nameMessage("StatTrak refused the name.");
+      if (error.kind === "status") return nameMessage("StatTrak didn't accept that name.");
       A.nameMsg = null;
       closeName();
       return fail(error);
@@ -832,7 +832,7 @@ const AppsTab = (() => {
   }
 
   // After a new name: a popup with OK. The device uses the name from its next start of Apps: SYNC.
-  const NAME_NOTICE = "Name change will take place next time you open apps sync on device.";
+  const NAME_NOTICE = "Saved. The new name will show up the next time you open Apps: SYNC on your StatTrak.";
   function showNameNotice() {
     const root = document.getElementById("modalRoot");
     if (!root) return;

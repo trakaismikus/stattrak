@@ -190,14 +190,14 @@ const SyncParts = (() => {
 
   /* A command failed: the texts of this part, else the host shows it (a lost connection, ...) */
   function failed(error, show) {
-    if (error && error.kind === "waiting") { S.host.toast("Answer StatTrak first"); return true; }
+    if (error && error.kind === "waiting") { S.host.toast("Confirm on StatTrak first"); return true; }
     if (error && error.kind === "status") {
       const texts = {
-        9: "The data was damaged. Try again.",
-        10: `StatTrak refused the backup (${error.reason || "bad backup"}).`,
-        2: "StatTrak refused it.",
+        9: "Transfer got corrupted. Please try again.",
+        10: `StatTrak couldn't restore this backup (${error.reason || "invalid backup"}).`,
+        2: "StatTrak couldn't apply that change.",
       };
-      show(texts[error.status] || `StatTrak answered status ${error.status}.`);
+      show(texts[error.status] || `StatTrak returned error code ${error.status}.`);
       return true;
     }
     S.work = null;
@@ -236,7 +236,7 @@ const SyncParts = (() => {
     if (!file || S.host.busy()) return;
     S.picErr = S.picMsg = "";
     if (!/^image\/(png|jpeg)$/.test(file.type) && !/\.(png|jpe?g)$/i.test(file.name)) {
-      S.picErr = `${file.name} is not a PNG or JPG picture.`;
+      S.picErr = `${file.name} isn't a PNG or JPG image.`;
       return render();
     }
     try {
@@ -247,7 +247,7 @@ const SyncParts = (() => {
         still: StDevice.still(pixels, S.pic && S.pic.still) };
       log(`start picture ${file.name}: ${read.width} x ${read.height}`);
     } catch (error) {
-      S.picErr = `${file.name} could not be read as a picture.`;
+      S.picErr = `Couldn't read ${file.name} as an image.`;
     }
     render();
   }
@@ -277,14 +277,14 @@ const SyncParts = (() => {
         return;
       }
       if (result.result !== "done") {
-        S.picMsg = "The transfer stopped on StatTrak. Try again.";
+        S.picMsg = "Transfer stopped on StatTrak. Please try again.";
         return;
       }
       log("start picture sent", "ok");
       S.pic = null;
-      S.picMsg = "Sent. StatTrak shows it for 2 s.";
+      S.picMsg = "Sent. StatTrak will show it for 2 seconds on startup.";
       S.devPic = { state: StatTrakData.PIC_STATE__ON, pixels: bytes, url: pixelsUrl(FrameBuffer.toPixels(bytes)) };
-      S.host.toast("Start picture sent");
+      S.host.toast("Boot image saved");
       try { await loadInfo(); } catch (error) { failed(error, () => {}); }
     });
   }
@@ -295,7 +295,7 @@ const SyncParts = (() => {
     return run({ kind: "pic-switch" }, async () => {
       try {
         S.devPic.state = await S.data.setStartPictureShown(on);
-        S.host.toast(on ? "Shown at power-on" : "Not shown at power-on");
+        S.host.toast(on ? "Shown at startup" : "Hidden at startup");
       } catch (error) {
         failed(error, (text) => { S.picMsg = text; });
       }
@@ -308,7 +308,7 @@ const SyncParts = (() => {
       try {
         await S.data.deleteStartPicture();
         S.devPic = null;
-        S.host.toast("Start picture deleted");
+        S.host.toast("Boot image deleted");
         log("start picture deleted", "ok");
       } catch (error) {
         failed(error, (text) => { S.picMsg = text; });
@@ -386,12 +386,12 @@ const SyncParts = (() => {
       }
       if (result.result !== "done") {
         r.phase = "table";
-        S.backupMsg = { kind: "err", text: result.result === "stopped" ? "The transfer stopped on StatTrak. Try again." : "Declined on StatTrak or timed out." };
+        S.backupMsg = { kind: "err", text: result.result === "stopped" ? "Transfer stopped on StatTrak. Please try again." : "Canceled on StatTrak or timed out." };
         log("restore " + result.result, "warn");
         return;
       }
       r.result = result;
-      if (S.work) S.work.text = "Reading StatTrak again…";
+      if (S.work) S.work.text = "Refreshing device data…";
       render();
       try {
         await S.host.refresh();
@@ -417,7 +417,7 @@ const SyncParts = (() => {
     return run({ kind: "csv", id: app.id, pct: 0 }, async () => {
       try {
         const info = await S.data.dataInfo(app.id);
-        if (!info || info.columns === 0) { S.dataMsg[app.id] = { kind: "err", text: "This app has no data now." }; return; }
+        if (!info || info.columns === 0) { S.dataMsg[app.id] = { kind: "err", text: "This app has no saved data yet." }; return; }
         app.info = info;
         const names = await S.data.dataColumns(app.id, info.columns);
         const rows = await S.data.dataRows(app.id, info.columns, info.rows, (fraction) => progress(fraction * 100));
@@ -442,7 +442,7 @@ const SyncParts = (() => {
         failed(error, (text) => { S.dataMsg[app.id] = { kind: "err", text }; });
         return;
       }
-      S.dataMsg[app.id] = result === "deleted" ? { kind: "ok", text: "Data deleted." } : { kind: "err", text: "Declined on StatTrak or timed out." };
+      S.dataMsg[app.id] = result === "deleted" ? { kind: "ok", text: "Data deleted." } : { kind: "err", text: "Canceled on StatTrak or timed out." };
       log(`${app.name} data: ${result}`, result === "deleted" ? "ok" : "warn");
     });
   }
@@ -467,8 +467,8 @@ const SyncParts = (() => {
   const msg = (m) => (m ? `<div class="sync__msg sync__msg--${m.kind}" role="status">${esc(m.text)}</div>` : "");
   const bar = (pct, label) => `<div id="syncBusy"><div class="inst__line"><span>${esc(label)}</span><span class="pct">${Math.round(pct || 0)}%</span></div>` +
     `<div class="prog"><div class="prog__fill" style="width:${Math.round(pct || 0)}%"></div></div></div>`;
-  const ask = (question) => '<div class="inst__text"><div class="inst__big"><span class="dot dot--wait"></span> Answer on StatTrak</div>' +
-    `<div class="inst__hint">StatTrak asks ${esc(question)} Hold button 2 = yes, hold button 1 = no.</div></div>`;
+  const ask = (question) => '<div class="inst__text"><div class="inst__big"><span class="dot dot--wait"></span> Confirm on StatTrak</div>' +
+    `<div class="inst__hint">StatTrak is asking ${esc(question)} Hold the right button for yes, or the left button to cancel.</div></div>`;
 
   function vPicture() {
     const w = S.work && S.work.kind.startsWith("pic") ? S.work : null;
@@ -486,18 +486,18 @@ const SyncParts = (() => {
           `<button class="btn btn--danger btn--sm" type="button" data-act="sync-pic-really-del"${off()}>Delete</button></div></div>`;
       }
     } else {
-      h += '<div class="row__desc">No boot image on StatTrak. It starts with the first app.</div>';
+      h += '<div class="row__desc">No custom startup screen set. StatTrak will boot straight into your first app.</div>';
     }
     h += '<div class="spic__new"><div class="btns">' +
       `<button class="btn btn--ghost btn--sm" type="button" data-act="sync-pic-file"${off()}>Choose a PNG or JPG</button></div>` +
-      '<a class="sync__link" href="designer/index.html" data-tab="designer">Make one in the Screen Designer, then use Download PNG there</a>';
+      '<a class="sync__link" href="designer/index.html" data-tab="designer">Create one in the Screen Designer, then click Download PNG</a>';
     if (S.picErr) h += `<div class="sync__msg sync__msg--err" role="alert">${esc(S.picErr)}</div>`;
     if (S.pic) {
       h += '<div class="spic__edit">' +
         `<st-device id="syncPicDevice" anim="still" arg="${esc(S.pic.still)}" label="StatTrak screen: the new boot image"></st-device>` +
         '<div class="spic__ctl">' +
         `<div class="row__desc">${esc(S.pic.name)}${S.pic.scaled ? ` · ${S.pic.width} x ${S.pic.height}, scaled to fit` : " · 128 x 32"}</div>` +
-        `<label class="spic__dark" for="syncDark">How dark is on <output id="syncDarkValue">${S.pic.dark}%</output></label>` +
+        `<label class="spic__dark" for="syncDark">Brightness threshold <output id="syncDarkValue">${S.pic.dark}%</output></label>` +
         `<input id="syncDark" type="range" min="0" max="100" step="1" value="${S.pic.dark}"${off()}>` +
         (w && w.kind === "pic" ? bar(w.pct, "Sending") :
           `<div class="btns"><button class="btn btn--primary btn--sm" type="button" data-act="sync-pic-send"${off()}>Send to device</button></div>`) +
@@ -520,17 +520,17 @@ const SyncParts = (() => {
       const written = r.result.written === undefined ? "" : ` ${r.result.written} values written.`;
       let h = `<div class="sync__restore" id="syncRestore"><div class="res res--ok">${esc("Backup restored." + written)}</div>`;
       if (S.work) return h + `<div class="row__desc">${esc(S.work.text || "")}</div></div>`;
-      h += r.skipped.length === 0 ? '<div class="row__desc">StatTrak now has the values of the file.</div>' :
-        '<div class="sync__skipped"><b>Not restored: StatTrak skipped these</b><ul>' +
-        r.skipped.map((s) => `<li>${esc(s.label)}: on StatTrak ${esc(s.device)}, in the file ${esc(s.file)}</li>`).join("") + "</ul></div>";
+      h += r.skipped.length === 0 ? '<div class="row__desc">Selected items restored.</div>' :
+        '<div class="sync__skipped"><b>Skipped items (not restored)</b><ul>' +
+        r.skipped.map((s) => `<li>${esc(s.label)}: on StatTrak ${esc(s.device)}, in backup ${esc(s.file)}</li>`).join("") + "</ul></div>";
       return h + `<div class="btns"><button class="btn btn--ghost btn--sm" type="button" data-act="sync-restore-close">Close</button></div></div>`;
     }
     // The table: on the device now / in the file, with a tick for each part
-    let h = `<div class="sync__restore" id="syncRestore"><div class="row__desc">${esc(r.name)}${r.file.created ? " · made " + esc(r.file.created.slice(0, 10)) : ""}${r.file.firmware ? " · firmware " + esc(r.file.firmware) : ""}</div>`;
+    let h = `<div class="sync__restore" id="syncRestore"><div class="row__desc">${esc(r.name)}${r.file.created ? " · created " + esc(r.file.created.slice(0, 10)) : ""}${r.file.firmware ? " · firmware " + esc(r.file.firmware) : ""}</div>`;
     if (r.missing.length) {
       h += `<div class="sync__msg sync__msg--warn" role="alert">Install these apps first, or restore without them: ${esc(r.missing.map((a) => a.name).join(", "))}.</div>`;
     }
-    h += '<div class="bk__wrap"><table class="bk"><thead><tr><th scope="col">Part</th><th scope="col">On the device now</th><th scope="col">In the file</th></tr></thead><tbody>';
+    h += '<div class="bk__wrap"><table class="bk"><thead><tr><th scope="col">Item</th><th scope="col">On device now</th><th scope="col">In backup</th></tr></thead><tbody>';
     for (const part of BackupFile.PARTS) {
       const rows = r.rows.filter((row) => row.part === part);
       h += `<tr class="bk__part"><th colspan="3" scope="rowgroup"><label class="chk"><input type="checkbox" data-part="${part}"${r.parts[part] ? " checked" : ""}${off()}> ${esc(BackupFile.PART_LABELS[part])}</label></th></tr>`;
@@ -548,7 +548,7 @@ const SyncParts = (() => {
 
   function vBackup() {
     const w = S.work && (S.work.kind === "backup") ? S.work : null;
-    let h = '<div class="row__desc">A backup file has your stats, settings, the setup of your apps, the Bluetooth name, the boot image and the device log. The apps themselves are not in it.</div>' +
+    let h = '<div class="row__desc">Saves your stats, settings, app order, Bluetooth name, boot image, and device log (export-only) to a file. (Installed apps themselves aren\'t included.)</div>' +
       '<div class="btns">' +
       `<button class="btn btn--primary btn--sm" type="button" data-act="sync-backup"${off()}>Download backup</button>` +
       `<button class="btn btn--ghost btn--sm" type="button" data-act="sync-restore"${off()}>Restore from file</button></div>`;
@@ -562,21 +562,21 @@ const SyncParts = (() => {
     const i = app.info;
     let tags = `<span class="tag">${i.rows} / ${i.fit} rows</span>`;
     if (i.full) tags += '<span class="tag tag--err">Full</span>';
-    if (i.otherColumns) tags += '<span class="tag tag--err">Old columns: delete the data</span>';
+    if (i.otherColumns) tags += '<span class="tag tag--err">Outdated format — delete data to reset</span>';
     const none = i.rows === 0 ? " disabled" : off();
     let h = `<div class="row" data-data-id="${app.id}"><div class="row__main sync__row"><div class="row__info"><div class="row__name">${esc(app.name)}</div><div class="row__meta">${tags}</div></div>` +
       '<div class="row__acts btns">' +
       `<button class="btn btn--ghost btn--sm" type="button" data-act="sync-csv"${none}>Download CSV</button>` +
       `<button class="btn btn--ghost btn--sm" type="button" data-act="sync-clear"${none}>Delete data</button></div></div>`;
     if (w && w.kind === "csv") h += `<div class="row__panel">${bar(w.pct, "Reading")}</div>`;
-    if (w && w.kind === "clear") h += `<div class="row__panel">${w.phase === "ask" ? '<div class="inst">' + ask(`DELETE ${app.name} DATA?`) + "</div>" : '<div class="inst__line"><span>Asking StatTrak…</span></div>'}</div>`;
+    if (w && w.kind === "clear") h += `<div class="row__panel">${w.phase === "ask" ? '<div class="inst">' + ask(`DELETE ${app.name} DATA?`) + "</div>" : '<div class="inst__line"><span>Sending request to StatTrak…</span></div>'}</div>`;
     if (S.dataMsg[app.id]) h += `<div class="row__panel">${msg(S.dataMsg[app.id])}</div>`;
     return h + "</div>";
   }
 
   function vData() {
     const body = S.dataApps.length ? `<div class="list">${S.dataApps.map(vDataApp).join("")}</div>` :
-      panel('<div class="row__desc">No app on StatTrak keeps data.</div>');
+      panel('<div class="row__desc">None of your installed apps store log data.</div>');
     const n = S.dataApps.length;
     return section("data", "App data", body, n === 0 ? "No data" : n === 1 ? "1 app" : `${n} apps`);
   }
@@ -584,8 +584,8 @@ const SyncParts = (() => {
   function vLog() {
     const entries = S.log || [];
     const act = `<div class="btns"><button class="btn btn--ghost btn--sm" type="button" data-act="sync-log-csv"${entries.length ? "" : " disabled"}>Download CSV</button></div>`;
-    const body = !S.log ? panel('<div class="row__desc">Reading…</div>') : !entries.length ? panel('<div class="row__desc">The log is empty.</div>') :
-      panel('<div class="row__desc">One line for each start, newest first. The reason tells how the run before it ended.</div>' + act +
+    const body = !S.log ? panel('<div class="row__desc">Reading…</div>') : !entries.length ? panel('<div class="row__desc">No startups logged yet.</div>') :
+      panel('<div class="row__desc">History of recent startups, newest first, showing why the previous session ended.</div>' + act +
         '<ol class="dlog">' + entries.map((e) =>
           `<li><span class="dlog__boot">Start ${e.boot}</span><span class="dlog__why">${esc(DataCsv.reasonText(e.reason))}</span>` +
           `<span class="dlog__bat">${esc(DataCsv.batteryText(e.battery))}</span>${e.firmwareChanged ? '<span class="tag new">New firmware</span>' : ""}</li>`).join("") + "</ol>");
@@ -596,7 +596,7 @@ const SyncParts = (() => {
   function view() {
     if (!S.data) return "";
     if (S.supported === null) return '<section class="sync"><div class="row"><div class="row__panel"><div class="row__desc">Reading StatTrak…</div></div></div></section>';
-    if (S.supported === false) return section("old", "Boot image, backup and data", panel('<div class="row__desc sync__old">Update the firmware to use this.</div>'), "Needs a newer firmware");
+    if (S.supported === false) return section("old", "Boot image, backup, and data", panel('<div class="row__desc sync__old">Update your firmware to use these features.</div>'), "Needs newer firmware");
     return `<div class="folds">${vPicture() + vBackup() + vData() + vLog()}</div>`;
   }
 

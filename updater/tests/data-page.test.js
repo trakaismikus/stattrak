@@ -157,7 +157,7 @@ test("My device: boot image, backup, app data and device log are above the apps 
 
 test("an older firmware: one line in place of the new parts", { skip: SKIP }, async (t) => {
   const page = await openApps(t, { data: false, apps: true });
-  await page.waitFor(`/Update the firmware to use this\\./.test(document.getElementById("appsMain").textContent)`);
+  await page.waitFor(`/Update your firmware to use these features\\./.test(document.getElementById("appsMain").textContent)`);
   assert.equal(await page.evaluate(`!!document.querySelector('[data-act="sync-backup"]')`), false);
   assert.equal(await page.evaluate(`!!document.querySelector('[data-act="sync-pic-file"]')`), false);
 });
@@ -166,9 +166,9 @@ test("start picture: a PNG that is not 128 x 32 is scaled to fit, shows on the d
   const page = await openApps(t);
   await page.waitFor(has('[data-act="sync-pic-file"]'));
   await openFold(page, "pic");
-  assert.match(await page.evaluate(sectionText("Boot image")), /No boot image on StatTrak/);
+  assert.match(await page.evaluate(sectionText("Boot image")), /No custom startup screen set/);
   assert.equal(await page.evaluate(`${inSection("Boot image", ".sync__link")}.getAttribute("href")`), "designer/index.html");
-  assert.match(await page.evaluate(sectionText("Boot image")), /Make one in the Screen Designer, then use Download PNG there/);
+  assert.match(await page.evaluate(sectionText("Boot image")), /Create one in the Screen Designer, then click Download PNG/);
 
   await pickFile(page, "syncPicFile", pngFile(256, 64));
   await page.waitFor(has("#syncPicDevice"));
@@ -187,7 +187,7 @@ test("start picture: a PNG that is not 128 x 32 is scaled to fit, shows on the d
   // The white left half is on: 128 x 32 scaled from 256 x 64
   const rows = await page.evaluate(`FakeStatTrak.frameRows(window.__device.startPic)`);
   assert.equal(rows[10], "#".repeat(64) + ".".repeat(64));
-  assert.match(await page.evaluate(sectionText("Boot image")), /Sent\. StatTrak shows it for 2 s\./);
+  assert.match(await page.evaluate(sectionText("Boot image")), /Sent\. StatTrak will show it for 2 seconds on startup\./);
 
   await act(page, '[data-act="sync-pic-show"]');
   await page.waitFor(`window.__device.startPicShow === false`);
@@ -199,14 +199,14 @@ test("start picture: a PNG that is not 128 x 32 is scaled to fit, shows on the d
   assert.ok(await page.evaluate("!!window.__device.startPic"), "not deleted before the answer");
   await act(page, '[data-act="sync-pic-really-del"]');
   await page.waitFor(`window.__device.startPic === null`);
-  await page.waitFor(`/No boot image on StatTrak/.test(${sectionText("Boot image")})`);
+  await page.waitFor(`/No custom startup screen set/.test(${sectionText("Boot image")})`);
 });
 
 test("start picture: a file that is not a picture", { skip: SKIP }, async (t) => {
   const page = await openApps(t);
   await page.waitFor(has('[data-act="sync-pic-file"]'));
   await pickFile(page, "syncPicFile", `Promise.resolve(new File(["hello"], "notes.txt", { type: "text/plain" }))`);
-  await page.waitFor(`/notes\\.txt is not a PNG or JPG picture\\./.test(${sectionText("Boot image")})`);
+  await page.waitFor(`/notes\\.txt isn't a PNG or JPG image\\./.test(${sectionText("Boot image")})`);
 });
 
 test("backup: Download backup saves the file of docs/DATA.md 5.3", { skip: SKIP }, async (t) => {
@@ -240,7 +240,7 @@ test("restore: the table, the parts to restore, the question on the device, then
   await pickFile(page, "syncBackupFile", `Promise.resolve(new File([${JSON.stringify(JSON.stringify(backup))}], "my-backup.json", { type: "application/json" }))`);
   await page.waitFor(has(".bk"));
   const heads = await page.evaluate(`[...document.querySelectorAll(".bk thead th")].map((th) => th.textContent)`);
-  assert.deepEqual(heads, ["Part", "On the device now", "In the file"]);
+  assert.deepEqual(heads, ["Item", "On device now", "In backup"]);
   const table = await text(page, ".bk");
   assert.match(table, /Total kills5900/);
   assert.match(table, /Brightness80%20%/);
@@ -252,7 +252,7 @@ test("restore: the table, the parts to restore, the question on the device, then
   await page.waitFor(`!document.querySelector('.bk input[data-part="settings"]').checked`);
 
   await act(page, '[data-act="sync-restore-go"]');
-  await page.waitFor(`/Answer on StatTrak/.test(document.getElementById("syncRestore").textContent)`);
+  await page.waitFor(`/Confirm on StatTrak/.test(document.getElementById("syncRestore").textContent)`);
   assert.equal(await page.evaluate("window.__device.display"), "RESTORE BACKUP?");
   // Locked while StatTrak asks
   assert.equal(await page.evaluate(`document.querySelector('[data-act="sync-backup"]').disabled`), true);
@@ -266,8 +266,8 @@ test("restore: the table, the parts to restore, the question on the device, then
   await page.waitFor(`[...document.querySelectorAll("#appsList .row__name")].map((n) => n.textContent).join() === "RUNNER,KILLS,KILLS + DEAD,STATS,SETTINGS"`);
   // The page left out the name " BAD NAME" (not a correct name): it is in the list of skipped values
   const skipped = await text(page, ".sync__skipped");
-  assert.match(skipped, /Not restored: StatTrak skipped these/);
-  assert.match(skipped, /Bluetooth name: on StatTrak StatTrak, in the file StatTrak \|  BAD NAME/);
+  assert.match(skipped, /Skipped items \(not restored\)/);
+  assert.match(skipped, /Bluetooth name: on StatTrak StatTrak, in backup StatTrak \|  BAD NAME/);
   assert.doesNotMatch(skipped, /Brightness/, "an unticked part is not in the list");
   await act(page, '[data-act="sync-restore-close"]');
   await page.waitFor(`!document.getElementById("syncRestore")`);
@@ -277,7 +277,7 @@ test("restore: a file that is not a backup", { skip: SKIP }, async (t) => {
   const page = await openApps(t);
   await page.waitFor(has('[data-act="sync-restore"]'));
   await pickFile(page, "syncBackupFile", `Promise.resolve(new File(["{}"], "other.json", { type: "application/json" }))`);
-  await page.waitFor(`/other\\.json: This file is not a StatTrak backup\\./.test(${sectionText("Backup")})`);
+  await page.waitFor(`/other\\.json: This isn't a StatTrak backup file\\./.test(${sectionText("Backup")})`);
 });
 
 test("app data: rows used / rows that fit, Download CSV with the TIME column, Delete data asks on the device", { skip: SKIP }, async (t) => {
@@ -291,7 +291,7 @@ test("app data: rows used / rows that fit, Download CSV with the TIME column, De
   assert.equal(csv, "TIME,TIME mm:ss.mmm,HITS\r\n61500,01:01.500,2\r\n125,00:00.125,0\r\n");
 
   await act(page, `[data-data-id="${RUNNER}"] [data-act="sync-clear"]`);
-  await page.waitFor(`/Answer on StatTrak/.test(document.querySelector('[data-data-id="${RUNNER}"]').textContent)`);
+  await page.waitFor(`/Confirm on StatTrak/.test(document.querySelector('[data-data-id="${RUNNER}"]').textContent)`);
   assert.equal(await page.evaluate("window.__device.display"), "DELETE RUNNER DATA?");
   await page.evaluate("window.__device.holdButton2()");
   await page.waitFor(`/Data deleted\\./.test(document.querySelector('[data-data-id="${RUNNER}"]').textContent)`);
@@ -304,10 +304,10 @@ test("device log: newest first with plain reasons, Download CSV", { skip: SKIP }
   const page = await openApps(t, { deviceLog: [{ reason: 5, battery: 41, flags: 0, boot: 17 }, { reason: 2, battery: 255, flags: 1, boot: 16 }] });
   await page.waitFor(`document.querySelectorAll(".dlog li").length === 2`);
   const lines = await page.evaluate(`[...document.querySelectorAll(".dlog li")].map((li) => li.textContent)`);
-  assert.deepEqual(lines, ["Start 17Low supply (brown-out)41%", "Start 16Restart (software or firmware update)USB / no batteryNew firmware"]);
+  assert.deepEqual(lines, ["Start 17Restarted after a voltage drop41%", "Start 16Restarted (update or software)USB / no batteryNew firmware"]);
   await act(page, '[data-act="sync-log-csv"]');
   const csv = asText(await download(page, `stattrak-log-${day()}.csv`)).split("\r\n");
-  assert.deepEqual(csv.slice(0, 3), ["Start number,Reason,Reason code,Battery,New firmware", "17,Low supply (brown-out),5,41,", "16,Restart (software or firmware update),2,USB / no battery,yes"]);
+  assert.deepEqual(csv.slice(0, 3), ["Start number,Reason,Reason code,Battery,New firmware", "17,Restarted after a voltage drop,5,41,", "16,Restarted (update or software),2,USB / no battery,yes"]);
 });
 
 /* ---- Screen Designer ------------------------------------------------------------------- */
@@ -369,7 +369,7 @@ test("designer: Show on StatTrak only while StatTrak is connected; one press = o
   assert.equal(await page.evaluate(frameIsScreen("window")), true, "the frame on the device is the screen");
   assert.ok(await page.evaluate("window.__device.xferDataCount < 37"), "empty parts were sent");
   assert.equal(await page.evaluate("window.__device.syncState"), 6);
-  assert.equal(await text(page, "#showState"), "StatTrak shows this screen until you press a button on StatTrak.");
+  assert.equal(await text(page, "#showState"), "Showing on StatTrak until you press a button on the device.");
   // The text is a popup: not on the screen until the mouse or the keyboard is on the button; a
   // green dot on the button says it
   const shown = () => page.evaluate(`getComputedStyle(document.getElementById("showState")).visibility`);
@@ -379,11 +379,11 @@ test("designer: Show on StatTrak only while StatTrak is connected; one press = o
 
   // An other screen: nothing is sent by itself; the state says that StatTrak shows the older one
   await act(page, '.tile[data-i="1"]');
-  await page.waitFor(`/older version/.test(document.getElementById("showState").textContent)`);
+  await page.waitFor(`/unsent changes/.test(document.getElementById("showState").textContent)`);
   assert.equal(await page.evaluate(`document.getElementById("showWrap").classList.contains("is-old")`), true);
   assert.equal(await page.evaluate("window.__device.previewCount"), 1);
   await act(page, "#showBtn");
-  await page.waitFor(`window.__device.previewCount === 2 && /shows this screen/.test(document.getElementById("showState").textContent)`);
+  await page.waitFor(`window.__device.previewCount === 2 && /Showing on StatTrak/.test(document.getElementById("showState").textContent)`);
   assert.equal(await page.evaluate(frameIsScreen("window")), true, "the frame on the device is the new screen");
 
   // Disconnect: the button goes away
@@ -398,7 +398,7 @@ test("designer: a firmware without the preview: the button is off and the state 
   await act(page, '#devBar [data-dev="connect"]');
   await page.waitFor(`AppsTab.state.conn === "on" && SyncParts.state.supported === false`);
   await page.waitFor(`!document.getElementById("showBtn").hidden && document.getElementById("showBtn").disabled`);
-  assert.equal(await text(page, "#showState"), "Update the firmware of StatTrak: it cannot show a screen from here.");
+  assert.equal(await text(page, "#showState"), "Update your StatTrak firmware to use live screen previews.");
 });
 
 test("index.html: Get started and the Designer are tabs of the page; the StatTrak connection stays; Show on StatTrak uses it", { skip: SKIP }, async (t) => {

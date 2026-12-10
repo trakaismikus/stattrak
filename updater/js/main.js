@@ -246,9 +246,9 @@ function step1StatusWithDot() {
 function step2StatusText() {
   if (stepIsDone(2)) {
     const fw = selectedFirmware();
-    return fw ? (fw.version === "custom" ? "Custom file" : fw.version) : "Pick one";
+    return fw ? (fw.version === "custom" ? "Custom file" : fw.version) : "Choose one";
   }
-  return "Pick one";
+  return "Choose one";
 }
 function step2StatusClass() {
   if (stepIsDone(2)) return "step__status--done";
@@ -257,7 +257,7 @@ function step2StatusClass() {
 }
 function step3StatusText() {
   if (state.flashState === "done") return "Complete";
-  if (state.flashState === "flashing") return "Writing";
+  if (state.flashState === "flashing") return "Updating";
   if (state.flashState === "verifying") return "Verifying";
   return "Ready";
 }
@@ -298,11 +298,11 @@ function renderStep2() {
   // says so and links to GitHub.
   const list = $("releaseList");
   if (state.releasesStatus === "loading") {
-    list.innerHTML = '<div class="release-empty">Loading releases from GitHub…</div>';
+    list.innerHTML = '<div class="release-empty">Loading official releases…</div>';
   } else if (state.releasesStatus === "error") {
-    list.innerHTML = '<div class="release-empty">Couldn\u2019t reach GitHub. Check your connection or use the Upload tab.</div>';
+    list.innerHTML = '<div class="release-empty">Couldn\u2019t reach GitHub. Check your internet connection or use the Upload .bin tab.</div>';
   } else if (state.releases.length === 0) {
-    list.innerHTML = '<div class="release-empty">No releases published yet.</div>';
+    list.innerHTML = '<div class="release-empty">No official releases published yet.</div>';
   } else {
     const busy = state.releaseLoading !== null;
     const official = state.uploadedFile ? officialStatus() : { status: "unknown" };
@@ -372,8 +372,8 @@ function renderStep3() {
   const flashing = state.flashState === "flashing" || state.flashState === "verifying";
   $("flashProgress").hidden = !flashing;
   if (flashing) {
-    $("flashLabel").textContent = state.flashState === "verifying" ? "Waiting for the device" : "Writing firmware";
-    $("flashNote").textContent = state.flashState === "verifying" ? "Keep this page open" : "Do not disconnect";
+    $("flashLabel").textContent = state.flashState === "verifying" ? "Waiting for StatTrak" : "Installing update";
+    $("flashNote").textContent = state.flashState === "verifying" ? "Keep this tab open" : "Don't turn off or disconnect";
     $("flashPct").textContent = `${Math.floor(state.progress)}%`;
     $("flashFill").style.width = `${state.progress}%`;
     const totalBytes = fw?.size || 0;
@@ -386,7 +386,7 @@ function renderStep3() {
   const flashBtn = $("flashBtn");
   flashBtn.disabled = !canFlash;
   $("flashBtnLabel").textContent =
-    state.flashState === "flashing" ? "Flashing…" : state.flashState === "verifying" ? "Waiting…" : "Flash firmware";
+    state.flashState === "flashing" ? "Updating…" : state.flashState === "verifying" ? "Waiting…" : "Update firmware";
 
   // success panel
   $("step3Pre").hidden = state.flashState === "done";
@@ -542,8 +542,8 @@ function onBleConnectFailed() {
   }
   state.notice = {
     kind: "warn",
-    title: "Could not connect",
-    body: "Make sure that the device shows the update screen and is near the computer, then pair again.",
+    title: "Couldn't connect",
+    body: "Make sure your StatTrak is on the update screen and near your computer, then try pairing again.",
   };
   render();
 }
@@ -562,9 +562,9 @@ function noAnswerAfterTransfer() {
     if (bleOta) bleOta.disconnect();
   } catch (_) {}
   failFlash(
-    "No answer from the device",
-    "Switch the device on. If its display shows “Verifying…”, click “Pair device”: this page then confirms the new firmware. " +
-      "If the device shows the counter, the update did not work and the device has its old firmware: start again."
+    "Couldn't confirm the update",
+    "Turn your StatTrak back on. If the screen shows “Complete”, you're done. If it shows “Verifying…”, click Pair device to finish confirming the update. " +
+      "If it already shows the normal screen, check your firmware version in Settings and try the features you expected — if your update isn't running, run the update again."
   );
 }
 
@@ -615,8 +615,8 @@ async function onFlashConfirm(namedBytes) {
   } catch (err) {
     console.error(err);
     failFlash(
-      "The device did not answer",
-      "On the device, leave the update screen and open it again. Then pair the device and start again."
+      "StatTrak didn't respond",
+      "Exit the update screen on your StatTrak, open it again, and reconnect to try again."
     );
     return;
   }
@@ -634,8 +634,8 @@ async function onFlashConfirm(namedBytes) {
 
   if (!sent) {
     failFlash(
-      "The transfer stopped",
-      "The device keeps its old firmware. On the device, leave the update screen and open it again. Then pair the device and start again."
+      "Update stopped",
+      "Your old firmware is still intact. Exit and reopen the update screen on your StatTrak, then pair again."
     );
     return;
   }
@@ -721,9 +721,10 @@ async function tryConfirmAfterTransfer() {
     /* An earlier confirmation got no answer. The device possibly did it, and
        then it has nothing more to confirm. The page cannot know. */
     failFlash(
-      "Look at the device display",
-      `The device did not answer one confirmation, and now it has nothing to confirm. It runs firmware ${state.device?.fw || "?"}. ` +
-        "If its display shows “Complete”, the update worked. If it shows “Verifying…”, pair the device again.",
+      "Couldn't confirm the update",
+      `Your StatTrak is reporting firmware ${state.device?.fw || "?"}, and the browser couldn't confirm whether the update finished. ` +
+        "If the screen shows “Complete”, you're done. If it still shows “Verifying…”, pair again. " +
+        "If it already shows the normal screen, check your version and features and run the update again if it isn't the build you intended.",
       "warn"
     );
     return;
@@ -732,14 +733,15 @@ async function tryConfirmAfterTransfer() {
   clearPendingAccept();
   if (sawDisconnect) {
     failFlash(
-      "The new firmware did not start",
-      `The device went back to the firmware that it had before (${state.device?.fw || "version not known"}). ` +
-        "The file is possibly damaged or not made for this device."
+      "New firmware didn't start",
+      `Your StatTrak rolled back to its previous firmware (${state.device?.fw || "unknown version"}). ` +
+        "The file may be corrupted or not meant for this device."
     );
   } else {
     failFlash(
-      "The device refused the file",
-      "The device did not restart. If its display shows “Error”, the file is not a valid firmware. The device keeps its old firmware."
+      "Update didn't start",
+      "Your StatTrak didn't restart after the transfer, so your previous firmware is still running. " +
+        "If the screen shows “Error”, the device couldn't write or verify the update — try again with a valid StatTrak firmware file."
     );
   }
 }
@@ -761,7 +763,7 @@ async function confirmWaitingFirmware(manual, pending) {
     console.error(err);
     pushLog(`> no answer to the confirmation: ${err.message}`, "warn");
     if (manual) {
-      state.notice = { kind: "warn", title: "No answer", body: "The device did not answer. Pair the device again." };
+      state.notice = { kind: "warn", title: "No response", body: "Your StatTrak didn't respond. Try pairing again." };
       render();
     }
     return;
@@ -777,8 +779,8 @@ async function confirmWaitingFirmware(manual, pending) {
     bleOta.wantConnection = false;
     state.notice = {
       kind: "ok",
-      title: "Firmware confirmed",
-      body: `The device now keeps firmware ${state.device?.fw || ""}. Its display shows “Complete”.`,
+      title: "Update confirmed",
+      body: `Your StatTrak is now running firmware ${state.device?.fw || ""}. The screen should show “Complete”.`,
     };
   } else {
     pushLog("> no firmware waits for a confirmation.");
@@ -786,15 +788,15 @@ async function confirmWaitingFirmware(manual, pending) {
       state.notice = {
         kind: "warn",
         title: "Nothing to confirm",
-        body: "This device has no new firmware that waits for a confirmation.",
+        body: "Your StatTrak isn't waiting for a firmware confirmation.",
       };
     } else {
       // An earlier transfer was not confirmed, and now nothing waits on the device
       state.notice = {
         kind: "warn",
-        title: "No new firmware on the device",
-        body: `The device runs firmware ${state.device?.fw || "?"}. No new firmware waits for a confirmation. ` +
-          `If this is not the version that you sent (${pending?.version || "?"}), start the update again.`,
+        title: "Couldn't confirm the previous update",
+        body: `Your StatTrak is reporting firmware ${state.device?.fw || "?"} and isn't waiting for confirmation. ` +
+          `Check the version in Settings and try the features you expected (${pending?.version || "?"}) — if it isn't the build you intended, run the update again.`,
       };
     }
   }
@@ -857,7 +859,7 @@ async function useRelease(id) {
   }
   if (!bytes) {
     state.releaseLoading = null;
-    state.releaseError = { id: r.id, text: "This page could not load the file. Download it from GitHub, then drop it on Upload .bin." };
+    state.releaseError = { id: r.id, text: "Couldn't load this release here. Download it from GitHub, then drop it on the Upload .bin tab." };
     render();
     return;
   }
@@ -878,8 +880,8 @@ function handleFile(file) {
     state.step2Confirmed = false;
     state.notice = {
       kind: "error",
-      title: "This file cannot be used",
-      body: `${file.name}: The file has ${file.size} bytes. The largest firmware is ${FirmwareFile.MAX_SIZE} bytes.`,
+      title: "Can't use this file",
+      body: `${file.name}: This file is too large (${file.size.toLocaleString("en-US")} bytes). StatTrak firmware files can't exceed 1 MB (${FirmwareFile.MAX_SIZE.toLocaleString("en-US")} bytes).`,
     };
     pushLog(`> refused local file: ${file.name} is too large.`, "warn");
     render();
@@ -894,12 +896,12 @@ function handleFile(file) {
 async function acceptBytes(name, bytes, release) {
   // A wrong file is refused here, not after some minutes of transfer
   const info = bytes.length > FirmwareFile.MAX_SIZE
-    ? { ok: false, problem: `The file has ${bytes.length} bytes. The largest firmware is ${FirmwareFile.MAX_SIZE} bytes.` }
+    ? { ok: false, problem: `This file is too large (${bytes.length.toLocaleString("en-US")} bytes). StatTrak firmware files can't exceed 1 MB (${FirmwareFile.MAX_SIZE.toLocaleString("en-US")} bytes).` }
     : FirmwareFile.inspect(bytes);
   if (!info.ok) {
     state.uploadedFile = null;
     state.step2Confirmed = false;
-    state.notice = { kind: "error", title: "This file cannot be used", body: `${name}: ${info.problem}` };
+    state.notice = { kind: "error", title: "Can't use this file", body: `${name}: ${info.problem}` };
     pushLog(`> refused file: ${name}. ${info.problem}`, "warn");
     render();
     return;
@@ -932,7 +934,7 @@ async function acceptBytes(name, bytes, release) {
     const match = FirmwareFile.matchRelease(uploaded.hash, state.releaseAssets.filter((a) => a.release === release));
     if (match.status !== "official") {
       const r = state.releases.find((x) => x.name === release);
-      state.releaseError = { id: r ? r.id : null, text: "The file from GitHub is not the file of this release. Try again." };
+      state.releaseError = { id: r ? r.id : null, text: "This download didn't match the official release. Please try again." };
       pushLog(`> refused release file ${release}: not the same as the release`, "warn");
       render();
       return;

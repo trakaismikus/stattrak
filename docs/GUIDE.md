@@ -51,10 +51,10 @@ The Web Updater puts a firmware file on your StatTrak over Bluetooth. It is a we
   </tr>
   <tr>
     <td><img src="images/updater-flash.png" alt="Step 3: the transfer is running"></td>
-    <td><img src="images/updater-done.png" alt="Step 4: flash complete"></td>
+    <td><img src="images/updater-done.png" alt="Step 4: update complete"></td>
   </tr>
   <tr>
-    <td><b>3. Flash.</b> Click <b>Flash firmware</b> and confirm. Keep the device near the computer and the page open.</td>
+    <td><b>3. Update.</b> Click <b>Update firmware</b> and confirm. Keep the device near the computer and the page open.</td>
     <td><b>4. Done.</b> The StatTrak restarts and shows <code>Verifying...</code>. If the display stays off, switch the device on. The page connects again and confirms the firmware. The display shows <code>Complete</code>. Hold a button for OK.</td>
   </tr>
 </table>

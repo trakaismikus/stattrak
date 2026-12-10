@@ -362,8 +362,8 @@ test("the Bluetooth name: read, write, back to StatTrak, the rules; the page ref
   const { StatTrakApps } = t.page;
   assert.equal(StatTrakApps.nameProblem("ABCDEFGHIJKL"), "");
   assert.equal(StatTrakApps.nameProblem("~!@#$%^&"), "");
-  assert.match(StatTrakApps.nameProblem("ABCDEFGHIJKLM"), /At most 12/);
-  assert.match(StatTrakApps.nameProblem(" A"), /No space/);
+  assert.match(StatTrakApps.nameProblem("ABCDEFGHIJKLM"), /Max 12/);
+  assert.match(StatTrakApps.nameProblem(" A"), /space/);
   t.ota.disconnect();
 });
 

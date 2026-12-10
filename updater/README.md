@@ -47,24 +47,24 @@ through all steps:
 4. **Wait for the device.** The device checks the full file and restarts. On some devices the
    display stays off after the restart, and the user must switch the device on.
 5. **Confirm.** The new firmware shows "Verifying…" and waits. The page connects again and
-   confirms it. Only then the page shows "Flash complete". Without the confirmation the device
+   confirms it. Only then the page shows "Update complete". Without the confirmation the device
    goes back to the old firmware at its next start.
 
 What the page shows when a step fails:
 
 | What occurred | Message |
 | --- | --- |
-| The device refused the file after the transfer (its display shows "Error") | The device refused the file |
-| The new firmware did not start, and the old firmware came back | The new firmware did not start |
-| The device did not come back in 5 minutes | No answer from the device |
-| The new firmware did not answer the confirmation in 6 minutes | No answer from the device |
-| The connection was lost during the transfer | The transfer stopped |
-| An answer of the device was lost, and the page cannot know the result | Look at the device display |
+| The device refused the file after the transfer (its display shows "Error") | Update didn't start |
+| The new firmware did not start, and the old firmware came back | New firmware didn't start |
+| The device did not come back in 5 minutes | Couldn't confirm the update |
+| The new firmware did not answer the confirmation in 6 minutes | Couldn't confirm the update |
+| The connection was lost during the transfer | Update stopped |
+| An answer of the device was lost, and the page cannot know the result | Couldn't confirm the update |
 
 If the page was closed or loaded again before the confirmation, it keeps a mark of the open
 transfer in the browser (`localStorage`). The next pairing with the same device confirms the
 firmware. For a transfer that an other browser made, the button
-**Display shows "Verifying…"?** does the same.
+**Screen stuck on “Verifying…”?** does the same.
 
 The page does not send a confirmation at each connection: firmware 1.0.1 shows "Accepted" on
 its display for each confirmation command, also when no new firmware waits.
