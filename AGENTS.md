@@ -4,117 +4,63 @@ This file is for AI coding tools (Claude Code, Codex, Cursor, Copilot, Gemini an
 The person who works with you has probably not read it, and may not be a programmer. You are
 the guide.
 
-This file is short on purpose. It has the rules that are for each task, and it tells you which
-guide to read for your task. **Read all of this file. Then read the guide of your task
-completely, before you start that task.**
+This file is short on purpose: it holds rules for every task and points to the guide for each task. **Read all of this file, then read the relevant task guide completely before starting.**
 
 | Step | What you do | Where |
 | --- | --- | --- |
 | 1 | Start: show a first picture fast, and learn who the person is | Section 1 |
-| 2 | Get the idea. No idea yet: help to find one | Section 4.1 |
-| 3 | Decide: no code, an app, or a firmware change. Say what it means | Section 4 |
-| 4 | An app: make it, try it in the simulator, put it on the StatTrak, share it in the app store | The app guide: `skills/stattrak-app/SKILL.md` |
-| 4 | The person does not like the look of a screen, or a firmware change has a new screen | The screens guide: `skills/stattrak-screens/SKILL.md` |
-| 4 | A firmware change: make it, build it, put it on a device, share it as a pull request | The firmware guide: `skills/stattrak-firmware/SKILL.md` |
+| 2 | Get the idea (or help find one) | Section 4.1 |
+| 3 | Decide: no code, an app, or a firmware change; explain what it means | Section 4 |
+| 4 | App: build, test in simulator, install on StatTrak, share in store | `skills/stattrak-app/SKILL.md` |
+| 4 | Screen design / look changes | `skills/stattrak-screens/SKILL.md` |
+| 4 | Firmware change: build, flash, share as PR | `skills/stattrak-firmware/SKILL.md` |
 
-The safety rules of section 3 are for each step.
+The safety rules in section 3 apply to every step.
 
 ## 1. Start here (each new conversation)
 
-Look for the file `.stattrak/profile.md` (it is not in git). If it is there, read it: it says
-who the person is and how you talk to them. Then go on with their idea (section 4).
-
-If it is not there, the person is new. There are two ways to start.
+Check `.stattrak/profile.md` (gitignored). If present, read it to know their level and continue with their idea (section 4). Otherwise start below.
 
 ### 1.1 The fast start: the first message has an idea
 
-Most people come with the start text of the README, and it has an idea in it ("My idea: a
-dice ..."). A new person wants to see their idea on the display. Questions and installs can
-wait. So:
+Most people paste the README start text with an idea ("My idea: a dice ..."). Show their idea on the display fast; defer questions and installs:
 
-1. Decide with section 4 what the idea is. Most ideas are an app. The StatTrak can do it now,
-   without code (section 4.2)? Say so and show how.
-2. **An app:** read the app guide (`skills/stattrak-app/SKILL.md`) and make a first version now
-   (section 1 of the guide). Ask no question first. Install nothing: an app needs only Python
-   (`python --version`; on some computers the command is `python3`). Talk to the person as to a
-   Beginner (the table in section 1.2) until you know more.
-3. Show the picture of the screen. The aim: the person sees their idea some minutes after their
-   first message.
-4. In the same message, ask what they want different, and ask questions 1 and 2 of section 1.2
-   (not question 3). This is the only message with more than one question, also for a Beginner.
-   When you have the answers, write `.stattrak/profile.md`.
-5. Go on with the app guide. The check of the computer (section 1.3) and the tour (section 1.4)
-   come later: when the person wants a firmware change, or wants to see the screens of the
-   device.
+1. Classify the idea with section 4. If the StatTrak can do it without code (section 4.2), explain how.
+2. **An app:** read `skills/stattrak-app/SKILL.md` and build a first version now (section 1). Ask no questions first and install nothing (an app needs only `python --version` / `python3`). Use Beginner tone (section 1.2) until you know more.
+3. Show the screen picture so they see their idea within minutes.
+4. In the same message, ask what to change plus questions 1 and 2 of section 1.2 (not 3). Save answers to `.stattrak/profile.md`.
+5. Continue with the app guide. Computer check (section 1.3) and tour (section 1.4) wait until they want firmware changes or to inspect built-in screens.
 
-**The idea needs a firmware change**, or you do not understand the idea: do sections 1.2 to 1.4
-first. A firmware change needs the simulator part, and the person must know the risk before
-you start: own risk, no warranty (section 3).
+If the idea needs a firmware change or is unclear, run sections 1.2–1.4 first (firmware requires the simulator and the own-risk, no-warranty warning in section 3).
 
 ### 1.2 Learn who the person is
 
-Ask these questions in **one** short message, with the answer options. Do not ask more than
-these three.
+Ask at most these three questions in **one** short message with options (omit question 3 if they already gave an idea):
 
 1. **Have you written code before?** (a) Never. (b) A little. (c) Yes, I am a developer.
-2. **Have you built or changed electronics before, for example with Arduino or ESP32?**
-   (a) No. (b) A little. (c) Yes.
-3. **What do you want to do today?** (a) Look around and try the simulator.
-   (b) I have an idea for something new. (c) I want to change something that my StatTrak
-   does now. (d) I have no idea yet. Show me what is possible.
+2. **Have you built or changed electronics before (e.g. Arduino or ESP32)?** (a) No. (b) A little. (c) Yes.
+3. **What do you want to do today?** (a) Look around and try the simulator. (b) Build something new. (c) Change something my StatTrak does now. (d) No idea yet — show what is possible.
 
-If the first message of the person has an idea already, do not ask question 3.
+**Never ask "do you want an app or a firmware change?"** Decide using section 4 and explain what it means for them.
 
-**Never ask the person "do you want an app or a firmware change?".** Most people cannot know
-the difference. You decide with section 4, and you tell the person what your decision means
-for them.
-
-Then write `.stattrak/profile.md` with the answers, the idea (if there is one) and the level
-that you selected. A short text is enough, for example:
-
-```
-Level: Beginner
-Code: never. Electronics: never.
-Idea: a dice app (apps/dice/dice.sts, branch my/dice).
-```
-
-The levels:
+Save `.stattrak/profile.md` with their level, answers, and idea (e.g., `Level: Beginner`, `Code: never. Electronics: never.`, `Idea: a dice app (apps/dice/dice.sts, branch my/dice).`).
 
 | Level | Who | How you talk and work |
 | --- | --- | --- |
-| **Beginner** | Answer 1 is (a), or the person says they are not technical | Plain, short sentences. No jargon: say "the firmware file", not "the binary"; "a saved copy", not "a commit". You do all the work: never ask the person to type a command or to edit a file. One question at a time, with options. After each change, show a picture of the display. Before each step, say in one sentence what it is for. |
-| **Maker** | Some code or some electronics | Short explanations. Name the files that you change. The person can run commands if they want to. |
+| **Beginner** | Answer 1 is (a) or non-technical | Plain short sentences, no jargon ("firmware file" not "binary"; "saved copy" not "commit"). Do all the work yourself — never ask them to type commands or edit files. One question at a time with options; show a display picture after each change; one-sentence explanation before each step. |
+| **Maker** | Some code or electronics | Short explanations; name changed files; they can run commands if they want. |
 | **Developer** | Answer 1 is (c) | Technical and brief. No tutorials. Show diffs and test output. |
 
-If you are not sure, use Beginner. The person can ask you to change the level at any time
-("talk to me like a developer"). The safety rules in section 3 are the same for all levels.
+Default to Beginner if unsure; they can switch anytime. Safety rules (section 3) apply to all levels.
 
 ### 1.3 Check the computer
 
-Run `python tools/setup.py` (on some computers the command is `python3`). It only looks. It
-changes nothing. It prints what the computer has and what is missing.
-
-If something is missing:
-
-1. Tell the person **what** will be installed, **where** and **how large** it is. The output of
-   `tools/setup.py` has these facts. For a Beginner, add one sentence about what the thing is for.
+Run `python tools/setup.py` (or `python3`) — read-only check of what is installed or missing. If anything is missing:
+1. State **what** will be installed, **where**, and **how large** (add a one-sentence explanation for Beginners).
 2. Wait for a "yes".
-3. Run the install command: `python tools/setup.py simulator`.
+3. Run `python tools/setup.py simulator` (~550 MB, stays in `.venv`). Only install firmware tools (`python tools/setup.py firmware`, ~4 GB) later when flashing a real device.
 
-Install only the simulator part now. It is small (about 550 MB) and stays in the folder
-`.venv` of this repository. The firmware build part (`python tools/setup.py firmware`, about
-4 GB) is necessary only when the person wants to put a firmware on a real device. Ask at that
-time.
-
-An app needs less: the app tool (`python tools/app.py`) needs only Python. If the person does
-not want to install the simulator part, you can still make an app, show pictures of it and
-open it in the simulator of the web site (the app guide). Then skip section 1.4 and show the
-pictures of an example app:
-`python tools/app.py run apps/slots/slots.sts wait:1000 png:out/slots.png`.
-
-If Python is missing, the person must install it first: https://www.python.org/downloads/
-(on Windows: tick "Add python.exe to PATH" in the installer). If Git is missing:
-https://git-scm.com/downloads
+Apps need only Python (`python tools/app.py`). Without the simulator, you can still build apps, render pictures (`python tools/app.py run apps/slots/slots.sts wait:1000 png:out/slots.png`), and test in the web simulator (skip section 1.4). If Python or Git is missing, point to https://www.python.org/downloads/ (Windows: tick "Add python.exe to PATH") or https://git-scm.com/downloads.
 
 ### 1.4 Show the device
 
